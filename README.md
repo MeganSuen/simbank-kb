@@ -1,28 +1,30 @@
-# SimBank KB｜上海科技银行模拟知识库
+# SimBank KB
 
-面向科技金融研究、业务培训和场景推演的中文知识库。上海科技银行是虚构机构。知识库围绕科技企业的经营信号、金融需求、候选方案、所需证据与风险边界组织内容。
+SimBank KB is a knowledge base for technology finance research, professional training, and scenario analysis. It models a fictional technology-focused bank and connects business signals to potential client needs, financial and non-financial options, and the evidence needed to evaluate them. The knowledge assets are written in Simplified Chinese.
 
-| 内容 | 覆盖范围 |
+## Repository contents
+
+| Resource | Contents |
 | --- | --- |
-| [专业手册](INDEX.md#专业手册) | 15 个主题，覆盖银行经营、科技产业、企业评价、全生命周期产品、渠道与风险管理 |
-| [产品与服务目录](catalog/) | 95 张产品与方案卡、12 项服务，支持按生命周期和业务场景查阅 |
-| [结构化数据](data/knowledge.json)与 [Schema](schemas/) | 149 条机会识别规则，以及条件、信号、行业、政策和来源之间的关联 |
-| [案例](examples/CASES.md) | 25 个独立模拟案例与 6 个公开报道案例摘要，分别标注来源和证据边界 |
-| [检索与匹配](integration/README.md) | 本地检索索引、离线匹配参考实现和合成回归用例 |
+| [Handbook and knowledge index](INDEX.md) | 15 chapters covering bank operations, technology sectors, client assessment, lifecycle finance, business development, and risk management |
+| [Product and service catalog](catalog/) | 95 product and solution profiles and 12 service entries, organized by company lifecycle and business scenario |
+| [Structured knowledge](data/knowledge.json) and [schemas](schemas/) | 149 opportunity-identification rules linked to operating signals, evidence requirements, candidate options, and source references |
+| [Case studies](examples/CASES.md) | 25 independent simulations and 6 summaries of publicly reported cases, each with its evidence basis identified |
+| [Retrieval and matching](integration/README.md) | An offline keyword search, a reference matcher, and synthetic regression tests |
 
-## 快速开始
+## Quick start
 
-浏览 [知识目录](INDEX.md)，或用 Python 3.9+ 在仓库根目录运行以下示例。
+Run these commands from the repository root with Python 3.9 or later.
 
 ```sh
-python3 -B retrieval/search.py "算力采购融资" --limit 3
+python3 -B retrieval/search.py "GPU" --limit 3
 python3 -B tests/match.py examples/compute-procurement.json
 ```
 
-匹配示例列出算力采购的研究候选和待核证据，其中包括还款来源。
+The search returns the compute procurement profile. The matching example classifies it as `research_only` and identifies repayment evidence as outstanding. The matcher supports research and training workflows.
 
-## 版本与来源
+## Version, sources, and licensing
 
-本仓库以 SimBank KB V1.1.1（Schema 3.1.0）为底稿。来源记录截止 2026-11-29，见[来源目录](sources/SOURCES.md)。具体业务引用以正式来源及适用时点为准。文件版本和 SHA-256 见[清单](manifest.json)。
+This review snapshot is based on SimBank KB v1.1.1 and uses knowledge and matching schema version 3.1.0. The [source index](sources/SOURCES.md) records references and verification dates through November 29, 2026. The [manifest](manifest.json) lists repository files and their SHA-256 checksums.
 
-当前为 GitHub 私库审阅版，公开分发许可待确认。引用的第三方资料按原发布方条款使用。
+Public redistribution licensing is pending confirmation. Third-party references remain subject to the original publishers' terms.
