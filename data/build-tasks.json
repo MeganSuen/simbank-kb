@@ -1,0 +1,1545 @@
+[
+  {
+    "baseline_relation": "深化 FK-P-proof",
+    "conclusion": "按可证伪的技术与商业任务分期支持承接主体的验证支出，失败即停下一阶段。",
+    "entity_class": "product",
+    "id": "A01",
+    "limits": "无主体、权属有争议、按预算替代验证、只有假定融资可还款",
+    "primary_id": "FK-P-proof",
+    "required_review": "项目能否证伪、承接主体与权属授权；没有借款主体优先验证券/基金/服务；不能仅因有预算便给贷款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-proof-launch",
+      "FK-S-poc-policy",
+      "FK-S-poc-voucher",
+      "FK-S-v110-s06",
+      "FK-S-v110-s19",
+      "FK-S-poc-next"
+    ],
+    "status": "card_built",
+    "title": "概念验证专项融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-conversion；明确子产品",
+    "conclusion": "来源成果方或其合法承接主体为转化支出承担债务。授权、验证和中试通过后再接产业化资金。",
+    "entity_class": "product",
+    "id": "A02",
+    "limits": "科研人员身份代替借款人资格；权属共有未经同意；将第三方收款计入自身",
+    "primary_id": "FK-P-conversion",
+    "required_review": "成果方或承接主体的技术验证、熟化、产业化；合法授权、权属、阶段预算及还款来源。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-proof-launch",
+      "FK-S-conversion",
+      "FK-S-poc-next",
+      "FK-S-v110-s06",
+      "FK-S-v110-s19",
+      "FK-S-v110-s10"
+    ],
+    "status": "card_built",
+    "title": "科研成果源头转化贷"
+  },
+  {
+    "baseline_relation": "深化 FK-P-tech-license；分交易变体",
+    "conclusion": "买方用款承担转让或许可对价。转让看权利变更交割，许可看地域、期限、独占和能否分许可，分别判断实施成本。",
+    "entity_class": "product",
+    "id": "A03",
+    "limits": "标的不明、对价异常、款项回流、未经授权使用或关键许可可随时终止",
+    "primary_id": "FK-P-tech-license",
+    "required_review": "受让技术与获许可不同，核对交易定价、付款、权利范围、产业化计划及偿债。",
+    "secondary_ids": [
+      "FK-P-tech-assignment",
+      "FK-P-tech-licensing-buyer"
+    ],
+    "source_ids": [
+      "FK-S-proof-launch",
+      "FK-S-university-reform",
+      "FK-S-v110-s27",
+      "FK-S-v110-s10"
+    ],
+    "status": "card_built",
+    "title": "技术交易买方融资（技术受让/许可融资）"
+  },
+  {
+    "baseline_relation": "深化 FK-P-conversion-platform",
+    "conclusion": "主体是技术转移机构，支持服务合同的人员、测评和运营费用。项目代收和自身服务账独立核算。",
+    "entity_class": "product",
+    "id": "A04",
+    "limits": "把场内交易额视为收入；未实现的成功费或项目款用作平台偿债",
+    "primary_id": "FK-P-conversion-platform",
+    "required_review": "借款人为服务平台，区分代收资金、平台自有收入与项目资金，不将平台入驻方收益算作平台偿债。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-proof-launch",
+      "FK-S-poc-next",
+      "FK-S-v110-s10",
+      "FK-S-v110-s03"
+    ],
+    "status": "card_built",
+    "title": "技术转移平台运营融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-proof-platform；区分运营/建设",
+    "conclusion": "项目验证与平台建设、运营分别归口。原平台卡承接自有服务运营，设备建设走资产项目分支。",
+    "entity_class": "product",
+    "id": "A05",
+    "limits": "财政和项目资金混同、设备无独立使用权、台账无客户证明",
+    "primary_id": "FK-P-proof-platform",
+    "required_review": "平台设备、场地、运营费用分别判断，不能混淆科研项目和平台借款人。",
+    "secondary_ids": [
+      "FK-P-validation-platform-build"
+    ],
+    "source_ids": [
+      "FK-S-proof-launch",
+      "FK-S-poc-next",
+      "FK-S-v110-s03",
+      "FK-S-v110-s06"
+    ],
+    "status": "card_built",
+    "title": "概念验证平台建设与运营融资"
+  },
+  {
+    "baseline_relation": "拟新增卡或 A05 机制变体",
+    "conclusion": "公共中试装置需能提供多客户服务，按场地、厂房、共享仪器及安装调试归集成本。",
+    "entity_class": "variant",
+    "id": "A06",
+    "limits": "以行政挂牌或一封使用意向证明项目满产；单一大客户贡献不可解释",
+    "primary_id": "FK-P-pilot-platform-build",
+    "required_review": "公共设备、厂房、共享使用合同、利用率、租金及中试服务收入；建设与日常运营区分。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-v110-s01",
+      "FK-S-sh-pilot-finance",
+      "FK-S-lease"
+    ],
+    "status": "card_built",
+    "title": "科技中试平台建设融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-incubation；拆出 A08",
+    "conclusion": "在孵信用仍核经营与偿付。无收入期可先做账户及技术验证，首贷须有可用缓冲及失败退出。",
+    "entity_class": "product",
+    "id": "A07",
+    "limits": "挂靠地址、收入为意向、下一轮融资仅口头承诺",
+    "primary_id": "FK-P-incubation",
+    "required_review": "考察在孵真实性、研发团队、商业验证、现金储备，首贷与存续管理。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-incubation",
+      "FK-S-lifecycle",
+      "FK-S-shrcb-incubation-case",
+      "FK-S-shrcb-incubation-offer",
+      "FK-S-v110-s10"
+    ],
+    "status": "card_built",
+    "title": "在孵企业信用融资（科创孵化贷）"
+  },
+  {
+    "baseline_relation": "拟新增独立变体或卡",
+    "conclusion": "政府性担保补充分险。担保、授信和代偿各有条件，银行与担保机构独立审查。",
+    "entity_class": "variant",
+    "id": "A08",
+    "limits": "只有推荐函或平台白名单；担保机构不适格或窗口关闭",
+    "primary_id": "FK-P-incubation-guarantee",
+    "required_review": "政银担资格、担保责任与风险分担，区别于 A07 信用融资；不假设模拟银行已获担保合作资格。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s09",
+      "FK-S-national-guarantee"
+    ],
+    "status": "card_built",
+    "title": "在孵企业政府性担保融资（孵化担保贷）"
+  },
+  {
+    "baseline_relation": "深化 FK-P-incubator-ops",
+    "conclusion": "孵化器自身租金和服务收入支持运营或设备，经营质量由续租率、收费、空置和合同责任检验。",
+    "entity_class": "product",
+    "id": "A09",
+    "limits": "拿在孵企业融资、代收押金或基金收益当经常性偿付",
+    "primary_id": "FK-P-incubator-ops",
+    "required_review": "以运营主体租赁/服务收入和成本判断，非按在孵企业名单直接授信。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-incubation",
+      "FK-S-lease",
+      "FK-S-v110-s10",
+      "FK-S-v110-s03"
+    ],
+    "status": "card_built",
+    "title": "孵化器/加速器运营与设备融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-talent",
+    "conclusion": "人才创业观察岗位和项目贡献、实际经营主体与可用回款，分别讨论企业经营及依法适用的自然人路径。",
+    "entity_class": "research",
+    "id": "A10",
+    "limits": "头衔兜底、劳动聘用当股权、假借个人消费服务企业",
+    "primary_id": "FK-P-talent",
+    "required_review": "人才资格不能替代经营证据；企业借款与自然人经营借款、消费用途分别处理。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-cmb",
+      "FK-S-lifecycle",
+      "FK-S-v110-s06",
+      "FK-S-v110-s26"
+    ],
+    "status": "research_reserve",
+    "title": "科技人才创业融资"
+  },
+  {
+    "baseline_relation": "新增政策路径",
+    "conclusion": "创业前路径关注个人借款资格及拟创业项目，适用来自地方办法及经办确认。",
+    "entity_class": "policy",
+    "id": "A11",
+    "limits": "以未设公司获对公贷款；把政策补贴作当然担保",
+    "primary_id": "FK-P-startup-pre-guarantee",
+    "required_review": "尚未成立经营主体时核对个人创业资格和实际政策；不是对公流贷。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s24"
+    ],
+    "status": "research_reserve",
+    "title": "创业前创业担保贷款"
+  },
+  {
+    "baseline_relation": "新增政策路径",
+    "conclusion": "个人创业担保采取个人负债并核其合法经营及政策规定。",
+    "entity_class": "policy",
+    "id": "A12",
+    "limits": "只有OPC身份、消费用途、有名无经营",
+    "primary_id": "FK-P-startup-personal-guarantee",
+    "required_review": "合法经营、就业与资格要求、经办银行；不自动覆盖所有OPC。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s24"
+    ],
+    "status": "research_reserve",
+    "title": "个人创业担保贷款"
+  },
+  {
+    "baseline_relation": "新增政策路径",
+    "conclusion": "依法设立的组织以本组织名义入件，按就业证据、担保及回款核验。",
+    "entity_class": "policy",
+    "id": "A13",
+    "limits": "关联企业用工挪作本户；个人路线套用组织",
+    "primary_id": "FK-P-startup-org-guarantee",
+    "required_review": "以组织为借款人，核验现行政策条件、就业证据、担保与回款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s24"
+    ],
+    "status": "research_reserve",
+    "title": "创业组织担保贷款"
+  },
+  {
+    "baseline_relation": "新增场景方案及明确变体",
+    "conclusion": "赛事是触达入口，推荐、晋级、获奖与实际业务各自登记。可拆信用、担保和结算服务路径。",
+    "entity_class": "solution",
+    "id": "A14",
+    "limits": "获奖视为额度或审批；盲目营销未授权名单",
+    "primary_id": "FK-P-competition-finance",
+    "required_review": "赛事推荐/晋级/获奖、实际经营与正式授信分开；不把活动意向额度当作获批额度。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s11"
+    ],
+    "status": "card_built",
+    "title": "科创赛事专项融资"
+  },
+  {
+    "baseline_relation": "拟新增独立场景方案/有差异才建产品",
+    "conclusion": "区分一次项目、订阅/API、平台分账三种经营流。相同企业也可并存，需要按合同分开路由。",
+    "entity_class": "solution",
+    "id": "A15",
+    "limits": "平台名下现金充作借款人现金；Token当收入；实际经营与媒体标签混同",
+    "primary_id": "FK-P-opc-business",
+    "required_review": "项目制、订阅/API、平台分账三类收入；区分算力采购、服务交付垫资与稳定续费，核经营主体与净回款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s11",
+      "FK-S-v110-s20",
+      "FK-S-v110-s21"
+    ],
+    "status": "card_built",
+    "title": "OPC及轻组织经营融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-credit 或独立客群变体",
+    "conclusion": "以技术强度和经营持续性补齐财务历史较短，信用敞口仍以现金闭环估计。",
+    "entity_class": "product",
+    "id": "B01",
+    "limits": "纯资质、非真实经营、重大现金短缺无备份",
+    "primary_id": "FK-P-credit",
+    "required_review": "无历史长周期财报不等于无需还款证据；区分技术强度与真实可持续经营。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-lifecycle",
+      "FK-S-sh-tech",
+      "FK-S-sh-score",
+      "FK-S-v110-s03",
+      "FK-S-v110-s06"
+    ],
+    "status": "card_built",
+    "title": "早期科创信用贷"
+  },
+  {
+    "baseline_relation": "拟新增变体",
+    "conclusion": "线上数据用于核实可比经营，异常或缺失转人工。产品本质仍是信用借款。",
+    "entity_class": "variant",
+    "id": "B02",
+    "limits": "跨主体调用税务数据、数据错误自动审批、授权撤回仍调用",
+    "primary_id": "FK-P-online-tech-credit",
+    "required_review": "授权数据、税务/经营记录、线上与人工复核边界，区分线上渠道和实质产品。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s06",
+      "FK-S-v110-s18",
+      "FK-S-citic-dongguan"
+    ],
+    "status": "card_built",
+    "title": "科创线上信用贷"
+  },
+  {
+    "baseline_relation": "拟新增客群产品变体",
+    "conclusion": "专精特新客群标签帮助筛选可比较运营。技术复用、集中度与真实商业化限定信用。",
+    "entity_class": "variant",
+    "id": "B03",
+    "limits": "过期称号、唯一客户贡献过高且欠款异常",
+    "primary_id": "FK-P-specialized-sme-credit",
+    "required_review": "资质有效、技术商业化、持续经营、客户集中度，不能凭称号直接通过。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-v110-s05",
+      "FK-S-v110-s22",
+      "FK-S-szrcb-lending"
+    ],
+    "status": "card_built",
+    "title": "专精特新及高成长企业信用贷"
+  },
+  {
+    "baseline_relation": "深化 FK-P-score-credit",
+    "conclusion": "积分用于外部经营画像。实际受理版本、区域及资信判断单列。",
+    "entity_class": "policy",
+    "id": "B04",
+    "limits": "异地、旧评分或无许可；积分被当成审批决定",
+    "primary_id": "FK-P-score-credit",
+    "required_review": "区分真实地方积分政策、模拟银行风险判断和个案结果；不编造分数阈值。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-sh-score",
+      "FK-S-sh-score-v2",
+      "FK-S-national-score-v2",
+      "FK-S-lifecycle",
+      "FK-S-v110-s23"
+    ],
+    "status": "card_built",
+    "title": "创新积分信用融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-guarantee",
+    "conclusion": "银行发贷款，适格担保及再担保提供协定分险，分别核代偿、反担保、追偿和展期。",
+    "entity_class": "policy",
+    "id": "B05",
+    "limits": "未签合作或担保、地域不适用、银行自留风险未核",
+    "primary_id": "FK-P-guarantee",
+    "required_review": "政策窗口、地区、担保机构资格、风险分担、期限及责任。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-guarantee",
+      "FK-S-national-guarantee",
+      "FK-S-v110-s18",
+      "FK-S-v110-s02"
+    ],
+    "status": "research_reserve",
+    "title": "科技政策性担保贷款"
+  },
+  {
+    "baseline_relation": "深化 FK-P-insurance",
+    "conclusion": "保单承保约定的贷款履约风险，贷款合同独立，核索赔顺序、免赔、追偿及拒赔。",
+    "entity_class": "research",
+    "id": "B06",
+    "limits": "混淆供应商对业主的项目履约担保；以投保意向作风险缓释",
+    "primary_id": "FK-P-insurance",
+    "required_review": "保险责任与除外、银行贷款与保单是两份机制，区别项目履约保函。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-lifecycle",
+      "FK-S-first-set",
+      "FK-S-v110-s18"
+    ],
+    "status": "research_reserve",
+    "title": "科技履约保证保险融资"
+  },
+  {
+    "baseline_relation": "新增政策研究路径",
+    "conclusion": "地方导向可用于数据企业增信沟通，有独立经办和政策窗证据才核路径。",
+    "entity_class": "policy",
+    "id": "B07",
+    "limits": "政策鼓励直接写为正式受理；用估值顶现金",
+    "primary_id": "FK-P-data-guarantee-policy",
+    "required_review": "政策提出与已开放受理分开，数据企业资格、担保安排、订单现金流。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s29"
+    ],
+    "status": "research_reserve",
+    "title": "数据企业政策性担保融资（数商类）"
+  },
+  {
+    "baseline_relation": "深化 FK-P-equity-debt",
+    "conclusion": "机构股权投资与贷款各尽调，各自承担风险。实缴和用途约束影响融资判断，权益交易按法律权限。",
+    "entity_class": "product",
+    "id": "C01",
+    "limits": "签约作到资、出资限制掩盖缺口、仅以退出或下轮融资偿还",
+    "primary_id": "FK-P-equity-debt",
+    "required_review": "投资方尽调、投资意向/签约/到账、资金限制、独立偿债、共同贷后；股权投资不等于银行必贷。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-sh-tech",
+      "FK-S-national-tech",
+      "FK-S-icbc",
+      "FK-S-v110-s03",
+      "FK-S-v110-s18",
+      "FK-S-v110-s22",
+      "FK-S-interest-case",
+      "FK-S-sh-investor-v11"
+    ],
+    "status": "card_built",
+    "title": "科创投贷联动贷款（外部机构股权投资协同）"
+  },
+  {
+    "baseline_relation": "深化 FK-P-step-interest",
+    "conclusion": "基础息与成长事件触发的附加息按书面条款两段理解。比较提前清偿、迟触发、未触发与累计上限。",
+    "entity_class": "research",
+    "id": "C02",
+    "limits": "用融资新闻确认触发；单看基础利率；提前还款后是否保留附息无约定",
+    "primary_id": "FK-P-step-interest",
+    "required_review": "前期基础利息、后续约定触发、触发期间、累计成本、提前还款与压力测试；不能直接当作浮动LPR贷款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-interest-case",
+      "FK-S-v110-s07",
+      "FK-S-v110-s10",
+      "FK-S-szrcb-lending",
+      "FK-S-shrcb-2024"
+    ],
+    "status": "research_reserve",
+    "title": "成长触发式利息贷款"
+  },
+  {
+    "baseline_relation": "深化 FK-P-warrant",
+    "conclusion": "独立识别信贷方与适格选择权权利人。存量股转让对应出让股东，增资认购对应公司及现有股东稀释。",
+    "entity_class": "research",
+    "id": "C03",
+    "limits": "误认银行直接持股、未获股东授权、将选择权当股权质押或偿债",
+    "primary_id": "FK-P-warrant",
+    "required_review": "适格权利主体、存量股转让/增资认购、行权与退出、稀释和利益冲突；与股权质押不同。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-warrant",
+      "FK-S-national-tech",
+      "FK-S-warrant-offer",
+      "FK-S-v110-s07",
+      "FK-S-v110-s10",
+      "FK-S-hz-option"
+    ],
+    "status": "research_reserve",
+    "title": "附股权选择权贷款"
+  },
+  {
+    "baseline_relation": "新增组合方案（不重复计产品）",
+    "conclusion": "股权到账和附息贷款分别订约。资金限制先确认，触发分摊及累计成本单独约定。",
+    "entity_class": "solution",
+    "id": "C04",
+    "limits": "强制绑定股权与附息；重复计费；声称资金到位可保证授信",
+    "primary_id": "FK-P-equity-trigger-plan",
+    "required_review": "各合同独立、总成本及适用条件并行；不存在必然绑定或自动行权。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-v110-s07",
+      "FK-S-interest-case"
+    ],
+    "status": "research_reserve",
+    "title": "投贷联动与成长利息组合方案"
+  },
+  {
+    "baseline_relation": "新增组合方案（不重复计产品）",
+    "conclusion": "借款、股权投资、选择权由各自有资格主体签署，公开数据只支持机制研究。",
+    "entity_class": "solution",
+    "id": "C05",
+    "limits": "由同一模糊角色控制所有合同；已质押股权未查限制",
+    "primary_id": "FK-P-equity-option-plan",
+    "required_review": "明确合作方及合同主体、风险收益如何衔接，不声称银行可直接投股。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-v110-s07",
+      "FK-S-hz-option",
+      "FK-S-warrant-offer"
+    ],
+    "status": "research_reserve",
+    "title": "投贷联动与股权选择权组合方案"
+  },
+  {
+    "baseline_relation": "深化 FK-P-rd-working",
+    "conclusion": "研发人工、消耗材料、试验和外包等经常性支出，按立项和凭证绑定用途及进度。",
+    "entity_class": "product",
+    "id": "D01",
+    "limits": "设备资本化混入周转、费用未发生或既有补助已覆盖",
+    "primary_id": "FK-P-rd-working",
+    "required_review": "工资、材料、试验、研发外包等费用，预算/现金消耗/还款来源；研究长期研发资金使用规则。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-working",
+      "FK-S-spdb-rd",
+      "FK-S-v110-s03",
+      "FK-S-v110-s01",
+      "FK-S-cib-rd"
+    ],
+    "status": "card_built",
+    "title": "研发运营支出贷款"
+  },
+  {
+    "baseline_relation": "深化 FK-P-rd-fixed",
+    "conclusion": "研发设施、设备和长期安装项目归资本性支出，按购置、安装、验收及投运安排提款。",
+    "entity_class": "product",
+    "id": "D02",
+    "limits": "只购买服务或耗材；项目主体与资产权利不一致；资本金不可用",
+    "primary_id": "FK-P-rd-fixed",
+    "required_review": "研发设施、实验设备等项目资本性用途；项目测算、投资手续及提款计划。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-fixed",
+      "FK-S-industrial",
+      "FK-S-lease",
+      "FK-S-v110-s03",
+      "FK-S-v110-s01",
+      "FK-S-cib-rd"
+    ],
+    "status": "card_built",
+    "title": "研发固定资产贷款"
+  },
+  {
+    "baseline_relation": "深化 FK-P-fixed",
+    "conclusion": "生产技改、更新、产线扩产按项目建设管理。比较增量效率、订单消化和既有设备处置。",
+    "entity_class": "product",
+    "id": "D03",
+    "limits": "新产能无消纳；把贴息当已到位；存量和扩产重复入账",
+    "primary_id": "FK-P-fixed",
+    "required_review": "区分研发资产、生产扩产及技改，政策贴息为单独资格。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-fixed",
+      "FK-S-industrial",
+      "FK-S-v110-s01",
+      "FK-S-v110-s02",
+      "FK-S-equipment-policy-v11",
+      "FK-S-relending-v11"
+    ],
+    "status": "card_built",
+    "title": "技术改造及设备更新专项贷款"
+  },
+  {
+    "baseline_relation": "新增产品变体/服务",
+    "conclusion": "续贷为真实存续经营安排，循环额处理多次经营周转，分别查到期、已占用和新用途。",
+    "entity_class": "variant",
+    "id": "D04",
+    "limits": "借新还旧掩盖逾期、抽走新增资金或无真实经营；假设续贷自动获批",
+    "primary_id": "FK-P-continuity-working",
+    "required_review": "区分真实经营需要、循环额度、续贷与风险掩盖，按适用监管核实。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s29",
+      "FK-S-renewal-notice-v11"
+    ],
+    "status": "card_built",
+    "title": "科创企业续贷及循环周转安排"
+  },
+  {
+    "baseline_relation": "深化 FK-P-ip",
+    "conclusion": "依法可处分的专利、商标、著作权等设立质押，权属、登记、估值和处置分别判断。",
+    "entity_class": "product",
+    "id": "E01",
+    "limits": "纠纷、无权处分、非维护权、证书数量充作现金偿付",
+    "primary_id": "FK-P-ip",
+    "required_review": "专利、商标、著作权、软件著作权等依法可处置权益；核权属、质押登记、估值与退出，不以数量直接授信。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-ip",
+      "FK-S-civil",
+      "FK-S-v110-s27",
+      "FK-S-v110-s26"
+    ],
+    "status": "card_built",
+    "title": "知识产权质押融资"
+  },
+  {
+    "baseline_relation": "新增独立机制；进一步核对同业正式资料",
+    "conclusion": "以可转让股份或股权作为担保，核上游公司价值与优先权、股东及章程限制和处置难度。",
+    "entity_class": "product",
+    "id": "E02",
+    "limits": "受限锁定、无法登记、价值全部依赖借款方本身；与认股混淆",
+    "primary_id": "FK-P-equity-pledge",
+    "required_review": "股份可处分、限制、估值、流动性、质权实现；不与认股选择权混同。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s07",
+      "FK-S-civil",
+      "FK-S-gw-equity-pledge"
+    ],
+    "status": "card_built",
+    "title": "股权质押融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-license-income",
+    "conclusion": "许可收益融资以已形成且可执行的付款请求权为基础，未来里程碑及销售分成单列概率。",
+    "entity_class": "research",
+    "id": "E03",
+    "limits": "只看总交易对价；未完成条件；付款可撤回或相同权利已融资",
+    "primary_id": "FK-P-license-income",
+    "required_review": "已形成可执行付款请求权与未来或有里程碑分开；核可转让性及重复融资。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-license",
+      "FK-S-civil",
+      "FK-S-v110-s17",
+      "FK-S-v110-s26"
+    ],
+    "status": "research_reserve",
+    "title": "知识产权许可收益权融资"
+  },
+  {
+    "baseline_relation": "拟新增探索型产品",
+    "conclusion": "数据产品登记是识别线索，单独查合法来源、用途授权、可处分范围及登记处置路径。",
+    "entity_class": "research",
+    "id": "E04",
+    "limits": "个人数据或合同禁止转让、只有入表、权利与所供品不一致",
+    "primary_id": "FK-P-data-ip-pledge",
+    "required_review": "数据来源、加工权、使用限制、可处分性、登记、回款与安全；禁止将数据入表或证书等同于抵押价值。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s25",
+      "FK-S-v110-s26",
+      "FK-S-civil"
+    ],
+    "status": "research_reserve",
+    "title": "数据知识产权质押融资"
+  },
+  {
+    "baseline_relation": "新增探索型产品变体",
+    "conclusion": "商业秘密保护与数据权益安排并行，分别查控制措施、可处分性和组合风险相关性。",
+    "entity_class": "variant",
+    "id": "E05",
+    "limits": "向不适格人员发送秘密、重复计权、权利可在违约时无法转移",
+    "primary_id": "FK-P-secret-data-combination",
+    "required_review": "保密、合法权利、组合风险和处置；登记支持不等于银行已受理。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s25"
+    ],
+    "status": "research_reserve",
+    "title": "商业秘密与数据知识产权组合增信"
+  },
+  {
+    "baseline_relation": "拟新增变体/组合方案",
+    "conclusion": "著作权质押、许可/发行收入与保险担保是不同工具。查版本、共有人及第三方代码后单列可转让请求权。",
+    "entity_class": "solution",
+    "id": "E06",
+    "limits": "拥有代码不等于有全部著作权；名称登记不代表可处置",
+    "primary_id": "FK-P-copyright-software",
+    "required_review": "区分著作权本身质押、许可/发行收益融资、保险和担保。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s27",
+      "FK-S-v110-s26"
+    ],
+    "status": "card_built",
+    "title": "版权及软件知识产权金融服务"
+  },
+  {
+    "baseline_relation": "新增资本市场合作工具",
+    "conclusion": "ABS在适用交易所等场景按对应资管及挂牌规则，ABN按银行间发行规则；基础资产及现金归集须独立核。",
+    "entity_class": "partner",
+    "id": "E07",
+    "limits": "只有专利估值、单一或有收入、破产隔离及参与方不明",
+    "primary_id": "FK-P-ip-securitization",
+    "required_review": "真实现金流、基础资产、权属、结构、服务机构和市场规则；非普通质押贷款，ABS与ABN分别标市场。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s26",
+      "FK-S-sse-bond-guide-v11",
+      "FK-S-nafmii-scitech"
+    ],
+    "status": "card_built",
+    "title": "知识产权ABS/ABN融资咨询"
+  },
+  {
+    "baseline_relation": "新增合作服务/待深查",
+    "conclusion": "先用后转属于权利交易安排，明确试用、保密、交付和终止。知识产权保险由适格保险方按承保条款提供。",
+    "entity_class": "solution",
+    "id": "E08",
+    "limits": "试用等于权利转让、保险等于履约或所有争议可赔",
+    "primary_id": "FK-P-ip-coverage-use-first",
+    "required_review": "保护范围、责任、保费、赔付和转化合同，非银行自营保险。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s26",
+      "FK-S-v110-s27",
+      "FK-S-sh-tech-insurance-report"
+    ],
+    "status": "card_built",
+    "title": "知识产权保险及科技成果先用后转服务"
+  },
+  {
+    "baseline_relation": "深化 FK-P-compute",
+    "conclusion": "服务采购核资源规格、用量、折扣、预付及是否可退，和自建资产路线分开。",
+    "entity_class": "research",
+    "id": "F01",
+    "limits": "把Token或调用增长计收入、购机列服务、供应商责任模糊",
+    "primary_id": "FK-P-compute",
+    "required_review": "GPU云租用、预付算力服务合同、使用与净回款；Token消耗绝非收入或授信依据。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-compute",
+      "FK-S-working",
+      "FK-S-v110-s12",
+      "FK-S-v110-s21"
+    ],
+    "status": "research_reserve",
+    "title": "算力服务采购融资"
+  },
+  {
+    "baseline_relation": "新增行业方案；复用固定资产/租赁机制",
+    "conclusion": "机房、供电、设备、冷却与运维是建设项目，对比购买、直租和云采购；供应方与使用方分开。",
+    "entity_class": "solution",
+    "id": "F02",
+    "limits": "买设备即假设有客户；忽略能耗和折旧、回款主体错配",
+    "primary_id": "FK-P-compute-infra",
+    "required_review": "自建算力和采购算力不同；设备权属、能耗、利用率、供电、长期客户合同、运营现金流。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s12",
+      "FK-S-v110-s03"
+    ],
+    "status": "card_built",
+    "title": "智算设施建设及设备融资"
+  },
+  {
+    "baseline_relation": "新增行业方案；复用研发机制",
+    "conclusion": "数据许可、训练、评测和工程人力分工作包，按版本目标评估。设备归集另走固定资产。",
+    "entity_class": "solution",
+    "id": "F03",
+    "limits": "调用量当研发成果；数据授权无法覆盖训练；重复计云费及资本化",
+    "primary_id": "FK-P-model-rd-plan",
+    "required_review": "训练、数据、评测、工程团队及版本里程碑；不将单纯模型调用量等同研发成果。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s12",
+      "FK-S-v110-s03"
+    ],
+    "status": "card_built",
+    "title": "AI模型研发资金方案"
+  },
+  {
+    "baseline_relation": "深化 FK-P-chip",
+    "conclusion": "流片费用包括EDA/IP、掩膜、晶圆、封测及验证，研发失败和重流片要分别列情景。",
+    "entity_class": "research",
+    "id": "F04",
+    "limits": "流片未成即认定量产；研发费用用订单融资替代",
+    "primary_id": "FK-P-chip",
+    "required_review": "设计、EDA/IP、流片、封测费用及技术/商业验证；失败及重流片情景。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-chip",
+      "FK-S-industrial",
+      "FK-S-v110-s13",
+      "FK-S-shrcb-2024"
+    ],
+    "status": "research_reserve",
+    "title": "芯片流片及封测专项融资"
+  },
+  {
+    "baseline_relation": "拟新增芯片子产品或场景变体",
+    "conclusion": "量产产能预付款围绕具体晶圆合同和有效供货订单，和首次验证流片分开。",
+    "entity_class": "variant",
+    "id": "F05",
+    "limits": "没有量产验证；可撤销订单、不可退且无替代转移安排",
+    "primary_id": "FK-P-wafer-prepay",
+    "required_review": "订单、晶圆厂产能合同、预付款不可退风险、产品良率和后续回款，区别首次流片。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s13",
+      "FK-S-chip",
+      "FK-S-shrcb-2024"
+    ],
+    "status": "card_built",
+    "title": "晶圆产能预付款融资"
+  },
+  {
+    "baseline_relation": "新增行业方案",
+    "conclusion": "供应商建气站和管线，或承担服务运营。长期供气合同、场所及安全合规决定是否适用资产融资。",
+    "entity_class": "solution",
+    "id": "F06",
+    "limits": "以零散需求当稳定承购；安全许可未决；装置不可转移未评估",
+    "primary_id": "FK-P-gas-station-plan",
+    "required_review": "长期供气协议、气站设备、管线、纯化能力、供气需求和安全运营。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s14"
+    ],
+    "status": "card_built",
+    "title": "半导体特种气体设施及运营融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-clinical",
+    "conclusion": "按可核临床阶段、合同与当期支出安排分段；失败、延期、暂停和更换服务机构触发停止评估。",
+    "entity_class": "research",
+    "id": "F07",
+    "limits": "预计商业化或里程碑当确定偿付；风险事件未处理直接续贷",
+    "primary_id": "FK-P-clinical",
+    "required_review": "药物/器械临床阶段、监管批准、试验合同、预算、失败退出；不以预计商业化替代偿债。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-clinical",
+      "FK-S-lifecycle",
+      "FK-S-v110-s12",
+      "FK-S-v110-s18",
+      "FK-S-picc-pilot"
+    ],
+    "status": "research_reserve",
+    "title": "临床试验阶段融资"
+  },
+  {
+    "baseline_relation": "新增研究卡",
+    "conclusion": "研发管线是项目集合。逐件辨专利、许可、应收等可质押权利及法律登记路径。",
+    "entity_class": "research",
+    "id": "F08",
+    "limits": "把估值模型或整体研发项目视为自带质权；合同禁止转让",
+    "primary_id": "FK-P-pipeline-pledge",
+    "required_review": "明确究竟质押何种合法权益、登记和处置路径，研发管线估值不是当然押品；先核真实产品结构。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s18"
+    ],
+    "status": "research_reserve",
+    "title": "生物医药研发管线质押融资"
+  },
+  {
+    "baseline_relation": "新增行业子方案",
+    "conclusion": "转出许可将首款、研发里程碑、销售提成分列，分别安排外汇、结算和已确权收益融资。",
+    "entity_class": "solution",
+    "id": "F09",
+    "limits": "总交易潜在额充作现金；付款条件未成就；实际收款人和合同错位",
+    "primary_id": "FK-P-license-out",
+    "required_review": "首付款、里程碑、销售分成、外汇及或有支付，避免把潜在总交易额当已到账。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s17",
+      "FK-S-license",
+      "FK-S-fx",
+      "FK-S-shrcb-2024"
+    ],
+    "status": "card_built",
+    "title": "生物医药许可转出融资（License-out）"
+  },
+  {
+    "baseline_relation": "新增行业子方案",
+    "conclusion": "受许可方支付阶段对价，按地域、条款、继续研发责任及商业化成本讨论资金、结算和退费风险。",
+    "entity_class": "solution",
+    "id": "F10",
+    "limits": "混同许可收入融资；忽略附加开支或权利限制；目标尚不合法取得",
+    "primary_id": "FK-P-license-in",
+    "required_review": "许可费、里程碑付款、研发/销售计划、资金缺口及合规；与转出应收不同。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s17",
+      "FK-S-license",
+      "FK-S-fx"
+    ],
+    "status": "card_built",
+    "title": "生物医药许可引进融资（License-in）"
+  },
+  {
+    "baseline_relation": "新增研究/合作方案",
+    "conclusion": "新设主体、授权权利与风险投资相互影响。确认境内外主体角色及资本、税务和跨境合规。",
+    "entity_class": "partner",
+    "id": "F11",
+    "limits": "未注册直接做借款主体；复制母公司执照/回款；投资意向当到账",
+    "primary_id": "FK-P-license-newco",
+    "required_review": "新设主体、知识产权授权、股权投资及跨境交易分工；非自动贷款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s17",
+      "FK-S-license",
+      "FK-S-fx"
+    ],
+    "status": "card_built",
+    "title": "生物医药NewCo交易金融服务"
+  },
+  {
+    "baseline_relation": "新增行业方案",
+    "conclusion": "研发、车规验证、车型定点、样件、SOP与量产分阶段识别。定点给排期线索，货物融资仍看生效订单。",
+    "entity_class": "solution",
+    "id": "F12",
+    "limits": "以定点当订单，忽略验证撤销和质保，研发用途混采购",
+    "primary_id": "FK-P-autonomous-driving",
+    "required_review": "研发、车规验证、定点、样件、SOP、量产；不要把定点信号当销售订单。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s15"
+    ],
+    "status": "card_built",
+    "title": "智能驾驶产业融资"
+  },
+  {
+    "baseline_relation": "新增行业方案",
+    "conclusion": "只分析合法商业项目的研制、制造、发射或运营不可互换的合同义务、交割节点和资金。",
+    "entity_class": "solution",
+    "id": "F13",
+    "limits": "研发计划当交付、发射成功即认定运营回款、未核出口合规",
+    "primary_id": "FK-P-commercial-space",
+    "required_review": "研制、制造、发射、运营不同付款与风险，按合法商业项目核实，不提供受限技术细节。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s16"
+    ],
+    "status": "card_built",
+    "title": "商业航天及空间装备产业融资"
+  },
+  {
+    "baseline_relation": "新增行业方案；进一步查同业",
+    "conclusion": "样机试制、BOM采购测试、现场交付和售后回款分别规划。设备自有和直租按使用处置比较。",
+    "entity_class": "solution",
+    "id": "F14",
+    "limits": "仅样机演示；返工、维保和备件无预算；试用可退未披露",
+    "primary_id": "FK-P-robotics-industrialization",
+    "required_review": "样机、BOM采购、客户验证、交付维护及回款；配套保函、租赁。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s11",
+      "FK-S-v110-s12",
+      "FK-S-v110-s01",
+      "FK-S-industrial"
+    ],
+    "status": "card_built",
+    "title": "机器人研发、样机及量产融资"
+  },
+  {
+    "baseline_relation": "新增行业方案；进一步查同业",
+    "conclusion": "中试放大到量产，按技术良率与批次一致性、认证、潜在需求和环境合规研判。",
+    "entity_class": "solution",
+    "id": "F15",
+    "limits": "小样性能直接外推至可商业化；缺少处置三废方案；软报价作订单",
+    "primary_id": "FK-P-materials-pilot-scale",
+    "required_review": "工艺放大、良率、认证、长期采购协议、资本支出及环境合规。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-v110-s01",
+      "FK-S-v110-s05",
+      "FK-S-industrial",
+      "FK-S-sh-pilot-finance"
+    ],
+    "status": "card_built",
+    "title": "新能源/新材料中试与扩产融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-order",
+    "conclusion": "支持已生效订单下采购备货和生产，保留取消、验收及重复融资核查。",
+    "entity_class": "product",
+    "id": "G01",
+    "limits": "意向订单、预付已覆盖资金、交易已完成应验收后路由",
+    "primary_id": "FK-P-order",
+    "required_review": "采购/备货/验收前的垫资，核取消条件、重复融资及销售回款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-order",
+      "FK-S-chain-policy",
+      "FK-S-v110-s04"
+    ],
+    "status": "card_built",
+    "title": "货物订单备货融资"
+  },
+  {
+    "baseline_relation": "拟新增产品变体，承接 FK-R-working-project",
+    "conclusion": "服务合同下工资、外包和算力投入形成验收前垫资；区别货物库存、研发和订阅经营。",
+    "entity_class": "variant",
+    "id": "G02",
+    "limits": "未授权的需求单，预付覆盖全部成本，未交付误作确权",
+    "primary_id": "FK-P-service-project-working",
+    "required_review": "软件/AI专业服务合同，工资、外包及算力投入，非货物存货融资；分期付款及验收。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s21"
+    ],
+    "status": "card_built",
+    "title": "服务项目交付垫资融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-factor",
+    "conclusion": "基于已形成可转让应收的让与与融资。区分有追索/无追索及质量争议、退货与抵扣。",
+    "entity_class": "product",
+    "id": "G03",
+    "limits": "验收未确认、权利不得转让、争议、重复质押或保理",
+    "primary_id": "FK-P-factor",
+    "required_review": "区分有追索/无追索、确权和转让、付款义务、争议与退货。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-factor",
+      "FK-S-civil",
+      "FK-S-chain-policy"
+    ],
+    "status": "card_built",
+    "title": "已确认应收账款保理"
+  },
+  {
+    "baseline_relation": "深化 FK-P-chain",
+    "conclusion": "核链主真实付款义务、链级和权利让与，平台记账仅是便捷凭证。",
+    "entity_class": "product",
+    "id": "G04",
+    "limits": "多层凭证脱离真实交易；链主未确认；虚构贸易流",
+    "primary_id": "FK-P-chain",
+    "required_review": "真实贸易、链主付款义务、链上多级风险；平台记账不是确权。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-chain-policy",
+      "FK-S-civil",
+      "FK-S-v110-s04",
+      "FK-S-v110-s18",
+      "FK-S-abc-chain-v11"
+    ],
+    "status": "card_built",
+    "title": "链主确权供应链融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-buyer-payable",
+    "conclusion": "买方为真实采购融资，按合同使用资金定向支付；卖方债权独立、须核防双端重复。",
+    "entity_class": "product",
+    "id": "G05",
+    "limits": "买方角色、采购内容和付款资金主体不一致；买卖方同时融资未揭示",
+    "primary_id": "FK-P-buyer-payable",
+    "required_review": "买方与卖方分别核资，资金用途、付款和单据、重复融资控制。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-chain-policy",
+      "FK-S-industrial",
+      "FK-S-v110-s04",
+      "FK-S-abc-trade-v11"
+    ],
+    "status": "card_built",
+    "title": "供应链买方采购融资"
+  },
+  {
+    "baseline_relation": "新增机制，进一步查银行具体产品",
+    "conclusion": "存货实物与依法有效仓单需要核货权及可控制、出入库和重复质押。",
+    "entity_class": "product",
+    "id": "G06",
+    "limits": "质押库存不存在、同货反复出单、易损滞销无替代处置",
+    "primary_id": "FK-P-inventory-warehouse",
+    "required_review": "货权、监管仓、价格波动、处置与重复质押。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s01",
+      "FK-S-v110-s02",
+      "FK-S-ccb-inventory",
+      "FK-S-icbc-warehouse",
+      "FK-S-civil"
+    ],
+    "status": "card_built",
+    "title": "存货/仓单质押融资"
+  },
+  {
+    "baseline_relation": "新增工具，进一步查银行官方产品及监管",
+    "conclusion": "银行承兑是承兑方到期付款义务。申请人准备到期备款，贴现需求由持票人另行提出。",
+    "entity_class": "product",
+    "id": "G07",
+    "limits": "虚假贸易、以承兑无限滚动代偿、把保证金政策当必然",
+    "primary_id": "FK-P-bank-acceptance",
+    "required_review": "承兑责任、真实贸易、保证金及到期资金；不同于票据贴现。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s04",
+      "FK-S-bill-rules-v11"
+    ],
+    "status": "card_built",
+    "title": "银行承兑汇票业务"
+  },
+  {
+    "baseline_relation": "新增机制；贴现和票据变体分别说明",
+    "conclusion": "持票人未到期票据贴现。商业承兑、银行承兑、供应链票据的真实权利、基础交易及承兑风险分开。",
+    "entity_class": "product",
+    "id": "G08",
+    "limits": "重复贴现、背书不连续、无真实贸易或将供应链记账直接当票据",
+    "primary_id": "FK-P-commercial-bill-discount",
+    "required_review": "票据真实性、权利链、承兑人、到期风险；适用监管独立核验。",
+    "secondary_ids": [
+      "FK-P-supply-chain-bill"
+    ],
+    "source_ids": [
+      "FK-S-v110-s04",
+      "FK-S-bill-rules-v11",
+      "FK-S-chain-policy"
+    ],
+    "status": "card_built",
+    "title": "商业汇票贴现及供应链票据融资"
+  },
+  {
+    "baseline_relation": "拟新增保函子产品",
+    "conclusion": "投标义务保函防止违反投标承诺，核开标窗口、受益人及撤标触发。",
+    "entity_class": "variant",
+    "id": "G09",
+    "limits": "投标资格不明、无限期赔付、误作周转贷款",
+    "primary_id": "FK-P-bid-bond",
+    "required_review": "招投标义务与赔付触发；不作为现金贷款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-bond"
+    ],
+    "status": "card_built",
+    "title": "投标保函"
+  },
+  {
+    "baseline_relation": "深化 FK-P-bond",
+    "conclusion": "履约保函担保合同义务。检索有效期、条件、索赔程序和银行承担范围。",
+    "entity_class": "product",
+    "id": "G10",
+    "limits": "索赔触发模糊、金额/期限与合同不匹配、将保函作为现金支出",
+    "primary_id": "FK-P-bond",
+    "required_review": "交付履约义务、有效期、索赔条款、反担保及客户真实需求。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-bond",
+      "FK-S-v110-s18"
+    ],
+    "status": "card_built",
+    "title": "履约保函"
+  },
+  {
+    "baseline_relation": "新增保函子产品",
+    "conclusion": "预付款保函保障按合同返还或抵扣未核销预付款；与履约保函及项目垫资次序分开。",
+    "entity_class": "variant",
+    "id": "G11",
+    "limits": "预付款不存在；责任不随进度核销；一笔风险重复担保",
+    "primary_id": "FK-P-advance-payment-bond",
+    "required_review": "保障合同预付款返还，不混同履约保函和垫资融资。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-bond"
+    ],
+    "status": "card_built",
+    "title": "预付款保函"
+  },
+  {
+    "baseline_relation": "深化 FK-P-lease-direct",
+    "conclusion": "适格出租人购买设备，承租人按合同使用并付租金。查残值、资产控制和替代。",
+    "entity_class": "partner",
+    "id": "G12",
+    "limits": "无形服务误作租赁物、供应商与设备不能核、资方不适格",
+    "primary_id": "FK-P-lease-direct",
+    "required_review": "出租方采购与承租使用、租金来源、资产价值；合作机构工具。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-lease",
+      "FK-S-lease-base",
+      "FK-S-fixed",
+      "FK-S-bocom-lease",
+      "FK-S-v110-s18"
+    ],
+    "status": "card_built",
+    "title": "设备融资租赁直租"
+  },
+  {
+    "baseline_relation": "深化 FK-P-lease-back",
+    "conclusion": "企业先转让存量资产，再从出租人租回使用。必须是真实可处分的租赁物和实际交易。",
+    "entity_class": "partner",
+    "id": "G13",
+    "limits": "不存在的资产、重复抵押、残值高估、以租赁绕拒贷",
+    "primary_id": "FK-P-lease-back",
+    "required_review": "既有资产转让和回租、权属与价值、资金用途；不能虚构资产。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-lease",
+      "FK-S-lease-base",
+      "FK-S-v110-s18",
+      "FK-S-bocom-lease"
+    ],
+    "status": "card_built",
+    "title": "设备售后回租"
+  },
+  {
+    "baseline_relation": "深化 FK-P-ma；区分正式模拟融资与咨询",
+    "conclusion": "区分控制性收购、合规参股交易、资产并购。对价、股权变更和交易后现金流一并看。",
+    "entity_class": "product",
+    "id": "H01",
+    "limits": "普通流贷付股权对价，假定试点适用，并购合规无查证",
+    "primary_id": "FK-P-ma",
+    "required_review": "收购方式、对价、控制权、目标经营现金流、交易合规；普通规则和试点区分，核现行规则。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-ma",
+      "FK-S-industrial",
+      "FK-S-v110-s03",
+      "FK-S-v110-s02"
+    ],
+    "status": "card_built",
+    "title": "科技企业并购贷款"
+  },
+  {
+    "baseline_relation": "新增方案，非上市承诺",
+    "conclusion": "为拟上市企业提供账户、资本结构、历史财资规范、顾问转介和股权梳理。",
+    "entity_class": "solution",
+    "id": "H02",
+    "limits": "保证上市时间、把服务等于完成申报、无权分享财务信息",
+    "primary_id": "FK-P-listing-prep-plan",
+    "required_review": "拟上市客群账户、资金管理、融资、顾问转介、股权架构；不假设通过上市审核。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s05",
+      "FK-S-v110-s22",
+      "FK-S-v110-s18",
+      "FK-S-sse-star",
+      "FK-S-nbcb-adviser"
+    ],
+    "status": "card_built",
+    "title": "科技企业上市筹备金融服务"
+  },
+  {
+    "baseline_relation": "深化 FK-P-sci-bond",
+    "conclusion": "区分交易所科创公司债、银行间科技创新债券等市场；发行辅导及承销由适格机构承担。",
+    "entity_class": "partner",
+    "id": "H03",
+    "limits": "将并购作全部发债前提；发行意向视为获批；借款拒绝后推发行债务",
+    "primary_id": "FK-P-sci-bond",
+    "required_review": "发行主体及市场、承销/增信资格、募集用途与偿债；普通研发运营无需并购前提。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-sse-bond",
+      "FK-S-national-tech",
+      "FK-S-icbc",
+      "FK-S-v110-s28",
+      "FK-S-v110-s18",
+      "FK-S-nafmii-scitech",
+      "FK-S-szse-scitech",
+      "FK-S-sse-underwriter-scitech"
+    ],
+    "status": "card_built",
+    "title": "科技企业科技创新债券/债务融资工具服务"
+  },
+  {
+    "baseline_relation": "新增研究或合作方案",
+    "conclusion": "股权投资机构发债的募集与项目、基金扩募和监管约束分别核，企业发行规则不能搬用。",
+    "entity_class": "partner",
+    "id": "H04",
+    "limits": "用未退出项目估值作现金；混淆基金与管理人或银行自身发行",
+    "primary_id": "FK-P-vc-science-bond",
+    "required_review": "与企业发行债券及银行自身发债分别处理，基金募集/扩募和发行主体合规核验。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s28",
+      "FK-S-nafmii-scitech",
+      "FK-S-sse-underwriter-scitech"
+    ],
+    "status": "card_built",
+    "title": "股权投资机构科技创新债券服务"
+  },
+  {
+    "baseline_relation": "新增合作工具",
+    "conclusion": "信用增进方与承销方角色、费用、担保和违约义务独立；银行服务在许可范围。",
+    "entity_class": "partner",
+    "id": "H05",
+    "limits": "未授权承诺承销或增信，保荐/担保混同",
+    "primary_id": "FK-P-bond-support-underwrite",
+    "required_review": "区分银行具备的业务资质与第三方服务，风险承担和合同安排。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s28",
+      "FK-S-nafmii-scitech",
+      "FK-S-szse-scitech",
+      "FK-S-sse-underwriter-scitech"
+    ],
+    "status": "card_built",
+    "title": "科创债信用增进与承销协作"
+  },
+  {
+    "baseline_relation": "深化 FK-P-employee-equity；单独核试点",
+    "conclusion": "经核试点资格后分别识别员工个人出资、企业及持股平台角色，明确授权、锁定、退出和离职。",
+    "entity_class": "research",
+    "id": "H06",
+    "limits": "消费贷股权、企业拿员工身份套用、承诺员工无风险收益",
+    "primary_id": "FK-P-employee-equity",
+    "required_review": "持股对象、主体、用途、试点地区、真实偿付和授权；禁止消费贷替代。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-cmb",
+      "FK-S-icbc",
+      "FK-S-sh-esop",
+      "FK-S-sh-jingan-pilot",
+      "FK-S-v110-s18",
+      "FK-S-v110-s01"
+    ],
+    "status": "research_reserve",
+    "title": "科技企业员工持股融资"
+  },
+  {
+    "baseline_relation": "深化 FK-P-buyback；核现行适用条件",
+    "conclusion": "区分上市公司回购与股东增持的专项政策和封闭资金路径，跟踪实际交割和披露。",
+    "entity_class": "research",
+    "id": "H07",
+    "limits": "普通经营贷进入证券市场、规则失效、竞得股份当偿债",
+    "primary_id": "FK-P-buyback",
+    "required_review": "适用上市公司及股东、专项资金闭环、政策时点；不作为普通经营贷。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-buyback-policy",
+      "FK-S-sse-star",
+      "FK-S-v110-s02"
+    ],
+    "status": "research_reserve",
+    "title": "上市公司股票回购增持贷款"
+  },
+  {
+    "baseline_relation": "深化 FK-P-treasury-mna",
+    "conclusion": "根据并购交割协议准备账户、付款权限、监管或托管及整合现金计划。财资服务无需先申请并购贷款。",
+    "entity_class": "service",
+    "id": "H08",
+    "limits": "无权调用资金、期限与交割不符、把支付服务必绑借款",
+    "primary_id": "FK-P-treasury-mna",
+    "required_review": "交割账户、资金路径、权限与整合现金管理；不把服务必然关联并购借款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-ma",
+      "FK-S-cash",
+      "FK-S-industrial",
+      "FK-S-v110-s03"
+    ],
+    "status": "card_built",
+    "title": "并购交割与投后财资服务"
+  },
+  {
+    "baseline_relation": "深化 FK-P-account",
+    "conclusion": "按主体、授权、经办目的和真实经营需求识别账户功能。资金与关联方账隔离。",
+    "entity_class": "service",
+    "id": "I01",
+    "limits": "主体未核、要求以他人账户代收、承诺一定开户",
+    "primary_id": "FK-P-account",
+    "required_review": "主体、账户用途和合规核验，不承诺开户。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-account",
+      "FK-S-v110-s20"
+    ],
+    "status": "card_built",
+    "title": "科技企业经营账户服务"
+  },
+  {
+    "baseline_relation": "深化 FK-P-settlement",
+    "conclusion": "以真实交易构建收款、退款、平台分账及对账机制，核钱款入账主体和支付资质。",
+    "entity_class": "service",
+    "id": "I02",
+    "limits": "平台毛流水当营业现金，资金借用个人账户，冲抵未核",
+    "primary_id": "FK-P-settlement",
+    "required_review": "真实交易、收款主体、平台分成、退款、净回款与对账；分账应核支付合规。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-account",
+      "FK-S-cash",
+      "FK-S-v110-s20",
+      "FK-S-v110-s21"
+    ],
+    "status": "card_built",
+    "title": "收付结算、对账与分账服务"
+  },
+  {
+    "baseline_relation": "新增服务/现有账户财资变体",
+    "conclusion": "融资款按实际到账、资方约束和公司权限建立收付、分账及现金安排。",
+    "entity_class": "service",
+    "id": "I03",
+    "limits": "将签约新闻当到资；用途违规；把客户没借款当无机会",
+    "primary_id": "FK-P-fundraising-settlement",
+    "required_review": "已到账资金、用途约束、账户安排；无贷款需求也可经营，须客户同意。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-v110-s20"
+    ],
+    "status": "card_built",
+    "title": "募集资金账户及融资款结算服务"
+  },
+  {
+    "baseline_relation": "深化 FK-P-cash",
+    "conclusion": "司库服务梳理分支、子公司资金、授权与预测。集团内部资金归集须处理法律边界。",
+    "entity_class": "service",
+    "id": "I04",
+    "limits": "用一户的授权操作另一户；把暂存受限资金当余额；误以为需要贷",
+    "primary_id": "FK-P-cash",
+    "required_review": "账户权限、现金预测、资金归集及集团边界，资金管理需求非贷款需求。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-cash",
+      "FK-S-v110-s18",
+      "FK-S-v110-s03"
+    ],
+    "status": "card_built",
+    "title": "企业司库与现金管理服务"
+  },
+  {
+    "baseline_relation": "深化 FK-P-payroll",
+    "conclusion": "按用工与薪酬授权安排代发，员工自愿选择个人金融服务。",
+    "entity_class": "service",
+    "id": "I05",
+    "limits": "招聘未形成用工；强绑个人产品；透出同事个人收入或账户",
+    "primary_id": "FK-P-payroll",
+    "required_review": "用工、薪酬安排、授权与个人信息保护；员工权益不强制捆绑。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-account",
+      "FK-S-cash",
+      "FK-S-v110-s18"
+    ],
+    "status": "card_built",
+    "title": "薪酬代发与员工金融服务"
+  },
+  {
+    "baseline_relation": "深化 FK-P-cross",
+    "conclusion": "识别服务贸易真实背景，软件/API/订阅按付费方、币种和平台净额进行收付与结售汇。",
+    "entity_class": "service",
+    "id": "I06",
+    "limits": "个人户过账、货贸和跨境投资混用、将付款意图当真实结算",
+    "primary_id": "FK-P-cross",
+    "required_review": "软件订阅/API/服务出口、平台到账、真实性与合规文件、币种及收款主体。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-fx",
+      "FK-S-v110-s03",
+      "FK-S-v110-s20"
+    ],
+    "status": "card_built",
+    "title": "跨境服务贸易收付与结售汇"
+  },
+  {
+    "baseline_relation": "深化 FK-P-fx-hedge",
+    "conclusion": "仅匹配真实敞口，与币种、方向、期限和风险承受相符；可选择自然对冲。",
+    "entity_class": "partner",
+    "id": "I07",
+    "limits": "无敞口、超额套保、以收益预测代替风险管理",
+    "primary_id": "FK-P-fx-hedge",
+    "required_review": "真实外汇敞口、期限和风险承受；不作投机性交易推荐。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-fx",
+      "FK-S-cash",
+      "FK-S-v110-s03"
+    ],
+    "status": "card_built",
+    "title": "外汇风险管理"
+  },
+  {
+    "baseline_relation": "新增工具，继续查银行官方",
+    "conclusion": "货物出口贸易融资以真实装运、单证或已形成债权；服务出口须核合同与交付，按适格工具另判。",
+    "entity_class": "product",
+    "id": "I08",
+    "limits": "订单尚未装运就按应收；保险范围无证；重复登记",
+    "primary_id": "FK-P-export-receivable",
+    "required_review": "货物/服务分开；装运、应收、出口信用保障及回款。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-boc-export-factoring",
+      "FK-S-fx"
+    ],
+    "status": "card_built",
+    "title": "出口贸易融资及出口应收融资"
+  },
+  {
+    "baseline_relation": "新增工具，继续查银行官方",
+    "conclusion": "外贸信用证按符合单据条件付款，信用证承诺、进口押汇与设备长期融资分开。",
+    "entity_class": "solution",
+    "id": "I09",
+    "limits": "不符点未处理；把信用证当设备贷款；不考虑售后及维修",
+    "primary_id": "FK-P-import-lc-equipment",
+    "required_review": "信用证、付款和融资角色区分；设备合同、交付及外汇风险。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-boc-import-lc",
+      "FK-S-fx"
+    ],
+    "status": "card_built",
+    "title": "跨境信用证与进口设备融资"
+  },
+  {
+    "baseline_relation": "新增组合方案",
+    "conclusion": "出海区分直接贸易、平台服务、境外设立、并购与跨境上市，配套结算、财资及专业协作。",
+    "entity_class": "solution",
+    "id": "I10",
+    "limits": "不看监管和主体直接按同一种跨境收款；无授权推套保",
+    "primary_id": "FK-P-tech-global-plan",
+    "required_review": "出海贸易、投资、并购、设立主体、境外上市及全球现金管理；按资格和合规路径配置。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s03",
+      "FK-S-fx",
+      "FK-S-nbcb-adviser"
+    ],
+    "status": "card_built",
+    "title": "科技出海综合金融服务方案"
+  },
+  {
+    "baseline_relation": "新增合作子工具；拆细 FK-P-tech-insurance",
+    "conclusion": "保险方承保特定研发、中试和试验责任或费用损失。实际保费、免责、免赔和赔付证据依合同。",
+    "entity_class": "partner",
+    "id": "I11",
+    "limits": "把所有技术失败都计可赔；理赔没有支出和过程记录",
+    "primary_id": "FK-P-rd-insurance",
+    "required_review": "研发/中试失败等保险是否可投保、实际承保事件与除外，独立于融资。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-v110-s02",
+      "FK-S-picc-pilot",
+      "FK-S-sh-tech-insurance-report"
+    ],
+    "status": "card_built",
+    "title": "科技研发保险"
+  },
+  {
+    "baseline_relation": "深化 FK-P-tech-insurance；独立变体",
+    "conclusion": "首台套/首批次按实际适用目录和产品责任保单核查。生产方、采购方及承保方分别履约。",
+    "entity_class": "partner",
+    "id": "I12",
+    "limits": "适用目录过期、事故原因除外、保费补偿未获批准",
+    "primary_id": "FK-P-tech-insurance",
+    "required_review": "保险承保主体、产品适用目录、赔付风险、政策有效期；不是普遍政策补助。",
+    "secondary_ids": [],
+    "source_ids": [
+      "FK-S-first-set",
+      "FK-S-national-tech",
+      "FK-S-picc-pilot",
+      "FK-S-v110-s02",
+      "FK-S-v110-s01"
+    ],
+    "status": "card_built",
+    "title": "首台套/首批次科技保险"
+  },
+  {
+    "baseline_relation": "新增合作子工具（分别建卡或变体）",
+    "conclusion": "网络事故保险看事故发生、业务中断、数据责任和恢复；与专利或版权侵权保障不同，按两类保单拆分。",
+    "entity_class": "partner",
+    "id": "I13",
+    "limits": "事故早于保期、已知风险未披露、把侵权或所有数据损失当承保",
+    "primary_id": "FK-P-cyber-insurance",
+    "required_review": "网络事故与知识产权侵权保障是不同保单；实际责任、除外和保险机构资质。",
+    "secondary_ids": [
+      "FK-P-ip-insurance"
+    ],
+    "source_ids": [
+      "FK-S-v110-s02",
+      "FK-S-v110-s26",
+      "FK-S-sh-tech-insurance-report"
+    ],
+    "status": "card_built",
+    "title": "科技企业网络安全及知识产权保险"
+  }
+]

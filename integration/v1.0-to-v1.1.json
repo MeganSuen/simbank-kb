@@ -1,0 +1,486 @@
+[
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-proof",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-proof",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展按可证伪的技术与商业任务分期支持承接主体的验证支出，失败即停下一阶段。",
+    "tasks": [
+      "A01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-conversion",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-conversion",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展来源成果方或其合法承接主体为转化支出承担债务。授权、验证和中试通过后再接产业化资金。",
+    "tasks": [
+      "A02"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-incubation",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-incubation",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展在孵信用仍核经营与偿付。无收入期可先做账户及技术验证，首贷须有可用缓冲及失败退出。",
+    "tasks": [
+      "A07"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-research",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-research",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展总入口只做研发资金分类，具体子类按费用、资产以及阶段分别测算，防止同一支出双计。",
+    "tasks": [
+      "D01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-clinical",
+    "new_status": "research_only",
+    "old_id": "FK-P-clinical",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展按可核临床阶段、合同与当期支出安排分段；失败、延期、暂停和更换服务机构触发停止评估。",
+    "tasks": [
+      "F07"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-chip",
+    "new_status": "research_only",
+    "old_id": "FK-P-chip",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展流片费用包括EDA/IP、掩膜、晶圆、封测及验证，研发失败和重流片要分别列情景。",
+    "tasks": [
+      "F04"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-compute",
+    "new_status": "research_only",
+    "old_id": "FK-P-compute",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展服务采购核资源规格、用量、折扣、预付及是否可退，和自建资产路线分开。",
+    "tasks": [
+      "F01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-order",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-order",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展支持已生效订单下采购备货和生产，保留取消、验收及重复融资核查。",
+    "tasks": [
+      "G01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-factor",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-factor",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展基于已形成可转让应收的让与与融资。区分有追索/无追索及质量争议、退货与抵扣。",
+    "tasks": [
+      "G03"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-chain",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-chain",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展核链主真实付款义务、链级和权利让与，平台记账仅是便捷凭证。",
+    "tasks": [
+      "G04"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-bond",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-bond",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展履约保函担保合同义务。检索有效期、条件、索赔程序和银行承担范围。",
+    "tasks": [
+      "G10"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-working",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-working",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展经营周转核真实短期采购、服务及回款错配，现金时钟比期末净资产更能说明需求。",
+    "tasks": [
+      "G02"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-credit",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-credit",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展以技术强度和经营持续性补齐财务历史较短，信用敞口仍以现金闭环估计。",
+    "tasks": [
+      "B01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-ip",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-ip",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展依法可处分的专利、商标、著作权等设立质押，权属、登记、估值和处置分别判断。",
+    "tasks": [
+      "E01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-guarantee",
+    "new_status": "research_only",
+    "old_id": "FK-P-guarantee",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展银行发贷款，适格担保及再担保提供协定分险，分别核代偿、反担保、追偿和展期。",
+    "tasks": [
+      "B05"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-insurance",
+    "new_status": "research_only",
+    "old_id": "FK-P-insurance",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展保单承保约定的贷款履约风险，贷款合同独立，核索赔顺序、免赔、追偿及拒赔。",
+    "tasks": [
+      "B06"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-equity-debt",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-equity-debt",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展机构股权投资与贷款各尽调，各自承担风险。实缴和用途约束影响融资判断，权益交易按法律权限。",
+    "tasks": [
+      "C01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-step-interest",
+    "new_status": "research_only",
+    "old_id": "FK-P-step-interest",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展基础息与成长事件触发的附加息按书面条款两段理解。比较提前清偿、迟触发、未触发与累计上限。",
+    "tasks": [
+      "C02"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-warrant",
+    "new_status": "research_only",
+    "old_id": "FK-P-warrant",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展独立识别信贷方与适格选择权权利人。存量股转让对应出让股东，增资认购对应公司及现有股东稀释。",
+    "tasks": [
+      "C03"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-account",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-account",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展按主体、授权、经办目的和真实经营需求识别账户功能。资金与关联方账隔离。",
+    "tasks": [
+      "I01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-settlement",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-settlement",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展以真实交易构建收款、退款、平台分账及对账机制，核钱款入账主体和支付资质。",
+    "tasks": [
+      "I02"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-cash",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-cash",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展司库服务梳理分支、子公司资金、授权与预测。集团内部资金归集须处理法律边界。",
+    "tasks": [
+      "I04"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-cross",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-cross",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展识别服务贸易真实背景，软件/API/订阅按付费方、币种和平台净额进行收付与结售汇。",
+    "tasks": [
+      "I06"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-fixed",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-fixed",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展生产技改、更新、产线扩产按项目建设管理。比较增量效率、订单消化和既有设备处置。",
+    "tasks": [
+      "D03"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-ma",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-ma",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展区分控制性收购、合规参股交易、资产并购。对价、股权变更和交易后现金流一并看。",
+    "tasks": [
+      "H01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-license-income",
+    "new_status": "research_only",
+    "old_id": "FK-P-license-income",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展许可收益融资以已形成且可执行的付款请求权为基础，未来里程碑及销售分成单列概率。",
+    "tasks": [
+      "E03"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-tech-license",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-tech-license",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展买方用款承担转让或许可对价。转让看权利变更交割，许可看地域、期限、独占和能否分许可，分别判断实施成本。",
+    "tasks": [
+      "A03"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-employee-equity",
+    "new_status": "research_only",
+    "old_id": "FK-P-employee-equity",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展经核试点资格后分别识别员工个人出资、企业及持股平台角色，明确授权、锁定、退出和离职。",
+    "tasks": [
+      "H06"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-proof-platform",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-proof-platform",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展项目验证与平台建设、运营分别归口。原平台卡承接自有服务运营，设备建设走资产项目分支。",
+    "tasks": [
+      "A05"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-conversion-platform",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-conversion-platform",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展主体是技术转移机构，支持服务合同的人员、测评和运营费用。项目代收和自身服务账独立核算。",
+    "tasks": [
+      "A04"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-incubator-ops",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-incubator-ops",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展孵化器自身租金和服务收入支持运营或设备，经营质量由续租率、收费、空置和合同责任检验。",
+    "tasks": [
+      "A09"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-rd-working",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-rd-working",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展研发人工、消耗材料、试验和外包等经常性支出，按立项和凭证绑定用途及进度。",
+    "tasks": [
+      "D01"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-rd-fixed",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-rd-fixed",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展研发设施、设备和长期安装项目归资本性支出，按购置、安装、验收及投运安排提款。",
+    "tasks": [
+      "D02"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-score-credit",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-score-credit",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展积分用于外部经营画像。实际受理版本、区域及资信判断单列。",
+    "tasks": [
+      "B04"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-talent",
+    "new_status": "research_only",
+    "old_id": "FK-P-talent",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展人才创业观察岗位和项目贡献、实际经营主体与可用回款，分别讨论企业经营及依法适用的自然人路径。",
+    "tasks": [
+      "A10"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-buyer-payable",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-buyer-payable",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展买方为真实采购融资，按合同使用资金定向支付；卖方债权独立、须核防双端重复。",
+    "tasks": [
+      "G05"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-lease-direct",
+    "new_status": "partner_reference",
+    "old_id": "FK-P-lease-direct",
+    "old_status": "partner_reference",
+    "reason": "保留原 ID 和经营状态，扩展适格出租人购买设备，承租人按合同使用并付租金。查残值、资产控制和替代。",
+    "tasks": [
+      "G12"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-lease-back",
+    "new_status": "partner_reference",
+    "old_id": "FK-P-lease-back",
+    "old_status": "partner_reference",
+    "reason": "保留原 ID 和经营状态，扩展企业先转让存量资产，再从出租人租回使用。必须是真实可处分的租赁物和实际交易。",
+    "tasks": [
+      "G13"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-tech-insurance",
+    "new_status": "partner_reference",
+    "old_id": "FK-P-tech-insurance",
+    "old_status": "partner_reference",
+    "reason": "保留原 ID 和经营状态，扩展首台套/首批次按实际适用目录和产品责任保单核查。生产方、采购方及承保方分别履约。",
+    "tasks": [
+      "I12"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-sci-bond",
+    "new_status": "partner_reference",
+    "old_id": "FK-P-sci-bond",
+    "old_status": "partner_reference",
+    "reason": "保留原 ID 和经营状态，扩展区分交易所科创公司债、银行间科技创新债券等市场；发行辅导及承销由适格机构承担。",
+    "tasks": [
+      "H03"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-buyback",
+    "new_status": "research_only",
+    "old_id": "FK-P-buyback",
+    "old_status": "research_only",
+    "reason": "保留原 ID 和经营状态，扩展区分上市公司回购与股东增持的专项政策和封闭资金路径，跟踪实际交割和披露。",
+    "tasks": [
+      "H07"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-fx-hedge",
+    "new_status": "partner_reference",
+    "old_id": "FK-P-fx-hedge",
+    "old_status": "partner_reference",
+    "reason": "保留原 ID 和经营状态，扩展仅匹配真实敞口，与币种、方向、期限和风险承受相符；可选择自然对冲。",
+    "tasks": [
+      "I07"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-payroll",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-payroll",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展按用工与薪酬授权安排代发，员工自愿选择个人金融服务。",
+    "tasks": [
+      "I05"
+    ]
+  },
+  {
+    "decision": "deepen",
+    "new_id": "FK-P-treasury-mna",
+    "new_status": "simulation_discussion",
+    "old_id": "FK-P-treasury-mna",
+    "old_status": "simulation_discussion",
+    "reason": "保留原 ID 和经营状态，扩展根据并购交割协议准备账户、付款权限、监管或托管及整合现金计划。财资服务无需先申请并购贷款。",
+    "tasks": [
+      "H08"
+    ]
+  }
+]

@@ -1,0 +1,268 @@
+{
+  "display_name": "SimBank KB",
+  "files": [
+    {
+      "bytes": 304,
+      "path": "CHANGELOG.md",
+      "sha256": "610cbf5c15dfb2af0edf053a798a9e3e37df1bd7e42b2412ca9cd9ff3cdabc30"
+    },
+    {
+      "bytes": 1407,
+      "path": "INDEX.md",
+      "sha256": "2cbd708348406e693a5d9677d459122d81133abe3670034c71f624fb7a99afb0"
+    },
+    {
+      "bytes": 1723,
+      "path": "README.md",
+      "sha256": "05571db7d9cec60de613f1a7b3c9ba9ab775886db78ba0968476330a2c92e1f4"
+    },
+    {
+      "bytes": 29668,
+      "path": "catalog/TASKS.md",
+      "sha256": "158ae3b18cb7389782e72dcb4c7c58fca610685f2bfb87aa350366034b551ab2"
+    },
+    {
+      "bytes": 9013,
+      "path": "catalog/innovation.md",
+      "sha256": "53512e6f14d1fd30cd95a8d087c5ddcc8de9419aa9ee8e38c111bdc344a47c27"
+    },
+    {
+      "bytes": 34650,
+      "path": "catalog/lifecycle.md",
+      "sha256": "83ed54bf3715f14519709069c56a35859e83dc6af7b13db04815de57d755491f"
+    },
+    {
+      "bytes": 307238,
+      "path": "catalog/products.md",
+      "sha256": "27a651f6ed459fb12ab7e4f9ee05c14f5859c066ac5c94eeafcde6596e62d572"
+    },
+    {
+      "bytes": 33991,
+      "path": "catalog/scenarios.md",
+      "sha256": "86a6b525f2193339c0a0ceb07d674ba03e62b41fbeab2bb8ca7290bf7c1804eb"
+    },
+    {
+      "bytes": 13592,
+      "path": "catalog/services-and-methods.md",
+      "sha256": "0a64b32440d89701ecf5144240506ed1b837349efe9c94183c7803bb20ae1f85"
+    },
+    {
+      "bytes": 63495,
+      "path": "data/build-tasks.json",
+      "sha256": "513be8491c47b17c23a043d8652bdbc71cd28da3bc5c1cd82e0b095c1c655f22"
+    },
+    {
+      "bytes": 68925,
+      "path": "data/conditions.json",
+      "sha256": "a6259678b2e250c3a2ffb6cfe8368e2edfcc783cd9b9483e5b3dfe3d06e0d244"
+    },
+    {
+      "bytes": 174710,
+      "path": "data/gate-audit.json",
+      "sha256": "a584e56e11c9b4e527fac5539780355f5b8a6332646535bb252c23a979416b78"
+    },
+    {
+      "bytes": 1002405,
+      "path": "data/knowledge.json",
+      "sha256": "f5b5cf1285c1144d9ae7e80db56945d2f3e157f919e024a6fab6a34dc82bbcbb"
+    },
+    {
+      "bytes": 21579,
+      "path": "data/operating-cases.json",
+      "sha256": "57af5ee6c2f6e359172e91bf297e4121923920dc7533d5dfa8dc337207f108f8"
+    },
+    {
+      "bytes": 126993,
+      "path": "data/signals.json",
+      "sha256": "4ddefe78454042292f0afea34f54619471b97feb1cd01c4087c5ad955bf324c3"
+    },
+    {
+      "bytes": 41629,
+      "path": "examples/CASES.md",
+      "sha256": "dcc3991dcdafdb13454d9a55adefdd76195ce17acfbaa8aa217cb38c3632c333"
+    },
+    {
+      "bytes": 1594,
+      "path": "examples/compute-procurement.json",
+      "sha256": "864735a411ccbadc20d236823ab65e49deb6efa21bb1d08700c62e384b977b59"
+    },
+    {
+      "bytes": 2757,
+      "path": "handbook/01.md",
+      "sha256": "99ef0d37f2e40a126ef270b1377ca3a5cf3324361f034cdef7a033d6dc64ff06"
+    },
+    {
+      "bytes": 3070,
+      "path": "handbook/02.md",
+      "sha256": "9c107768b6f43ed484cc04bf14d2772f26c45df364d00e9af157572d150e3fc4"
+    },
+    {
+      "bytes": 2708,
+      "path": "handbook/03.md",
+      "sha256": "9243415d7a7bc1588ad26f54cd3e12d279a079581a66244bc77fe45d51bb67b8"
+    },
+    {
+      "bytes": 2936,
+      "path": "handbook/04.md",
+      "sha256": "61cca12d8e843765ae64ec2637af5d7e6c3309b4884ec4eedfbe911639f89824"
+    },
+    {
+      "bytes": 2441,
+      "path": "handbook/05.md",
+      "sha256": "712f607c493dc04e845634680b0342d2d729444fdfa0a52996498b92e7996af3"
+    },
+    {
+      "bytes": 2254,
+      "path": "handbook/06.md",
+      "sha256": "f76b8d1f29576225aa6cbfbfcebad35f4c2d63ce7e496f241daa0ed5ecd2d2b5"
+    },
+    {
+      "bytes": 2195,
+      "path": "handbook/07.md",
+      "sha256": "28f9bdb8e1b54bbfeaafc4e84cda4d2feabb2fec4f1537b942094a7199f34df4"
+    },
+    {
+      "bytes": 1943,
+      "path": "handbook/08.md",
+      "sha256": "2b9c1668357b9ba796db1005a0ff125cb3654a83daa5d26579d5aed2476e436d"
+    },
+    {
+      "bytes": 3042,
+      "path": "handbook/09.md",
+      "sha256": "84aaaa3007159ddf6bcd8239a0a692bdf4c4e1ba31da79dac852d8ed00ec2d47"
+    },
+    {
+      "bytes": 1995,
+      "path": "handbook/10.md",
+      "sha256": "3013480b9f3fd663546f8106d97d3be9ee4022c37fc943ef794c065e285465a2"
+    },
+    {
+      "bytes": 2054,
+      "path": "handbook/11.md",
+      "sha256": "ad3f9d2c61127ef6b5d18e8ee525e4542663b954b442bd7c5f0f898e6a52105f"
+    },
+    {
+      "bytes": 2501,
+      "path": "handbook/12.md",
+      "sha256": "072ee2ad09e5eafbe818d04c59761dc323eb2e33d72edebff03f13d560e30836"
+    },
+    {
+      "bytes": 1934,
+      "path": "handbook/13.md",
+      "sha256": "3ad7eb6c2a005fa2f68044307cc14240ec40c9f387a2838c6d067540047e0bd0"
+    },
+    {
+      "bytes": 1979,
+      "path": "handbook/14.md",
+      "sha256": "6434d8823af2e38958882ab749d7348b9f15fda728e7dd8d9114cf3bc57db61a"
+    },
+    {
+      "bytes": 2097,
+      "path": "handbook/15.md",
+      "sha256": "7a530434ac74933c18d21e1da041a842a6c5e9cc538a9df39b3a868bd85982a3"
+    },
+    {
+      "bytes": 2303,
+      "path": "integration/README.md",
+      "sha256": "5f7a32788dd61d931db3fda10ff3cc284a123bb0d45ffb64e3ab4cdf23676944"
+    },
+    {
+      "bytes": 16784,
+      "path": "integration/v1.0-to-v1.1.json",
+      "sha256": "29189770ee9ecad08954c21296866151e75aa26491b97204d88ace01f680412f"
+    },
+    {
+      "bytes": 182266,
+      "path": "retrieval/INDEX.md",
+      "sha256": "8a4261cdbe2b18de110d1a427abbc154f5acb1dc1bffa18059fe7e63d4bef990"
+    },
+    {
+      "bytes": 1008653,
+      "path": "retrieval/chunks.json",
+      "sha256": "7dfda9c607d00fe4ee8bc1bbe003d2f0fd6cbc8910026b6b7b59b25adf32e99b"
+    },
+    {
+      "bytes": 269025,
+      "path": "retrieval/index.json",
+      "sha256": "4304323163c4608408506f99ed5bd9db8ff6a9eecf0c3d400b65ce09f3f50f54"
+    },
+    {
+      "bytes": 2055,
+      "path": "retrieval/search.py",
+      "sha256": "1df35e92c0c264b35eb4d7229a6494fcf23010aa23b068710b2258df14b7296e"
+    },
+    {
+      "bytes": 28585,
+      "path": "schemas/knowledge.schema.json",
+      "sha256": "6389b8db5e058676871ac3f2293ae70b185477a2523240086666d1670763bc20"
+    },
+    {
+      "bytes": 5078,
+      "path": "schemas/match-input.schema.json",
+      "sha256": "081b37b4517953d830a2212b459cce975a015bdc334fcdf7f87fb9002d2e9a48"
+    },
+    {
+      "bytes": 2407,
+      "path": "schemas/match-output.schema.json",
+      "sha256": "1e6378689c60c359f38d53d36ba6ebb804069dbcfebf891c51e428c42b901ae8"
+    },
+    {
+      "bytes": 15894,
+      "path": "sources/POLICIES.md",
+      "sha256": "7eb74125fd46d0279496389cafd7bae5ee1ec415d8a08c3f2effc403d1923b0a"
+    },
+    {
+      "bytes": 47528,
+      "path": "sources/SOURCES.md",
+      "sha256": "5226e6495398f5648afd9a3639c9c9f56979847f0a49e6f04ffb722ed63fa0ff"
+    },
+    {
+      "bytes": 304,
+      "path": "tests/README.md",
+      "sha256": "ff9e5f11ab17d017a48ec85a6e5ad15291767cb2addba6223190374c37cd5b6b"
+    },
+    {
+      "bytes": 43811,
+      "path": "tests/fixtures-v1.0.json",
+      "sha256": "b94a6aa1d063cceb21a253dfb88127ab1668209b314816e15d75a05ae148a02d"
+    },
+    {
+      "bytes": 929479,
+      "path": "tests/fixtures-v1.1.1.json",
+      "sha256": "20667c80f7c2d9c0834e6230f6384b5e05ecc99039beee635f2f39a5d43fa180"
+    },
+    {
+      "bytes": 797833,
+      "path": "tests/fixtures.json",
+      "sha256": "9b4aa1092d765f35d19cf5e1423ea45cc021fd41cffaf499e23f23a0e3f09fd0"
+    },
+    {
+      "bytes": 15083,
+      "path": "tests/historical-expectation-changes.json",
+      "sha256": "a66ef1d4288803ae5fb87dc3f403c211ba920b9a8bc9c531d44779231547a137"
+    },
+    {
+      "bytes": 15188,
+      "path": "tests/match.py",
+      "sha256": "410b688bd09506afebb11589b81bd374b8eed1986028adfe0ac431a5793431e7"
+    },
+    {
+      "bytes": 1349,
+      "path": "tests/retrieval-fixtures.json",
+      "sha256": "9496e5361ffc856c5a239b61f581f548ad524eb82d2b159e615d7da220e94a95"
+    },
+    {
+      "bytes": 13687,
+      "path": "tests/verify.py",
+      "sha256": "f9ae65925cf62f190ce69d70f7e190b0a4e9f49bfdc1c5e49e6276dac8aea65c"
+    }
+  ],
+  "knowledge_version": "1.1.1",
+  "license_status": "public_distribution_pending_confirmation",
+  "package_id": "shanghai-tech-bank",
+  "prepared_on": "2026-12-15",
+  "release_status": "private_github_review",
+  "schema_version": "3.1.0",
+  "source_cutoff": "2026-11-29",
+  "source_manifest_sha256": "2e84642fbedb02cca2833b104bc8fcddc59ffb87c5c9f64b3d0e597065ce7703"
+}

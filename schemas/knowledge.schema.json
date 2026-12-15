@@ -1,0 +1,1185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "bank": {
+      "type": "string"
+    },
+    "cases": {
+      "items": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "comparativeAnalysis": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "limits": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "need": {
+                "type": "string"
+              },
+              "opportunity": {
+                "type": "string"
+              },
+              "product_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "reportedMechanism": {
+                "type": "string"
+              },
+              "reportedResult": {
+                "type": "string"
+              },
+              "reportedServices": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "service_ids": {
+                "type": "array"
+              },
+              "source_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "stage": {
+                "type": "string"
+              },
+              "subject": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "kind",
+              "title",
+              "subject",
+              "stage",
+              "need",
+              "opportunity",
+              "reportedMechanism",
+              "comparativeAnalysis",
+              "reportedServices",
+              "reportedResult",
+              "limits",
+              "source_ids",
+              "product_ids",
+              "service_ids"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "actions": {
+                "type": "string"
+              },
+              "facts": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "type": "string"
+              },
+              "limits": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "outcome": {
+                "type": "string"
+              },
+              "product_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "service_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "source_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "stage": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "unknowns": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "kind",
+              "stage",
+              "facts",
+              "unknowns",
+              "actions",
+              "outcome",
+              "limits",
+              "product_ids",
+              "service_ids",
+              "source_ids"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "type": "array"
+    },
+    "categories": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "condition_aliases": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "type": "object"
+    },
+    "industries": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "pattern": "^FK-[A-Z]-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "product_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "service_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "product_ids",
+          "service_ids",
+          "source_ids"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "knowledge_version": {
+      "const": "1.1.1"
+    },
+    "methods": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "boundary": {
+            "type": "string"
+          },
+          "id": {
+            "pattern": "^FK-[A-Z]-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "record": {
+            "type": "string"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "useWhen": {
+            "type": "string"
+          },
+          "verify": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "useWhen",
+          "actions",
+          "verify",
+          "record",
+          "boundary",
+          "source_ids",
+          "basis"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "policies": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "application_deadline": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "applies_to": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string"
+          },
+          "effective_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "effective_period": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "pattern": "^FK-[A-Z]-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "mechanism": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "next_action": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "source_ids",
+          "region",
+          "kind",
+          "effective_at",
+          "expires_at",
+          "as_of",
+          "application_deadline",
+          "status",
+          "mechanism",
+          "applies_to",
+          "next_action"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "products": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "conditions": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "basis": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "string"
+                },
+                "key": {
+                  "type": "string"
+                },
+                "mode": {
+                  "enum": [
+                    "executable",
+                    "manual"
+                  ]
+                },
+                "question": {
+                  "type": "string"
+                },
+                "rule_ids": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "test": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "test",
+                "question",
+                "evidence",
+                "basis",
+                "mode",
+                "rule_ids"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "entity_class": {
+            "enum": [
+              "partner",
+              "policy",
+              "product",
+              "research",
+              "service",
+              "solution",
+              "variant"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "exclusions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "external_status": {
+            "type": "string"
+          },
+          "family": {
+            "type": "string"
+          },
+          "gaps": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "gate_policy": {
+            "additionalProperties": false,
+            "properties": {
+              "block_when_true": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "common": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "context_evidence_equivalences": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "path_requirements": {
+                "additionalProperties": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "type": "object"
+              },
+              "rationale": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "required_if": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "required": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "when": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "when",
+                    "required"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "support": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "effect": {
+                      "const": "non_gating"
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "effect"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "common",
+              "path_requirements",
+              "required_if",
+              "block_when_true",
+              "rationale",
+              "context_evidence_equivalences",
+              "support"
+            ],
+            "type": "object"
+          },
+          "handoff": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^FK-[A-Z]-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "instrument": {
+            "type": "string"
+          },
+          "mechanism": {
+            "type": "string"
+          },
+          "mechanism_type": {
+            "enum": [
+              "advice",
+              "capital_advice",
+              "credit_commitment",
+              "hedge",
+              "insurance",
+              "lease_debt",
+              "loan",
+              "service"
+            ]
+          },
+          "model_tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "negative_example": {
+            "type": "string"
+          },
+          "offer_relations": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "aggregate_entry",
+                    "alternative_same_gap",
+                    "component_same_gap",
+                    "coordination",
+                    "different_issuer",
+                    "different_purpose",
+                    "different_risk",
+                    "policy_path",
+                    "specializes_same_gap"
+                  ]
+                },
+                "target": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "target",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "operating_design": {
+            "additionalProperties": false,
+            "properties": {
+              "cash_and_capacity": {
+                "type": "string"
+              },
+              "evidence_and_first_visit": {
+                "type": "string"
+              },
+              "negative_controls": {
+                "type": "string"
+              },
+              "pricing": {
+                "type": "string"
+              },
+              "runoff": {
+                "type": "string"
+              },
+              "sequence": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "cash_and_capacity",
+              "evidence_and_first_visit",
+              "sequence",
+              "negative_controls",
+              "pricing",
+              "runoff"
+            ],
+            "type": "object"
+          },
+          "parent_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "positive_example": {
+            "type": "string"
+          },
+          "publication": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "repayment": {
+            "type": "string"
+          },
+          "risks": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "service_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "sources_of_conditions": {
+            "type": "string"
+          },
+          "stageTags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "enum": [
+              "simulation_discussion",
+              "research_only",
+              "partner_reference"
+            ],
+            "type": "string"
+          },
+          "subjects": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "task_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "terms": {
+            "additionalProperties": false,
+            "properties": {
+              "amount": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "effective_to": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "price": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "term": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              }
+            },
+            "required": [
+              "amount",
+              "term",
+              "price",
+              "effective_to",
+              "basis"
+            ],
+            "type": "object"
+          },
+          "uses": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "aliases",
+          "category",
+          "stageTags",
+          "model_tags",
+          "subjects",
+          "uses",
+          "mechanism",
+          "conditions",
+          "exclusions",
+          "evidence",
+          "risks",
+          "repayment",
+          "action",
+          "handoff",
+          "service_ids",
+          "source_ids",
+          "region",
+          "external_status",
+          "status",
+          "gaps",
+          "instrument",
+          "basis",
+          "terms",
+          "publication",
+          "entity_class",
+          "family",
+          "mechanism_type",
+          "negative_example",
+          "operating_design",
+          "parent_ids",
+          "positive_example",
+          "sources_of_conditions",
+          "task_ids",
+          "gate_policy",
+          "offer_relations"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "rules": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "alternatives": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "applicable_stages": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "blocks_when_true": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "candidate": {
+            "type": "string"
+          },
+          "exclusion": {
+            "type": "string"
+          },
+          "first_question": {
+            "type": "string"
+          },
+          "handoff": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "pattern": "^FK-[A-Z]-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "need": {
+            "type": "string"
+          },
+          "next_action": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer"
+          },
+          "required": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "required_if": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "required": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "when": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "when",
+                "required"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "scoped_only": {
+            "type": "boolean"
+          },
+          "signal_evidence": {
+            "type": "string"
+          },
+          "signals": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "uncertainty": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "signals",
+          "candidate",
+          "required",
+          "exclusion",
+          "alternatives",
+          "source_ids",
+          "need",
+          "first_question",
+          "next_action",
+          "handoff",
+          "order",
+          "basis",
+          "uncertainty",
+          "signal_evidence",
+          "applicable_stages",
+          "required_if",
+          "blocks_when_true",
+          "scoped_only"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "3.1.0"
+    },
+    "services": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "actions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "basis": {
+            "type": "string"
+          },
+          "boundary": {
+            "type": "string"
+          },
+          "deliverable": {
+            "type": "string"
+          },
+          "gate_policy": {
+            "additionalProperties": false,
+            "properties": {
+              "block_when_true": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "common": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "uniqueItems": true
+              },
+              "context_evidence_equivalences": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "path_requirements": {
+                "additionalProperties": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
+                "type": "object"
+              },
+              "rationale": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "required_if": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "required": {
+                      "items": {
+                        "type": "string"
+                      },
+                      "type": "array"
+                    },
+                    "when": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "when",
+                    "required"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              },
+              "support": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "effect": {
+                      "const": "non_gating"
+                    },
+                    "key": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "key",
+                    "effect"
+                  ],
+                  "type": "object"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "common",
+              "path_requirements",
+              "required_if",
+              "block_when_true",
+              "rationale",
+              "context_evidence_equivalences",
+              "support"
+            ],
+            "type": "object"
+          },
+          "id": {
+            "pattern": "^FK-[A-Z]-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "mechanism_type": {
+            "const": "service"
+          },
+          "name": {
+            "type": "string"
+          },
+          "prerequisites": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "resources": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "source_ids": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "trigger": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "trigger",
+          "prerequisites",
+          "resources",
+          "actions",
+          "deliverable",
+          "boundary",
+          "source_ids",
+          "basis",
+          "mechanism_type",
+          "gate_policy"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "sources": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "access": {
+            "type": "string"
+          },
+          "alternate_official_url": {
+            "format": "uri",
+            "type": "string"
+          },
+          "checked_at": {
+            "type": "string"
+          },
+          "effective_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "pattern": "^FK-[A-Z]-[a-z0-9-]+$",
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "locator": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "publisher": {
+            "type": "string"
+          },
+          "region": {
+            "type": "string"
+          },
+          "rights": {
+            "type": "string"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "publisher",
+          "title",
+          "url",
+          "published_at",
+          "effective_at",
+          "checked_at",
+          "region",
+          "kind",
+          "locator",
+          "summary",
+          "rights",
+          "access"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "bank",
+    "schema_version",
+    "knowledge_version",
+    "categories",
+    "products",
+    "services",
+    "rules",
+    "methods",
+    "cases",
+    "sources",
+    "policies",
+    "industries",
+    "condition_aliases"
+  ],
+  "title": "上海科技银行知识契约 3.1.0",
+  "type": "object"
+}

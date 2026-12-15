@@ -1,0 +1,3400 @@
+{
+  "basis": "经营观察作为信号，交易证据另核；新入口需要四维上下文与时点。",
+  "signals": {
+    "api_volume": [
+      {
+        "candidate": "FK-P-settlement",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "payment_roles"
+        ],
+        "first_question": "平台抽成、退款期和签约收款主体如何映射？",
+        "inference": "平台或订阅毛额、扣费退款与净入账有差异",
+        "next_action": "制作样本月对账，净收入和续费稳定后再判断其他需求",
+        "rule_id": "FK-R-settlement",
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash"
+        ]
+      }
+    ],
+    "asset_sale_lease": [
+      {
+        "candidate": "FK-P-lease-back",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "asset_owned",
+          "assignable",
+          "repayment"
+        ],
+        "first_question": "设备真实购买、占有、处分和登记是否一致？",
+        "inference": "存量设备合规回租可能提供资产流动性",
+        "next_action": "先查产权并排除重复融资，再比较现金成本和退出",
+        "rule_id": "FK-R-lease-back",
+        "source_ids": [
+          "FK-S-lease"
+        ]
+      }
+    ],
+    "buyback_plan": [
+      {
+        "candidate": "FK-P-buyback",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "equity_plan",
+          "program_open",
+          "market_eligibility"
+        ],
+        "first_question": "谁是资金使用方，是否具备当期政策资格？",
+        "inference": "上市公司或股东执行回购增持可能涉及专项资金",
+        "next_action": "核决议、回购专户、披露及专业审批",
+        "rule_id": "FK-R-buyback",
+        "source_ids": [
+          "FK-S-buyback-policy",
+          "FK-S-sse-star"
+        ]
+      }
+    ],
+    "buyer_guarantee": [
+      {
+        "candidate": "FK-P-bond",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "bond_text",
+          "performance",
+          "borrower"
+        ],
+        "first_question": "受益人要求哪种格式，何时解除、以何证明索赔？",
+        "inference": "买方要求履约或预付保障，对比保证金和非融资保函",
+        "next_action": "收文本和合同，查责任范围、授信与反担保",
+        "rule_id": "FK-R-bond",
+        "source_ids": [
+          "FK-S-bond"
+        ]
+      }
+    ],
+    "chain_confirm": [
+      {
+        "candidate": "FK-P-chain",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "receivable",
+          "assignable",
+          "chain_party",
+          "repayment"
+        ],
+        "first_question": "链主签章、凭证与实际贸易能否一一追溯？",
+        "inference": "链主已确认应收，为组织批量交易融资提供入口",
+        "next_action": "试跑一笔，核平台、债权、付款和份额边界",
+        "rule_id": "FK-R-chain",
+        "source_ids": [
+          "FK-S-chain-policy"
+        ]
+      }
+    ],
+    "clinical_stage": [
+      {
+        "candidate": "FK-P-clinical",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "stage_approval",
+          "verified_budget",
+          "repayment"
+        ],
+        "first_question": "试验节点和服务付款哪个先到？失败后资金如何覆盖？",
+        "inference": "临床里程碑对应研发外包、准备及履约款",
+        "next_action": "核试验合规和支出节奏，现金不足时先资本或服务协商",
+        "rule_id": "FK-R-clinical",
+        "source_ids": [
+          "FK-S-clinical"
+        ]
+      }
+    ],
+    "compute_prepay": [
+      {
+        "candidate": "FK-P-compute",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "compute_contract",
+          "repayment",
+          "verified_budget"
+        ],
+        "first_question": "采购的是按调用服务、包时服务还是自有设备？",
+        "inference": "算力预付先于客户净收款，需要采购安排或管理现金",
+        "next_action": "对照用量、客户付费及退款，比较分段预付和设备安排",
+        "rule_id": "FK-R-compute",
+        "source_ids": [
+          "FK-S-compute",
+          "FK-S-working"
+        ]
+      }
+    ],
+    "credit_gap": [
+      {
+        "candidate": "FK-P-credit",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "tech_verified",
+          "verified_budget",
+          "repayment",
+          "lawful_business_use"
+        ],
+        "first_question": "研发投入形成了什么验证和现金证据？",
+        "inference": "轻资产企业有明确资金缺口，可讨论信用及增信",
+        "next_action": "用技术画像补财务视角，独立做基准与下行现金计划",
+        "rule_id": "FK-R-credit",
+        "source_ids": [
+          "FK-S-sh-tech",
+          "FK-S-lifecycle"
+        ]
+      }
+    ],
+    "credit_insurance": [
+      {
+        "candidate": "FK-P-insurance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "program_open",
+          "policy_document",
+          "repayment",
+          "insurer_qualified",
+          "sh_eligible"
+        ],
+        "first_question": "保单具体保障谁、什么风险、何时赔付？",
+        "inference": "实际受理的贷款履约保险可比较增信结构",
+        "next_action": "先核受理、免责、保险费、赔付和追偿",
+        "rule_id": "FK-R-insurance",
+        "source_ids": [
+          "FK-S-lifecycle",
+          "FK-S-first-set"
+        ]
+      }
+    ],
+    "debt_issuance": [
+      {
+        "candidate": "FK-P-sci-bond",
+        "conditional_evidence": [
+          {
+            "required": [
+              "mna_compliance"
+            ],
+            "when": "bond_use_mna"
+          }
+        ],
+        "evidence_keys": [
+          "entity_verified",
+          "bond_market",
+          "bond_eligibility",
+          "bond_use",
+          "repayment"
+        ],
+        "first_question": "拟申请哪个市场的何种债务工具、募集用途和偿债安排是什么？",
+        "inference": "科创债募集资金用途核实，涵盖非并购募投及按用途触发并购核实。",
+        "next_action": "安排合资格中介预判，确认市场、工具和窗口",
+        "rule_id": "FK-R-bond-market",
+        "source_ids": [
+          "FK-S-sse-bond",
+          "FK-S-national-tech"
+        ]
+      },
+      {
+        "candidate": "FK-N-capital-market",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified"
+        ],
+        "first_question": "企业治理与可公开财务材料目前做到哪步？",
+        "inference": "成熟公司融资或股权安排可能需要制度与披露准备",
+        "next_action": "按有资格的专业角色安排上市、债券或其他准备",
+        "rule_id": "FK-R-listing-service",
+        "source_ids": [
+          "FK-S-sse-star",
+          "FK-S-sse-bond"
+        ]
+      }
+    ],
+    "delivery_accepted": [
+      {
+        "candidate": "FK-P-factor",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "receivable",
+          "assignable",
+          "repayment"
+        ],
+        "first_question": "验收口径、债务人确认、付款日及转让限制是什么？",
+        "inference": "交付后可能形成可转让应收",
+        "next_action": "核确权、查登记与重复融资，比较有追索及无追索安排",
+        "rule_id": "FK-R-factor",
+        "source_ids": [
+          "FK-S-factor",
+          "FK-S-civil"
+        ]
+      }
+    ],
+    "dilution_accepted": [
+      {
+        "candidate": "FK-P-warrant",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "shareholder_consent",
+          "eligible_holder",
+          "exercise_structure",
+          "repayment"
+        ],
+        "first_question": "现股东是否接受稀释，持权人资格和退出条件如何核实？",
+        "inference": "讨论融资及潜在入股权益时，需明确稀释、行权和独立偿债",
+        "next_action": "股东拒绝即排除；接受后分别送股权和融资专业审查",
+        "rule_id": "FK-R-warrant",
+        "source_ids": [
+          "FK-S-warrant",
+          "FK-S-national-tech"
+        ]
+      }
+    ],
+    "dilution_review": [
+      {
+        "candidate": "FK-P-warrant",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "shareholder_consent",
+          "eligible_holder",
+          "exercise_structure",
+          "repayment"
+        ],
+        "first_question": "现股东是否接受稀释，持权人资格和退出条件如何核实？",
+        "inference": "讨论融资及潜在入股权益时，需明确稀释、行权和独立偿债",
+        "next_action": "股东拒绝即排除；接受后分别送股权和融资专业审查",
+        "rule_id": "FK-R-warrant",
+        "source_ids": [
+          "FK-S-warrant",
+          "FK-S-national-tech"
+        ]
+      }
+    ],
+    "equipment_buy": [
+      {
+        "candidate": "FK-P-fixed",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "asset_owned",
+          "project_ready",
+          "repayment",
+          "capex_verified"
+        ],
+        "first_question": "设备所有权、安装验收、自有资金和达产时点如何？",
+        "inference": "设备购建与投产形成资本支出及支付压力",
+        "next_action": "取得采购与项目材料，比较固贷、自筹及租赁",
+        "rule_id": "FK-R-fixed",
+        "source_ids": [
+          "FK-S-fixed",
+          "FK-S-lease"
+        ]
+      },
+      {
+        "candidate": "FK-P-lease-direct",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "asset_identifiable",
+          "repayment"
+        ],
+        "first_question": "设备所有权、购入、租金和处置安排怎样？",
+        "inference": "设备取得可通过合资格出租人安排使用权",
+        "next_action": "对照资金/资产条款，合资格资方评估",
+        "rule_id": "FK-R-lease",
+        "source_ids": [
+          "FK-S-lease",
+          "FK-S-lease-base"
+        ]
+      }
+    ],
+    "esop": [
+      {
+        "candidate": "FK-P-employee-equity",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "equity_plan",
+          "employee_eligibility",
+          "program_open",
+          "entity_verified"
+        ],
+        "first_question": "由谁出资、谁受益、是否需要披露或锁定？",
+        "inference": "激励或持股提示个人及企业财资和法律安排",
+        "next_action": "拆企业义务、员工个人与合格顾问，隔离企业日常流贷",
+        "rule_id": "FK-R-employee-equity",
+        "source_ids": [
+          "FK-S-icbc",
+          "FK-S-cmb"
+        ]
+      }
+    ],
+    "first_product": [
+      {
+        "candidate": "FK-N-founder-growth",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "哪项验证或组织能力决定下步能否交付？",
+        "inference": "新产品需明确场景、团队职责和融资接力",
+        "next_action": "按准备度匹配课题与导师，验收一次任务再安排资本",
+        "rule_id": "FK-R-founder-growth",
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-sh-investor"
+        ]
+      }
+    ],
+    "first_set": [
+      {
+        "candidate": "FK-P-tech-insurance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "insurable_evidence",
+          "insurer_qualified"
+        ],
+        "first_question": "拟转移哪个风险，免责和损失证明如何？",
+        "inference": "交付首台套或中试提示保险与质量责任",
+        "next_action": "将赔付、补偿申报和银行融资分三表核对",
+        "rule_id": "FK-R-insurance-tech",
+        "source_ids": [
+          "FK-S-first-set",
+          "FK-S-national-tech"
+        ]
+      }
+    ],
+    "foreign_sales": [
+      {
+        "candidate": "FK-P-cross",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "trade_verified",
+          "account_roles",
+          "payment_roles"
+        ],
+        "first_question": "交易、交付、收付款及退汇的主体和币种如何对应？",
+        "inference": "境外订单或平台净结算形成服务贸易和汇率需求",
+        "next_action": "先验证付款路径和实际交易，后做敞口管理",
+        "rule_id": "FK-R-cross",
+        "source_ids": [
+          "FK-S-fx"
+        ]
+      },
+      {
+        "candidate": "FK-N-go-global",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "trade_verified"
+        ],
+        "first_question": "收款地、付款人、发票和实际交付由谁承担？",
+        "inference": "出海实际交易出现当地合规及钱款处理需求",
+        "next_action": "组织可信收付与对账方案并取得专业核查",
+        "rule_id": "FK-R-going-global",
+        "source_ids": [
+          "FK-S-fx",
+          "FK-S-cash"
+        ]
+      }
+    ],
+    "fx_exposure": [
+      {
+        "candidate": "FK-P-fx-hedge",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "trade_verified",
+          "exposure_verified",
+          "risk_authority"
+        ],
+        "first_question": "何时金额和币种确定，哪些可能退款或取消？",
+        "inference": "实际外币期限错配形成敞口",
+        "next_action": "制净敞口表后由合资格方按制度评估",
+        "rule_id": "FK-R-hedge",
+        "source_ids": [
+          "FK-S-fx"
+        ]
+      }
+    ],
+    "hiring": [
+      {
+        "candidate": "FK-P-payroll",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "payroll_verified",
+          "data_consent"
+        ],
+        "first_question": "员工和代发授权怎样维护，退回处理如何？",
+        "inference": "团队扩张或现有账户运营提示薪酬安排",
+        "next_action": "先核真实名单和权限样本，提供可分离的服务",
+        "rule_id": "FK-R-payroll",
+        "source_ids": [
+          "FK-S-cash",
+          "FK-S-account"
+        ]
+      },
+      {
+        "candidate": "FK-N-talent-services",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified"
+        ],
+        "first_question": "哪些属于企业授权，哪些由个人自主选择？",
+        "inference": "扩招提示财资、人才政策与个人服务",
+        "next_action": "分交付与权限，试点代发后维护实际服务记录",
+        "rule_id": "FK-R-talent-services",
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cmb"
+        ]
+      }
+    ],
+    "idle_account": [
+      {
+        "candidate": "FK-P-account",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles"
+        ],
+        "first_question": "签约、开票、履约和收款由同一主体承担吗？",
+        "inference": "新主体或账户资金与授权配置可能需要整理",
+        "next_action": "取得登记授权并画资金角色图，设置对账与回访",
+        "rule_id": "FK-R-account",
+        "source_ids": [
+          "FK-S-account"
+        ]
+      },
+      {
+        "candidate": "FK-P-payroll",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "payroll_verified",
+          "data_consent"
+        ],
+        "first_question": "员工和代发授权怎样维护，退回处理如何？",
+        "inference": "团队扩张或现有账户运营提示薪酬安排",
+        "next_action": "先核真实名单和权限样本，提供可分离的服务",
+        "rule_id": "FK-R-payroll",
+        "source_ids": [
+          "FK-S-cash",
+          "FK-S-account"
+        ]
+      }
+    ],
+    "in_incubator": [
+      {
+        "candidate": "FK-P-incubation",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "incubation_verified",
+          "verified_budget",
+          "runway_verified",
+          "market_validation",
+          "repayment"
+        ],
+        "first_question": "在孵服务交付了什么，有哪项指标可验证？",
+        "inference": "以入孵及服务记录发现研发、经营和融资时间差",
+        "next_action": "验证实质入孵、现金将断点及分期用款，建立服务回访计划",
+        "rule_id": "FK-R-incubation",
+        "source_ids": [
+          "FK-S-incubation"
+        ]
+      },
+      {
+        "candidate": "FK-N-founder-growth",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "哪项验证或组织能力决定下步能否交付？",
+        "inference": "新产品需明确场景、团队职责和融资接力",
+        "next_action": "按准备度匹配课题与导师，验收一次任务再安排资本",
+        "rule_id": "FK-R-founder-growth",
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-sh-investor"
+        ]
+      }
+    ],
+    "incubator_operates": [
+      {
+        "candidate": "FK-P-incubator-ops",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "own_cashflow",
+          "repayment"
+        ],
+        "first_question": "平台运营收益和在孵企业资金能否逐项分开？",
+        "inference": "载体有共享设备、运营支出和租服回款需求",
+        "next_action": "分账后测租服净现金与资产路径",
+        "rule_id": "FK-R-incubator-ops",
+        "source_ids": [
+          "FK-S-incubation",
+          "FK-S-lease"
+        ]
+      }
+    ],
+    "interest_pressure": [
+      {
+        "candidate": "FK-P-step-interest",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "interest_scenario",
+          "trigger_terms",
+          "repayment"
+        ],
+        "first_question": "触发和未触发各付多少，提前还款或融资延后如何？",
+        "inference": "资金成本压力与潜在成长事件提供后置付息对照",
+        "next_action": "做总成本与触发后现金压力表，核法审和结构许可",
+        "rule_id": "FK-R-step-interest",
+        "source_ids": [
+          "FK-S-interest-case"
+        ]
+      }
+    ],
+    "ip_right": [
+      {
+        "candidate": "FK-P-ip",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "rights_verified",
+          "assignable",
+          "verified_budget",
+          "repayment",
+          "ip_registerable"
+        ],
+        "first_question": "是否共有、已许可或重复设权，谁可执行处置？",
+        "inference": "存在可处分权利，可能缓释信贷担保缺口",
+        "next_action": "核权利和登记，测偿债及处置；无资金需求可仅做权属整理",
+        "rule_id": "FK-R-ip",
+        "source_ids": [
+          "FK-S-ip",
+          "FK-S-civil"
+        ]
+      }
+    ],
+    "license_payment": [
+      {
+        "candidate": "FK-P-license-income",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "license_verified",
+          "assignable",
+          "receivable",
+          "repayment"
+        ],
+        "first_question": "许可首款、里程碑、特许费中哪笔已产生并可转让？",
+        "inference": "技术许可的确定性债权可比较融资及归集路径",
+        "next_action": "分层核证，剔除未成就或未授权债权",
+        "rule_id": "FK-R-license-income",
+        "source_ids": [
+          "FK-S-license",
+          "FK-S-civil"
+        ]
+      }
+    ],
+    "listing_plan": [
+      {
+        "candidate": "FK-N-capital-market",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified"
+        ],
+        "first_question": "企业治理与可公开财务材料目前做到哪步？",
+        "inference": "成熟公司融资或股权安排可能需要制度与披露准备",
+        "next_action": "按有资格的专业角色安排上市、债券或其他准备",
+        "rule_id": "FK-R-listing-service",
+        "source_ids": [
+          "FK-S-sse-star",
+          "FK-S-sse-bond"
+        ]
+      }
+    ],
+    "local_support": [
+      {
+        "candidate": "FK-P-guarantee",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "sh_eligible",
+          "program_open",
+          "verified_budget",
+          "repayment",
+          "guarantor_authority"
+        ],
+        "first_question": "登记、经营和项目所在地分别是哪里，参加机构有哪些？",
+        "inference": "轻资产科技企业可能适用当期属地专项担保",
+        "next_action": "核受理和分担协议，地区不符转查实际属地路径",
+        "rule_id": "FK-R-guarantee",
+        "source_ids": [
+          "FK-S-guarantee",
+          "FK-S-national-guarantee"
+        ]
+      }
+    ],
+    "mna_plan": [
+      {
+        "candidate": "FK-P-ma",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "mna_compliance",
+          "acquisition_form",
+          "repayment"
+        ],
+        "first_question": "控制权、出资、交易法律边界及整合现金流怎样分？",
+        "inference": "并购计划包含交易对价、过渡期资金管理与整合",
+        "next_action": "先研判适用规则和结构，再平行组织交割财资",
+        "rule_id": "FK-R-ma",
+        "source_ids": [
+          "FK-S-ma"
+        ]
+      }
+    ],
+    "multi_accounts": [
+      {
+        "candidate": "FK-P-cash",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "treasury_scope"
+        ],
+        "first_question": "受限资金有多少，谁能付、批、复核？",
+        "inference": "资金到账或多账户分散触发现金可视、预算和权限服务",
+        "next_action": "先补头寸图和权限表，再区分同主体和跨主体归集",
+        "rule_id": "FK-R-cash",
+        "source_ids": [
+          "FK-S-cash"
+        ]
+      }
+    ],
+    "new_entity": [
+      {
+        "candidate": "FK-P-account",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles"
+        ],
+        "first_question": "签约、开票、履约和收款由同一主体承担吗？",
+        "inference": "新主体或账户资金与授权配置可能需要整理",
+        "next_action": "取得登记授权并画资金角色图，设置对账与回访",
+        "rule_id": "FK-R-account",
+        "source_ids": [
+          "FK-S-account"
+        ]
+      }
+    ],
+    "new_score": [
+      {
+        "candidate": "FK-P-score-credit",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "sh_eligible",
+          "program_open",
+          "tech_verified",
+          "repayment"
+        ],
+        "first_question": "是哪个版本、何时取得、是否同意授权查询？",
+        "inference": "政策积分或科创名录提示可核政策机会",
+        "next_action": "核项目范围和受理期，配合独立偿债核验",
+        "rule_id": "FK-R-score",
+        "source_ids": [
+          "FK-S-sh-score",
+          "FK-S-sh-score-v2",
+          "FK-S-national-score-v2"
+        ]
+      }
+    ],
+    "no_borrower": [
+      {
+        "candidate": "FK-N-capital",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "实际股权投资、补助或自有资金分别到什么阶段？",
+        "inference": "早期没有借款主体或资金未到，可能先配资本与孵化",
+        "next_action": "分辨授权和真实意愿，提供融资准备清单",
+        "rule_id": "FK-R-capital-plan",
+        "source_ids": [
+          "FK-S-sh-venture",
+          "FK-S-national-tech"
+        ]
+      }
+    ],
+    "operating_gap": [
+      {
+        "candidate": "FK-P-working",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "permitted_working"
+        ],
+        "first_question": "扣除退款、费用和受限款，未来各时段差多少？",
+        "inference": "经营支出先于净回款，存在有界的资金缺口",
+        "next_action": "按真实用途做缺口表，先核不占资金的账期或收款改善",
+        "rule_id": "FK-R-working",
+        "source_ids": [
+          "FK-S-working"
+        ]
+      }
+    ],
+    "order_signed": [
+      {
+        "candidate": "FK-P-order",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "goods_order",
+          "verified_budget",
+          "repayment",
+          "pre_delivery"
+        ],
+        "first_question": "订单能否取消，验收及付款由谁确认？",
+        "inference": "已签货物订单在验收前有备货和生产支出",
+        "next_action": "查订单、产能、用款与回款闭环，交付后切换债权评估",
+        "rule_id": "FK-R-order",
+        "source_ids": [
+          "FK-S-order",
+          "FK-S-chain-policy"
+        ]
+      }
+    ],
+    "paid_pilot": [
+      {
+        "candidate": "FK-P-lease-direct",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "asset_identifiable",
+          "repayment"
+        ],
+        "first_question": "设备所有权、购入、租金和处置安排怎样？",
+        "inference": "设备取得可通过合资格出租人安排使用权",
+        "next_action": "对照资金/资产条款，合资格资方评估",
+        "rule_id": "FK-R-lease",
+        "source_ids": [
+          "FK-S-lease",
+          "FK-S-lease-base"
+        ]
+      }
+    ],
+    "pilot_partner": [
+      {
+        "candidate": "FK-N-industry",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "哪家场景方愿提供数据、签约或验收？",
+        "inference": "需要应用验证、供应商或链主，先形成真实验收关系",
+        "next_action": "定义小范围试点和退出条件，定期看反馈",
+        "rule_id": "FK-R-industry-pilot",
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-industrial"
+        ]
+      }
+    ],
+    "pilot_risk": [
+      {
+        "candidate": "FK-P-tech-insurance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "insurable_evidence",
+          "insurer_qualified"
+        ],
+        "first_question": "拟转移哪个风险，免责和损失证明如何？",
+        "inference": "交付首台套或中试提示保险与质量责任",
+        "next_action": "将赔付、补偿申报和银行融资分三表核对",
+        "rule_id": "FK-R-insurance-tech",
+        "source_ids": [
+          "FK-S-first-set",
+          "FK-S-national-tech"
+        ]
+      }
+    ],
+    "platform_split": [
+      {
+        "candidate": "FK-P-settlement",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "payment_roles"
+        ],
+        "first_question": "平台抽成、退款期和签约收款主体如何映射？",
+        "inference": "平台或订阅毛额、扣费退款与净入账有差异",
+        "next_action": "制作样本月对账，净收入和续费稳定后再判断其他需求",
+        "rule_id": "FK-R-settlement",
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash"
+        ]
+      }
+    ],
+    "platform_validates": [
+      {
+        "candidate": "FK-P-proof-platform",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "own_cashflow",
+          "repayment"
+        ],
+        "first_question": "运营方和项目接受方的合同、钱和知识产权怎么分？",
+        "inference": "验证平台出现服务与支出错配",
+        "next_action": "据可核服务回款选择财资或运营工具",
+        "rule_id": "FK-R-proof-platform",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-next"
+        ]
+      }
+    ],
+    "proto_rejected": [
+      {
+        "candidate": "FK-N-poc",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "团队能提供什么原型和可复核实验目标？",
+        "inference": "科研项目需要定义或重做技术与市场验证",
+        "next_action": "推荐平台或评审角色，明确停止条件和改进回访节点",
+        "rule_id": "FK-R-poc-service",
+        "source_ids": [
+          "FK-S-poc-policy",
+          "FK-S-poc-next"
+        ]
+      },
+      {
+        "candidate": "FK-N-industry",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "哪家场景方愿提供数据、签约或验收？",
+        "inference": "需要应用验证、供应商或链主，先形成真实验收关系",
+        "next_action": "定义小范围试点和退出条件，定期看反馈",
+        "rule_id": "FK-R-industry-pilot",
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-industrial"
+        ]
+      },
+      {
+        "candidate": "FK-N-validation-clinic",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "技术、市场和权属哪条最缺材料？",
+        "inference": "多方共识不足时可通过专业诊断安排验证",
+        "next_action": "按关键风险预约专家与场景使用方，形成可复诊工单",
+        "rule_id": "FK-R-demo-clinic",
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-poc-policy"
+        ]
+      }
+    ],
+    "prototype_to_pilot": [
+      {
+        "candidate": "FK-P-conversion",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "rights_verified",
+          "verified_budget",
+          "repayment"
+        ],
+        "first_question": "谁取得技术，下一节点什么样才算通过？",
+        "inference": "原型进入放大和中试，存在权属处置与节点资金需求",
+        "next_action": "核权属、节点、预算和过程中止条件，与中试资源相匹配",
+        "rule_id": "FK-R-conversion",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-next"
+        ]
+      }
+    ],
+    "rd_capex": [
+      {
+        "candidate": "FK-P-rd-fixed",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "asset_owned",
+          "project_ready",
+          "repayment",
+          "capex_verified"
+        ],
+        "first_question": "建设或购置后由谁控制资产，手续和验收如何？",
+        "inference": "形成自有研发资产，需要设备或项目路径",
+        "next_action": "走研发固定资产项目核实，服务支出另分",
+        "rule_id": "FK-R-rd-fixed",
+        "source_ids": [
+          "FK-S-fixed",
+          "FK-S-industrial"
+        ]
+      }
+    ],
+    "rd_opex": [
+      {
+        "candidate": "FK-P-rd-working",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "permitted_working",
+          "rd_plan"
+        ],
+        "first_question": "项目中哪些能核为经常性消耗，费用何时支付？",
+        "inference": "经常性研发人工、测试和外协需要跨时段支付",
+        "next_action": "以立项、支付、用款及研发分期留痕",
+        "rule_id": "FK-R-rd-working",
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-spdb-rd"
+        ]
+      }
+    ],
+    "research_plan": [
+      {
+        "candidate": "FK-P-research",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "rd_plan",
+          "repayment"
+        ],
+        "first_question": "研发人员、委外、实验设施分别何时付？",
+        "inference": "研发计划有可测资金需求，需先拆经常费用与设备",
+        "next_action": "用旧入口解释分流，再按费用或资产规则进入候选",
+        "rule_id": "FK-R-research",
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-fixed",
+          "FK-S-spdb-rd"
+        ]
+      }
+    ],
+    "round_closed": [
+      {
+        "candidate": "FK-P-equity-debt",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "equity_paid",
+          "verified_budget",
+          "repayment",
+          "fund_controls"
+        ],
+        "first_question": "认缴、签约、实缴、资金可用与下轮计划各是什么状态？",
+        "inference": "融资计划形成准备事项，到资后才讨论对应该用途的股债接力",
+        "next_action": "意向先对接资本和收款，到账核银行流水及约束，再查独立偿债",
+        "rule_id": "FK-R-equity-debt",
+        "source_ids": [
+          "FK-S-sh-tech",
+          "FK-S-national-tech"
+        ]
+      },
+      {
+        "candidate": "FK-P-cash",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "treasury_scope"
+        ],
+        "first_question": "受限资金有多少，谁能付、批、复核？",
+        "inference": "资金到账或多账户分散触发现金可视、预算和权限服务",
+        "next_action": "先补头寸图和权限表，再区分同主体和跨主体归集",
+        "rule_id": "FK-R-cash",
+        "source_ids": [
+          "FK-S-cash"
+        ]
+      }
+    ],
+    "round_planned": [
+      {
+        "candidate": "FK-P-equity-debt",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "equity_paid",
+          "verified_budget",
+          "repayment",
+          "fund_controls"
+        ],
+        "first_question": "认缴、签约、实缴、资金可用与下轮计划各是什么状态？",
+        "inference": "融资计划形成准备事项，到资后才讨论对应该用途的股债接力",
+        "next_action": "意向先对接资本和收款，到账核银行流水及约束，再查独立偿债",
+        "rule_id": "FK-R-equity-debt",
+        "source_ids": [
+          "FK-S-sh-tech",
+          "FK-S-national-tech"
+        ]
+      },
+      {
+        "candidate": "FK-N-capital",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "实际股权投资、补助或自有资金分别到什么阶段？",
+        "inference": "早期没有借款主体或资金未到，可能先配资本与孵化",
+        "next_action": "分辨授权和真实意愿，提供融资准备清单",
+        "rule_id": "FK-R-capital-plan",
+        "source_ids": [
+          "FK-S-sh-venture",
+          "FK-S-national-tech"
+        ]
+      }
+    ],
+    "service_contract": [
+      {
+        "candidate": "FK-P-working",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "permitted_working",
+          "service_order"
+        ],
+        "first_question": "服务交付证据、阶段收款与实际费用怎样对应？",
+        "inference": "软件或服务实施的人员与外协支出先于回款",
+        "next_action": "检查合同、净现金缺口和回款，按服务行业安排",
+        "rule_id": "FK-R-working-project",
+        "source_ids": [
+          "FK-S-working"
+        ]
+      }
+    ],
+    "subscription_cash": [
+      {
+        "candidate": "FK-P-settlement",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "payment_roles"
+        ],
+        "first_question": "平台抽成、退款期和签约收款主体如何映射？",
+        "inference": "平台或订阅毛额、扣费退款与净入账有差异",
+        "next_action": "制作样本月对账，净收入和续费稳定后再判断其他需求",
+        "rule_id": "FK-R-settlement",
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash"
+        ]
+      }
+    ],
+    "tapeout": [
+      {
+        "candidate": "FK-P-chip",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "rd_plan",
+          "repayment",
+          "sector_milestone"
+        ],
+        "first_question": "代工排期和首轮复投预留如何，哪一笔是真实客户款？",
+        "inference": "流片、封测、复投及客户验证对应不同现金窗口",
+        "next_action": "拆代工、封测和量产，明确客户验证门槛和备选供应",
+        "rule_id": "FK-R-chip",
+        "source_ids": [
+          "FK-S-chip"
+        ]
+      },
+      {
+        "candidate": "FK-P-rd-working",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "permitted_working",
+          "rd_plan"
+        ],
+        "first_question": "项目中哪些能核为经常性消耗，费用何时支付？",
+        "inference": "经常性研发人工、测试和外协需要跨时段支付",
+        "next_action": "以立项、支付、用款及研发分期留痕",
+        "rule_id": "FK-R-rd-working",
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-spdb-rd"
+        ]
+      }
+    ],
+    "tech_purchase": [
+      {
+        "candidate": "FK-P-tech-license",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "rights_verified",
+          "tech_contract",
+          "verified_budget",
+          "repayment"
+        ],
+        "first_question": "许可权利、付款触发及未交割退出如何安排？",
+        "inference": "企业购买或获许可技术需要组织付款及吸收实施",
+        "next_action": "先核权利和交割证据，再按运营或资产用途研究资金工具",
+        "rule_id": "FK-R-tech-license",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-university-reform"
+        ]
+      }
+    ],
+    "transfer_platform": [
+      {
+        "candidate": "FK-P-conversion-platform",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "own_cashflow",
+          "repayment"
+        ],
+        "first_question": "服务费、成功费、代收资金可分辨吗？",
+        "inference": "技术经纪或集成服务需要运营流动性",
+        "next_action": "分别按经常性收入、或有收益和受限资金建立台账",
+        "rule_id": "FK-R-conversion-platform",
+        "source_ids": [
+          "FK-S-proof-launch"
+        ]
+      }
+    ],
+    "v11_acceptance_requested": [
+      {
+        "candidate": "FK-P-bank-acceptance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "trade_verified",
+          "acceptance_funds",
+          "due_funding"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？基础合同、出票承兑信息、保证金、到期还款、权利链",
+        "inference": "银行承兑是承兑方到期付款义务。申请人准备到期备款，贴现需求由持票人另行提出。",
+        "next_action": "核真实贸易→准备办承兑→定到期资金与违约跟踪",
+        "rule_id": "FK-R-v110-bank-acceptance",
+        "source_ids": [
+          "FK-S-v110-s04",
+          "FK-S-bill-rules-v11"
+        ]
+      }
+    ],
+    "v11_acquisition_considered": [
+      {
+        "candidate": "FK-P-ma",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "mna_compliance",
+          "acquisition_form",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？交易协议、股权图、审批披露、对价来源、目标现金和老债",
+        "inference": "区分控制性收购、合规参股交易、资产并购。对价、股权变更和交易后现金流一并看。",
+        "next_action": "先税务法审及交易结构→独立资方判断→交割与投后管理",
+        "rule_id": "FK-R-v110-ma",
+        "source_ids": [
+          "FK-S-ma",
+          "FK-S-industrial",
+          "FK-S-v110-s03",
+          "FK-S-v110-s02"
+        ]
+      }
+    ],
+    "v11_advance_payment_guarantee": [
+      {
+        "candidate": "FK-P-advance-payment-bond",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "bond_text",
+          "advance_payment_terms"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？实际预付款、核销节点、索赔条件、受益人及反担保",
+        "inference": "预付款保函保障按合同返还或抵扣未核销预付款；与履约保函及项目垫资次序分开。",
+        "next_action": "对应实际预付→约定减额→按进度核销；避免无缺口推贷",
+        "rule_id": "FK-R-v110-advance-payment-bond",
+        "source_ids": [
+          "FK-S-bond"
+        ]
+      }
+    ],
+    "v11_anchor_payable_confirmed": [
+      {
+        "candidate": "FK-P-chain",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "receivable",
+          "assignable",
+          "chain_party",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？链上相互对应订单、货物及验收、买方确认、票据或债权链",
+        "inference": "核链主真实付款义务、链级和权利让与，平台记账仅是便捷凭证。",
+        "next_action": "先查单据和付款义务→比保理、票据→跟踪链级及到期",
+        "rule_id": "FK-R-v110-chain",
+        "source_ids": [
+          "FK-S-chain-policy",
+          "FK-S-civil",
+          "FK-S-v110-s04",
+          "FK-S-v110-s18",
+          "FK-S-abc-chain-v11"
+        ]
+      }
+    ],
+    "v11_bill_discount_request": [
+      {
+        "candidate": "FK-P-commercial-bill-discount",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "bill_authentic",
+          "bill_rights_chain",
+          "trade_verified"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？票面及电子平台信息、背书链、承兑人、贸易与到期安排",
+        "inference": "持票人未到期票据贴现。商业承兑、银行承兑、供应链票据的真实权利、基础交易及承兑风险分开。",
+        "next_action": "核系统与背书→比保理以及持至到期→追到期兑付",
+        "rule_id": "FK-R-v110-commercial-bill-discount",
+        "source_ids": [
+          "FK-S-v110-s04",
+          "FK-S-bill-rules-v11",
+          "FK-S-chain-policy"
+        ]
+      }
+    ],
+    "v11_bond_external_support": [
+      {
+        "candidate": "FK-P-bond-support-underwrite",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "market_eligibility",
+          "handler_qualified",
+          "mandate_scope"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？委托、牌照、增进或风险分担合同、发行文件和实际责任",
+        "inference": "信用增进方与承销方角色、费用、担保和违约义务独立；银行服务在许可范围。",
+        "next_action": "分别核主体和职能→获取同意→按发行及偿付闭环",
+        "rule_id": "FK-R-v110-bond-support-underwrite",
+        "source_ids": [
+          "FK-S-v110-s28",
+          "FK-S-nafmii-scitech",
+          "FK-S-szse-scitech",
+          "FK-S-sse-underwriter-scitech"
+        ]
+      }
+    ],
+    "v11_buyer_procurement": [
+      {
+        "candidate": "FK-P-buyer-payable",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "buyer_contract",
+          "payment_roles",
+          "verified_budget"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？采购合同、供应商核验、收货与付款、买方流入",
+        "inference": "买方为真实采购融资，按合同使用资金定向支付；卖方债权独立、须核防双端重复。",
+        "next_action": "核买方资金路径→与卖方融资登记交叉检查→按付款结算复核",
+        "rule_id": "FK-R-v110-buyer-payable",
+        "source_ids": [
+          "FK-S-chain-policy",
+          "FK-S-industrial",
+          "FK-S-v110-s04",
+          "FK-S-abc-trade-v11"
+        ]
+      }
+    ],
+    "v11_cash_reconciliation_gap": [
+      {
+        "candidate": "FK-N-treasury",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "account_roles",
+          "mandate_scope"
+        ],
+        "first_question": "需要整理收支、回款或融资证据。",
+        "inference": "需要整理收支、回款或融资证据。",
+        "next_action": "按主体画收付及对账路径，区分合同、净到账、代收和受限资金，确认会计及支付授权。",
+        "rule_id": "FK-R-v110-service-treasury",
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash",
+          "FK-S-factor",
+          "FK-S-working",
+          "FK-S-fx"
+        ]
+      }
+    ],
+    "v11_clinical_trial_launch": [
+      {
+        "candidate": "FK-P-clinical",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "stage_approval",
+          "verified_budget",
+          "repayment",
+          "clinical_contract"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？适用监管批准或备案、试验及CRO付款合同、伦理及预算、可用资金",
+        "inference": "按可核临床阶段、合同与当期支出安排分段；失败、延期、暂停和更换服务机构触发停止评估。",
+        "next_action": "核试验权利及履约→分节点→安全或数据问题触发复核",
+        "rule_id": "FK-R-v110-clinical",
+        "source_ids": [
+          "FK-S-clinical",
+          "FK-S-lifecycle",
+          "FK-S-v110-s12",
+          "FK-S-v110-s18",
+          "FK-S-picc-pilot"
+        ]
+      }
+    ],
+    "v11_commercial_space_contract": [
+      {
+        "candidate": "FK-P-commercial-space",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "permit_scope",
+          "sector_milestone",
+          "payment_structure"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？业务许可、商务合同、交付或服务验收、保险除外与付款责任",
+        "inference": "只分析合法商业项目的研制、制造、发射或运营不可互换的合同义务、交割节点和资金。",
+        "next_action": "先核商业主体及许可→分研发设备和订单→按交付复核支付",
+        "rule_id": "FK-R-v110-commercial-space",
+        "source_ids": [
+          "FK-S-v110-s16"
+        ]
+      }
+    ],
+    "v11_community_event": [
+      {
+        "candidate": "FK-N-community",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "data_consent",
+          "enterprise_activity"
+        ],
+        "first_question": "有公开可核的创业载体或活动入口。",
+        "inference": "有公开可核的创业载体或活动入口。",
+        "next_action": "与社区运营方先做分型和活跃经营核实，只联络同意被接触的项目；无实际合约先提供验证服务。",
+        "rule_id": "FK-R-v110-service-community",
+        "source_ids": [
+          "FK-S-incubation",
+          "FK-S-lifecycle"
+        ]
+      }
+    ],
+    "v11_competition_progress": [
+      {
+        "candidate": "FK-P-competition-finance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "competition_record",
+          "enterprise_activity"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？赛事主办方与名单、授权访谈、交易活动及现金证据",
+        "inference": "赛事是触达入口，推荐、晋级、获奖与实际业务各自登记。可拆信用、担保和结算服务路径。",
+        "next_action": "会前分层→会后确认需求→按真实成立、收入和资质分流",
+        "rule_id": "FK-R-v110-competition-finance",
+        "source_ids": [
+          "FK-S-v110-s11"
+        ]
+      }
+    ],
+    "v11_compute_facility": [
+      {
+        "candidate": "FK-P-compute-infra",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "asset_owned",
+          "project_ready",
+          "capacity_committed"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？设备权属、施工及能源条件、验收、算力订单或有据租约",
+        "inference": "机房、供电、设备、冷却与运维是建设项目，对比购买、直租和云采购；供应方与使用方分开。",
+        "next_action": "职能核权与能效→比自建和租赁→签约与验收节点再定",
+        "rule_id": "FK-R-v110-compute-infra",
+        "source_ids": [
+          "FK-S-v110-s12",
+          "FK-S-v110-s03"
+        ]
+      }
+    ],
+    "v11_compute_purchase": [
+      {
+        "candidate": "FK-P-compute",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "compute_contract",
+          "repayment",
+          "verified_budget",
+          "net_receipts"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？GPU租用/云合同、账单、授权、下游净入账、客户结算周期",
+        "inference": "服务采购核资源规格、用量、折扣、预付及是否可退，和自建资产路线分开。",
+        "next_action": "先调供应和退款机制→测净缺口→可行时按已核服务节点",
+        "rule_id": "FK-R-v110-compute",
+        "source_ids": [
+          "FK-S-compute",
+          "FK-S-working",
+          "FK-S-v110-s12",
+          "FK-S-v110-s21"
+        ]
+      }
+    ],
+    "v11_copyright_finance_review": [
+      {
+        "candidate": "FK-P-copyright-software",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "rights_verified",
+          "revenue_right_defined"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？权利链及授权期限、开源与第三方成分、发行结算、赔偿责任",
+        "inference": "著作权质押、许可/发行收入与保险担保是不同工具。查版本、共有人及第三方代码后单列可转让请求权。",
+        "next_action": "核合同及知识产权→安排质押或收款咨询→转适格保险",
+        "rule_id": "FK-R-v110-copyright-software",
+        "source_ids": [
+          "FK-S-v110-s27",
+          "FK-S-v110-s26"
+        ]
+      }
+    ],
+    "v11_credit_insurance_path": [
+      {
+        "candidate": "FK-P-insurance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "program_open",
+          "policy_document",
+          "repayment",
+          "insurer_qualified"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？保单、借款合同、保障人资格、责任范围、持续披露要求",
+        "inference": "保单承保约定的贷款履约风险，贷款合同独立，核索赔顺序、免赔、追偿及拒赔。",
+        "next_action": "核保障责任→确定借款、投保、受益及理赔角色→复查变更",
+        "rule_id": "FK-R-v110-insurance",
+        "source_ids": [
+          "FK-S-lifecycle",
+          "FK-S-first-set",
+          "FK-S-v110-s18"
+        ]
+      }
+    ],
+    "v11_data_enterprise_guarantee": [
+      {
+        "candidate": "FK-P-data-guarantee-policy",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "sh_eligible",
+          "program_open",
+          "data_enterprise_eligibility"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？数据企业资格、现行细则、真实订单及收款",
+        "inference": "地方导向可用于数据企业增信沟通，有独立经办和政策窗证据才核路径。",
+        "next_action": "查当地执行细则→核企业经营→适格时对接担保",
+        "rule_id": "FK-R-v110-data-guarantee-policy",
+        "source_ids": [
+          "FK-S-v110-s29"
+        ]
+      }
+    ],
+    "v11_data_rights_pledge": [
+      {
+        "candidate": "FK-P-data-ip-pledge",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "data_lawful_origin",
+          "data_disposable",
+          "ip_registerable"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？授权链和加工合同、合规审查、产品收益、登记说明及商业敏感性",
+        "inference": "数据产品登记是识别线索，单独查合法来源、用途授权、可处分范围及登记处置路径。",
+        "next_action": "先权后价→核可用替代增信→证据不足保留研究",
+        "rule_id": "FK-R-v110-data-ip-pledge",
+        "source_ids": [
+          "FK-S-v110-s25",
+          "FK-S-v110-s26",
+          "FK-S-civil"
+        ]
+      }
+    ],
+    "v11_deal_closing_account": [
+      {
+        "candidate": "FK-P-treasury-mna",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "payment_roles",
+          "treasury_scope",
+          "mandate_scope"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？交割条件、资金方、授权签字、股权变更和退款路径",
+        "inference": "根据并购交割协议准备账户、付款权限、监管或托管及整合现金计划。财资服务无需先申请并购贷款。",
+        "next_action": "建立交割账与权限矩阵→设复核人→投后追实际结算",
+        "rule_id": "FK-R-v110-treasury-mna",
+        "source_ids": [
+          "FK-S-ma",
+          "FK-S-cash",
+          "FK-S-industrial",
+          "FK-S-v110-s03"
+        ]
+      }
+    ],
+    "v11_early_credit_review": [
+      {
+        "candidate": "FK-P-credit",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "tech_verified",
+          "verified_budget",
+          "repayment",
+          "lawful_business_use"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？成果与团队、客户复购/验收、企业流水、成本及替代资金",
+        "inference": "以技术强度和经营持续性补齐财务历史较短，信用敞口仍以现金闭环估计。",
+        "next_action": "面谈技术和客户→抽核交易→复盘预警及信用暴露",
+        "rule_id": "FK-R-v110-credit",
+        "source_ids": [
+          "FK-S-lifecycle",
+          "FK-S-sh-tech",
+          "FK-S-sh-score",
+          "FK-S-v110-s03",
+          "FK-S-v110-s06"
+        ]
+      }
+    ],
+    "v11_earned_royalty": [
+      {
+        "candidate": "FK-P-license-income",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "license_verified",
+          "assignable",
+          "receivable",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？协议、验收、履约、转让限制、付款方资信及汇路",
+        "inference": "许可收益融资以已形成且可执行的付款请求权为基础，未来里程碑及销售分成单列概率。",
+        "next_action": "拆付款瀑布→核确权与登记→同步合规结售汇",
+        "rule_id": "FK-R-v110-license-income",
+        "source_ids": [
+          "FK-S-license",
+          "FK-S-civil",
+          "FK-S-v110-s17",
+          "FK-S-v110-s26"
+        ]
+      }
+    ],
+    "v11_effective_goods_order": [
+      {
+        "candidate": "FK-P-order",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "goods_order",
+          "verified_budget",
+          "repayment",
+          "pre_delivery"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？确实订单、买方确认、采购及出入库、预付款、回款安排",
+        "inference": "支持已生效订单下采购备货和生产，保留取消、验收及重复融资核查。",
+        "next_action": "核合同及备货→检查资金用途→交付后查验收及可用工具",
+        "rule_id": "FK-R-v110-order",
+        "source_ids": [
+          "FK-S-order",
+          "FK-S-chain-policy",
+          "FK-S-v110-s04"
+        ]
+      }
+    ],
+    "v11_employee_share_plan": [
+      {
+        "candidate": "FK-P-employee-equity",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "equity_plan",
+          "employee_eligibility",
+          "program_open",
+          "borrower",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？方案、股权证据、员工资格、有效试点、借款人资金与属地",
+        "inference": "经核试点资格后分别识别员工个人出资、企业及持股平台角色，明确授权、锁定、退出和离职。",
+        "next_action": "先核政策有效和适格行→核工资、出资、风险披露→独立审批",
+        "rule_id": "FK-R-v110-employee-equity",
+        "source_ids": [
+          "FK-S-cmb",
+          "FK-S-icbc",
+          "FK-S-sh-esop",
+          "FK-S-sh-jingan-pilot",
+          "FK-S-v110-s18",
+          "FK-S-v110-s01"
+        ]
+      }
+    ],
+    "v11_entity_and_account": [
+      {
+        "candidate": "FK-P-account",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？证照、实际经营和授权、受益所有人及资金用途",
+        "inference": "按主体、授权、经办目的和真实经营需求识别账户功能。资金与关联方账隔离。",
+        "next_action": "核身份及权限→确认支付场景→留开户与活跃的不同结果",
+        "rule_id": "FK-R-v110-account",
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-v110-s20"
+        ]
+      }
+    ],
+    "v11_equipment_modernization": [
+      {
+        "candidate": "FK-P-fixed",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "asset_owned",
+          "project_ready",
+          "repayment",
+          "capex_verified"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？产能报告、设备清单、审批、采购合同、投产与现金预测",
+        "inference": "生产技改、更新、产线扩产按项目建设管理。比较增量效率、订单消化和既有设备处置。",
+        "next_action": "比存量改造/更新/租赁→核项目手续→阶段审查提款",
+        "rule_id": "FK-R-v110-fixed",
+        "source_ids": [
+          "FK-S-fixed",
+          "FK-S-industrial",
+          "FK-S-v110-s01",
+          "FK-S-v110-s02",
+          "FK-S-equipment-policy-v11",
+          "FK-S-relending-v11"
+        ]
+      }
+    ],
+    "v11_equity_and_interest_structure": [
+      {
+        "candidate": "FK-P-equity-trigger-plan",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "equity_paid",
+          "trigger_terms",
+          "cost_stress"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？实缴文件、可用资金、底层借款协议、书面触发及费用情景",
+        "inference": "股权到账和附息贷款分别订约。资金限制先确认，触发分摊及累计成本单独约定。",
+        "next_action": "先验证到资和债务缺口→再比无附息安排→验证触发争议处置",
+        "rule_id": "FK-R-v110-equity-trigger-plan",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s07",
+          "FK-S-interest-case"
+        ]
+      }
+    ],
+    "v11_equity_and_option_structure": [
+      {
+        "candidate": "FK-P-equity-option-plan",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "equity_paid",
+          "eligible_holder",
+          "exercise_structure"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？已实缴、投资条款、权利人、股权表及冲突披露",
+        "inference": "借款、股权投资、选择权由各自有资格主体签署，公开数据只支持机制研究。",
+        "next_action": "划分合同边界→准备不行权下行场景→安排法审及独立复核",
+        "rule_id": "FK-R-v110-equity-option-plan",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s07",
+          "FK-S-hz-option",
+          "FK-S-warrant-offer"
+        ]
+      }
+    ],
+    "v11_equity_pledge_review": [
+      {
+        "candidate": "FK-P-equity-pledge",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "share_disposable",
+          "ip_registerable"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？股东名册、章程、登记、已质押及冻结记录、估值和变现折让",
+        "inference": "以可转让股份或股权作为担保，核上游公司价值与优先权、股东及章程限制和处置难度。",
+        "next_action": "核权并登记→持续看融资轮次及稀释→违约按合法顺位处理",
+        "rule_id": "FK-R-v110-equity-pledge",
+        "source_ids": [
+          "FK-S-v110-s07",
+          "FK-S-civil",
+          "FK-S-gw-equity-pledge"
+        ]
+      }
+    ],
+    "v11_equity_settled": [
+      {
+        "candidate": "FK-P-equity-debt",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "equity_paid",
+          "verified_budget",
+          "repayment",
+          "fund_controls"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？投资决议、协议、银行入账、用途限制、下一阶段的独立现金预测",
+        "inference": "机构股权投资与贷款各尽调，各自承担风险。实缴和用途约束影响融资判断，权益交易按法律权限。",
+        "next_action": "跟投资方核合法共享范围→验实缴→分开贷前、投后复查",
+        "rule_id": "FK-R-v110-equity-debt",
+        "source_ids": [
+          "FK-S-sh-tech",
+          "FK-S-national-tech",
+          "FK-S-icbc",
+          "FK-S-v110-s03",
+          "FK-S-v110-s18",
+          "FK-S-v110-s22",
+          "FK-S-interest-case",
+          "FK-S-sh-investor-v11"
+        ]
+      }
+    ],
+    "v11_export_goods_receivable": [
+      {
+        "candidate": "FK-P-export-receivable",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "trade_verified",
+          "receivable",
+          "export_route"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？贸易合同、装运/服务验收、境外买方、回款账户和保险单",
+        "inference": "货物出口贸易融资以真实装运、单证或已形成债权；服务出口须核合同与交付，按适格工具另判。",
+        "next_action": "辨出口环节→核单证及收汇→按实际回款追踪",
+        "rule_id": "FK-R-v110-export-receivable",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-boc-export-factoring",
+          "FK-S-fx"
+        ]
+      }
+    ],
+    "v11_first_equipment_coverage": [
+      {
+        "candidate": "FK-P-tech-insurance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "insurable_evidence",
+          "insurer_qualified",
+          "credential_current"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？产品目录或资格、首批应用合同、保单、验收及故障记录",
+        "inference": "首台套/首批次按实际适用目录和产品责任保单核查。生产方、采购方及承保方分别履约。",
+        "next_action": "核目录及窗口→适格机构承保→跟踪运行与事故材料",
+        "rule_id": "FK-R-v110-tech-insurance",
+        "source_ids": [
+          "FK-S-first-set",
+          "FK-S-national-tech",
+          "FK-S-picc-pilot",
+          "FK-S-v110-s02",
+          "FK-S-v110-s01"
+        ]
+      }
+    ],
+    "v11_foreign_currency_exposure": [
+      {
+        "candidate": "FK-P-fx-hedge",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "trade_verified",
+          "exposure_verified",
+          "risk_authority"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？订单及货币、净收付预测、现有套保、权限和适当性",
+        "inference": "仅匹配真实敞口，与币种、方向、期限和风险承受相符；可选择自然对冲。",
+        "next_action": "核合规及授权→比较自然对冲与产品→跟踪实际变化",
+        "rule_id": "FK-R-v110-fx-hedge",
+        "source_ids": [
+          "FK-S-fx",
+          "FK-S-cash",
+          "FK-S-v110-s03"
+        ]
+      }
+    ],
+    "v11_fundraising_credit": [
+      {
+        "candidate": "FK-P-fundraising-settlement",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "equity_paid",
+          "account_roles",
+          "fund_controls"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？投资协议、银行入账和户名、用途限制、董事授权",
+        "inference": "融资款按实际到账、资方约束和公司权限建立收付、分账及现金安排。",
+        "next_action": "与财务核到账→核限用资金→记录账户使用与实际收付",
+        "rule_id": "FK-R-v110-fundraising-settlement",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s20"
+        ]
+      }
+    ],
+    "v11_gas_supply_project": [
+      {
+        "candidate": "FK-P-gas-station-plan",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "long_supply_contract",
+          "project_ready",
+          "permit_scope"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？厂区使用权、安全许可、供气协议、保供责任、设备及最低采购",
+        "inference": "供应商建气站和管线，或承担服务运营。长期供气合同、场所及安全合规决定是否适用资产融资。",
+        "next_action": "辨气站建设及流动支出→核许可、联动买方查验→投产后跟踪",
+        "rule_id": "FK-R-v110-gas-station-plan",
+        "source_ids": [
+          "FK-S-v110-s14"
+        ]
+      }
+    ],
+    "v11_growth_interest_requested": [
+      {
+        "candidate": "FK-P-step-interest",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "interest_scenario",
+          "trigger_terms",
+          "repayment",
+          "cost_stress"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？条款、事件和证明责任、触发窗口、计息基数、通知及法审",
+        "inference": "基础息与成长事件触发的附加息按书面条款两段理解。比较提前清偿、迟触发、未触发与累计上限。",
+        "next_action": "先列表定触发及证据→逐情景出现金表→法审与独立贷后人工复核",
+        "rule_id": "FK-R-v110-step-interest",
+        "source_ids": [
+          "FK-S-interest-case",
+          "FK-S-v110-s07",
+          "FK-S-v110-s10",
+          "FK-S-szrcb-lending",
+          "FK-S-shrcb-2024"
+        ]
+      }
+    ],
+    "v11_hiring_and_payroll": [
+      {
+        "candidate": "FK-P-payroll",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "payroll_verified",
+          "data_consent"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？薪资合同和批准、批次及身份数据最小化、异常或退回机制",
+        "inference": "按用工与薪酬授权安排代发，员工自愿选择个人金融服务。",
+        "next_action": "财务与人事双核→配置权限→看实际成功发放和退回",
+        "rule_id": "FK-R-v110-payroll",
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash",
+          "FK-S-v110-s18"
+        ]
+      }
+    ],
+    "v11_import_equipment_terms": [
+      {
+        "candidate": "FK-P-import-lc-equipment",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "trade_verified",
+          "lc_documents",
+          "capex_verified"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？进口合同、货权与交付、单据清单、币种、安装及资本安排",
+        "inference": "外贸信用证按符合单据条件付款，信用证承诺、进口押汇与设备长期融资分开。",
+        "next_action": "先据交易确定开证角色→比结算与进口融资→按单据及验收",
+        "rule_id": "FK-R-v110-import-lc-equipment",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-boc-import-lc",
+          "FK-S-fx"
+        ]
+      }
+    ],
+    "v11_incubation_credit": [
+      {
+        "candidate": "FK-P-incubation",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "incubation_verified",
+          "verified_budget",
+          "runway_verified",
+          "market_validation",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？入孵合约和活跃记录、团队、测试报告、实际客户反馈及现金跑道",
+        "inference": "在孵信用仍核经营与偿付。无收入期可先做账户及技术验证，首贷须有可用缓冲及失败退出。",
+        "next_action": "同时记录研发、融资、商业三线信号→分期复核→跟不上时暂停",
+        "rule_id": "FK-R-v110-incubation",
+        "source_ids": [
+          "FK-S-incubation",
+          "FK-S-lifecycle",
+          "FK-S-shrcb-incubation-case",
+          "FK-S-shrcb-incubation-offer",
+          "FK-S-v110-s10"
+        ]
+      }
+    ],
+    "v11_incubation_guarantee": [
+      {
+        "candidate": "FK-P-incubation-guarantee",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "incubation_verified",
+          "program_open",
+          "guarantor_authority"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？当地经办名录、入孵凭证、担保协议及责任比例、代偿与追偿条款",
+        "inference": "政府性担保补充分险。担保、授信和代偿各有条件，银行与担保机构独立审查。",
+        "next_action": "核当地经办→同步准备双份证据→记录担保失效和追偿触发",
+        "rule_id": "FK-R-v110-incubation-guarantee",
+        "source_ids": [
+          "FK-S-v110-s09",
+          "FK-S-national-guarantee"
+        ]
+      }
+    ],
+    "v11_incubator_operating": [
+      {
+        "candidate": "FK-P-incubator-ops",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "own_cashflow",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？租赁权、合同、设施及运营台账、收费流水、维保费用",
+        "inference": "孵化器自身租金和服务收入支持运营或设备，经营质量由续租率、收费、空置和合同责任检验。",
+        "next_action": "区分运营主体与项目主体→验财资及服务能力→跟踪成熟/毕业退出",
+        "rule_id": "FK-R-v110-incubator-ops",
+        "source_ids": [
+          "FK-S-incubation",
+          "FK-S-lease",
+          "FK-S-v110-s10",
+          "FK-S-v110-s03"
+        ]
+      }
+    ],
+    "v11_innovation_score_verified": [
+      {
+        "candidate": "FK-P-score-credit",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "sh_eligible",
+          "program_open",
+          "tech_verified",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？积分版本、官方结果、经办范围与使用授权",
+        "inference": "积分用于外部经营画像。实际受理版本、区域及资信判断单列。",
+        "next_action": "核版本和资格→联动科创服务→用单独审核判断额度和还款",
+        "rule_id": "FK-R-v110-score-credit",
+        "source_ids": [
+          "FK-S-sh-score",
+          "FK-S-sh-score-v2",
+          "FK-S-national-score-v2",
+          "FK-S-lifecycle",
+          "FK-S-v110-s23"
+        ]
+      }
+    ],
+    "v11_ip_cashflow_pool": [
+      {
+        "candidate": "FK-P-ip-securitization",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "cashflow_pool",
+          "assignable",
+          "market_eligibility"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？资产池、期限和历史回款、转让有效性、服务及增信安排",
+        "inference": "ABS在适用交易所等场景按对应资管及挂牌规则，ABN按银行间发行规则；基础资产及现金归集须独立核。",
+        "next_action": "构资产池→法审真实出售及现金路径→适格管理人/承销方审核",
+        "rule_id": "FK-R-v110-ip-securitization",
+        "source_ids": [
+          "FK-S-v110-s26",
+          "FK-S-sse-bond-guide-v11",
+          "FK-S-nafmii-scitech"
+        ]
+      }
+    ],
+    "v11_ip_insurance_request": [
+      {
+        "candidate": "FK-P-ip-insurance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "insurer_qualified",
+          "policy_document",
+          "rights_verified"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？权利证书、保障地区、保单、侵权通知、开支与责任",
+        "inference": "知识产权保险围绕具体权利和事件负责，可有侵权责任、维权费用等不同安排。",
+        "next_action": "核权→比险种和除外→保留理赔证据",
+        "rule_id": "FK-R-v110-ip-insurance",
+        "source_ids": [
+          "FK-S-v110-s02",
+          "FK-S-v110-s26",
+          "FK-S-sh-tech-insurance-report"
+        ]
+      }
+    ],
+    "v11_ip_pledge_review": [
+      {
+        "candidate": "FK-P-ip",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "rights_verified",
+          "assignable",
+          "verified_budget",
+          "repayment",
+          "ip_registerable"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？权利证书、转让限制、质权顺位、检索及可处置报告、还款",
+        "inference": "依法可处分的专利、商标、著作权等设立质押，权属、登记、估值和处置分别判断。",
+        "next_action": "走权属与登记→查维持期和侵权→监测贬值及替代",
+        "rule_id": "FK-R-v110-ip",
+        "source_ids": [
+          "FK-S-ip",
+          "FK-S-civil",
+          "FK-S-v110-s27",
+          "FK-S-v110-s26"
+        ]
+      }
+    ],
+    "v11_ip_rights_unclear": [
+      {
+        "candidate": "FK-N-ip",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "data_consent",
+          "mandate_scope"
+        ],
+        "first_question": "存在技术许可、成果处置或知识产权增信。",
+        "inference": "存在技术许可、成果处置或知识产权增信。",
+        "next_action": "先确认受授权范围，核科技权利人、处置、期限和查验方案，再找适格专业人员。",
+        "rule_id": "FK-R-v110-service-ip",
+        "source_ids": [
+          "FK-S-civil",
+          "FK-S-ip",
+          "FK-S-university-reform"
+        ]
+      }
+    ],
+    "v11_ip_trial_and_insurance": [
+      {
+        "candidate": "FK-P-ip-coverage-use-first",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "rights_verified",
+          "trial_contract",
+          "policy_document"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？试用协议、权利和限制、转化条件、保单及赔付范围",
+        "inference": "先用后转属于权利交易安排，明确试用、保密、交付和终止。知识产权保险由适格保险方按承保条款提供。",
+        "next_action": "技术方先验试用→法审转化边界→保险咨询按权利和事件核实",
+        "rule_id": "FK-R-v110-ip-coverage-use-first",
+        "source_ids": [
+          "FK-S-v110-s26",
+          "FK-S-v110-s27",
+          "FK-S-sh-tech-insurance-report"
+        ]
+      }
+    ],
+    "v11_leased_equipment_purchase": [
+      {
+        "candidate": "FK-P-lease-direct",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "asset_identifiable",
+          "repayment",
+          "lease_contract"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？标的、权属、供应商、验收、租金与买断且合资格",
+        "inference": "适格出租人购买设备，承租人按合同使用并付租金。查残值、资产控制和替代。",
+        "next_action": "转适格出租人→确认取价和所有权→按验收到期管理",
+        "rule_id": "FK-R-v110-lease-direct",
+        "source_ids": [
+          "FK-S-lease",
+          "FK-S-lease-base",
+          "FK-S-fixed",
+          "FK-S-bocom-lease",
+          "FK-S-v110-s18"
+        ]
+      }
+    ],
+    "v11_license_in_deal": [
+      {
+        "candidate": "FK-P-license-in",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "license_verified",
+          "payment_structure",
+          "commercial_path"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？许可合同、交割、监管及销售计划、已用自筹与独立还款",
+        "inference": "受许可方支付阶段对价，按地域、条款、继续研发责任及商业化成本讨论资金、结算和退费风险。",
+        "next_action": "验权→列各节点付款→与买方信贷、财资和政策分路会审",
+        "rule_id": "FK-R-v110-license-in",
+        "source_ids": [
+          "FK-S-v110-s17",
+          "FK-S-license",
+          "FK-S-fx"
+        ]
+      }
+    ],
+    "v11_license_newco_deal": [
+      {
+        "candidate": "FK-P-license-newco",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "rights_verified",
+          "corporate_structure"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？设立和出资、各方股权及协议、许可与地域、资金用途和主体授权",
+        "inference": "新设主体、授权权利与风险投资相互影响。确认境内外主体角色及资本、税务和跨境合规。",
+        "next_action": "画境内外实体和合同→转介适格法律及跨境团队→按实收做账户",
+        "rule_id": "FK-R-v110-license-newco",
+        "source_ids": [
+          "FK-S-v110-s17",
+          "FK-S-license",
+          "FK-S-fx"
+        ]
+      }
+    ],
+    "v11_license_out_deal": [
+      {
+        "candidate": "FK-P-license-out",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "license_verified",
+          "payment_structure",
+          "export_route"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？授权地域及阶段、买方、合同、首付款回单、里程碑达成及币种",
+        "inference": "转出许可将首款、研发里程碑、销售提成分列，分别安排外汇、结算和已确权收益融资。",
+        "next_action": "对照付款瀑布→核收款与权利→需要时转适格保理及外汇",
+        "rule_id": "FK-R-v110-license-out",
+        "source_ids": [
+          "FK-S-v110-s17",
+          "FK-S-license",
+          "FK-S-fx",
+          "FK-S-shrcb-2024"
+        ]
+      }
+    ],
+    "v11_listed_share_buyback": [
+      {
+        "candidate": "FK-P-buyback",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "equity_plan",
+          "program_open",
+          "market_eligibility",
+          "borrower",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？决议、公告、资金账户、经办人资质、还款、自筹和范围",
+        "inference": "区分上市公司回购与股东增持的专项政策和封闭资金路径，跟踪实际交割和披露。",
+        "next_action": "核政策版本与窗口→验专户、额度申请与资金路径→核披露",
+        "rule_id": "FK-R-v110-buyback",
+        "source_ids": [
+          "FK-S-buyback-policy",
+          "FK-S-sse-star",
+          "FK-S-v110-s02"
+        ]
+      }
+    ],
+    "v11_listing_preparation": [
+      {
+        "candidate": "FK-P-listing-prep-plan",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "mandate_scope"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？登记、授权、股权图、审计财务、上市地意向及合规顾问",
+        "inference": "为拟上市企业提供账户、资本结构、历史财资规范、顾问转介和股权梳理。",
+        "next_action": "做财资差距访谈→转适格券商/律师→按章程及进展更新",
+        "rule_id": "FK-R-v110-listing-prep-plan",
+        "source_ids": [
+          "FK-S-v110-s05",
+          "FK-S-v110-s22",
+          "FK-S-v110-s18",
+          "FK-S-sse-star",
+          "FK-S-nbcb-adviser"
+        ]
+      }
+    ],
+    "v11_model_iteration": [
+      {
+        "candidate": "FK-P-model-rd-plan",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "rd_plan",
+          "validation_plan",
+          "data_lawful_origin"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？训练预算、数据权限、迭代及评测记录、潜在交付到可核订单",
+        "inference": "数据许可、训练、评测和工程人力分工作包，按版本目标评估。设备归集另走固定资产。",
+        "next_action": "核数据及版本目标→拆基础和团队成本→评测达标后复核投入",
+        "rule_id": "FK-R-v110-model-rd-plan",
+        "source_ids": [
+          "FK-S-v110-s12",
+          "FK-S-v110-s03"
+        ]
+      }
+    ],
+    "v11_online_credit_requested": [
+      {
+        "candidate": "FK-P-online-tech-credit",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "data_consent",
+          "tax_trade_trace",
+          "manual_review_path"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？授权范围、税务申报与流水、异常规则和复核记录",
+        "inference": "线上数据用于核实可比经营，异常或缺失转人工。产品本质仍是信用借款。",
+        "next_action": "明确数据最小范围→交叉核验→遇冲突转人工而非推断成立",
+        "rule_id": "FK-R-v110-online-tech-credit",
+        "source_ids": [
+          "FK-S-v110-s06",
+          "FK-S-v110-s18",
+          "FK-S-citic-dongguan"
+        ]
+      }
+    ],
+    "v11_opc_trade_signal": [
+      {
+        "candidate": "FK-P-opc-business",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "payment_roles",
+          "net_receipts"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？经营主体、订单及客户、对账单、退款和平台扣费、算力合同",
+        "inference": "区分一次项目、订阅/API、平台分账三种经营流。相同企业也可并存，需要按合同分开路由。",
+        "next_action": "先建立可核收款及对账→再按服务交付与稳定续费分别诊断",
+        "rule_id": "FK-R-v110-opc-business",
+        "source_ids": [
+          "FK-S-v110-s11",
+          "FK-S-v110-s20",
+          "FK-S-v110-s21"
+        ]
+      }
+    ],
+    "v11_option_financing_requested": [
+      {
+        "candidate": "FK-P-warrant",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "shareholder_consent",
+          "eligible_holder",
+          "exercise_structure",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？股权表、章程、股东决议、权利协议、法审、行权价格及退出安排",
+        "inference": "独立识别信贷方与适格选择权权利人。存量股转让对应出让股东，增资认购对应公司及现有股东稀释。",
+        "next_action": "分别验资方及权利人→模拟行权/不行权→核利益冲突和退出责任",
+        "rule_id": "FK-R-v110-warrant",
+        "source_ids": [
+          "FK-S-warrant",
+          "FK-S-national-tech",
+          "FK-S-warrant-offer",
+          "FK-S-v110-s07",
+          "FK-S-v110-s10",
+          "FK-S-hz-option"
+        ]
+      }
+    ],
+    "v11_ordinary_cash_gap": [
+      {
+        "candidate": "FK-P-working",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "permitted_working"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？净回款、应付、占用、销售或服务合同、用途通知",
+        "inference": "经营周转核真实短期采购、服务及回款错配，现金时钟比期末净资产更能说明需求。",
+        "next_action": "抽一单重算周期→定支付→查实际流入",
+        "rule_id": "FK-R-v110-working",
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-v110-s21"
+        ]
+      }
+    ],
+    "v11_organization_startup_policy": [
+      {
+        "candidate": "FK-P-startup-org-guarantee",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "employment_verified",
+          "program_open"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？组织登记、劳动及就业佐证、借款授权、实际用款证明",
+        "inference": "依法设立的组织以本组织名义入件，按就业证据、担保及回款核验。",
+        "next_action": "核聘用与发薪口径→向政策经办核实资格→对接保后",
+        "rule_id": "FK-R-v110-startup-org-guarantee",
+        "source_ids": [
+          "FK-S-v110-s24"
+        ]
+      }
+    ],
+    "v11_originator_transfer": [
+      {
+        "candidate": "FK-P-conversion",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "rights_verified",
+          "verified_budget",
+          "repayment",
+          "commercial_path"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？科技成果登记/权利链、职务成果处置审批、承接协议、合规转化计划和可核回款",
+        "inference": "来源成果方或其合法承接主体为转化支出承担债务。授权、验证和中试通过后再接产业化资金。",
+        "next_action": "技术经理人核权→商定转化方式与付款权利→按节点试办→失败时冻结下一期",
+        "rule_id": "FK-R-v110-conversion",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-conversion",
+          "FK-S-poc-next",
+          "FK-S-v110-s06",
+          "FK-S-v110-s19",
+          "FK-S-v110-s10"
+        ]
+      }
+    ],
+    "v11_overseas_market_entry": [
+      {
+        "candidate": "FK-P-tech-global-plan",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "export_route",
+          "mandate_scope",
+          "enterprise_activity"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？贸易、目标地、设立及资本路径、付款与持有主体、税务和数据权限",
+        "inference": "出海区分直接贸易、平台服务、境外设立、并购与跨境上市，配套结算、财资及专业协作。",
+        "next_action": "和企业法务财务画路径→转适格对手→比较实际结算及兑付",
+        "rule_id": "FK-R-v110-tech-global-plan",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-fx",
+          "FK-S-nbcb-adviser"
+        ]
+      }
+    ],
+    "v11_performance_guarantee": [
+      {
+        "candidate": "FK-P-bond",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "bond_text",
+          "performance"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？履约合同、明确受益人、文本、反担保与项目能力",
+        "inference": "履约保函担保合同义务。检索有效期、条件、索赔程序和银行承担范围。",
+        "next_action": "复核合同义务→比较保函类型→跟踪验收、解除和索赔",
+        "rule_id": "FK-R-v110-bond",
+        "source_ids": [
+          "FK-S-bond",
+          "FK-S-v110-s18"
+        ]
+      }
+    ],
+    "v11_personal_startup_policy": [
+      {
+        "candidate": "FK-P-startup-personal-guarantee",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "personal_eligibility",
+          "operator_registered",
+          "program_open"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？属地登记、经营收入、就业条件及经办核实",
+        "inference": "个人创业担保采取个人负债并核其合法经营及政策规定。",
+        "next_action": "核主体与资格→转介经办→留存适用版本和有效期",
+        "rule_id": "FK-R-v110-startup-personal-guarantee",
+        "source_ids": [
+          "FK-S-v110-s24"
+        ]
+      }
+    ],
+    "v11_pilot_facility_build": [
+      {
+        "candidate": "FK-P-pilot-platform-build",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "project_ready",
+          "asset_owned",
+          "shared_usage_contract"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？建设手续、租约、服务合同、排期、能耗和安全设施预算",
+        "inference": "公共中试装置需能提供多客户服务，按场地、厂房、共享仪器及安装调试归集成本。",
+        "next_action": "复核公共服务与自用边界→比租赁与购建→竣工及使用率双监测",
+        "rule_id": "FK-R-v110-pilot-platform-build",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-sh-pilot-finance",
+          "FK-S-lease"
+        ]
+      }
+    ],
+    "v11_pilot_scaleup": [
+      {
+        "candidate": "FK-P-materials-pilot-scale",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_ready",
+          "sector_milestone",
+          "permit_scope"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？中试报告、采购/承购、环评、设备及能耗数据",
+        "inference": "中试放大到量产，按技术良率与批次一致性、认证、潜在需求和环境合规研判。",
+        "next_action": "先分试验与生产线资金→核下游认证→量产须逐批控制",
+        "rule_id": "FK-R-v110-materials-pilot-scale",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-v110-s05",
+          "FK-S-industrial",
+          "FK-S-sh-pilot-finance"
+        ]
+      }
+    ],
+    "v11_pipeline_asset_proposed": [
+      {
+        "candidate": "FK-P-pipeline-pledge",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "underlying_rights",
+          "data_disposable",
+          "ip_registerable"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？权利资产清单、专利和许可、处置法律意见、真实支付人及限制",
+        "inference": "研发管线是项目集合。逐件辨专利、许可、应收等可质押权利及法律登记路径。",
+        "next_action": "逐件识别权利→核登记与转让→实验中止即重估并保留研究",
+        "rule_id": "FK-R-v110-pipeline-pledge",
+        "source_ids": [
+          "FK-S-v110-s18"
+        ]
+      }
+    ],
+    "v11_platform_payment": [
+      {
+        "candidate": "FK-P-settlement",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "payment_roles",
+          "net_receipts"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？订单和结算协议、平台权限、商户收单、退款和净回款",
+        "inference": "以真实交易构建收款、退款、平台分账及对账机制，核钱款入账主体和支付资质。",
+        "next_action": "画资金路径→设置对账和异常回退→按实际交易衡量",
+        "rule_id": "FK-R-v110-settlement",
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash",
+          "FK-S-v110-s20",
+          "FK-S-v110-s21"
+        ]
+      }
+    ],
+    "v11_policy_need": [
+      {
+        "candidate": "FK-N-policy",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "program_open",
+          "local_policy_fit"
+        ],
+        "first_question": "企业提出补助、贴息、担保或创新评价需求。",
+        "inference": "企业提出补助、贴息、担保或创新评价需求。",
+        "next_action": "确认主体地区和窗口，再写办理、受理与拨付证据，准备过期或不匹配的其他方案。",
+        "rule_id": "FK-R-v110-service-policy",
+        "source_ids": [
+          "FK-S-guarantee",
+          "FK-S-national-guarantee",
+          "FK-S-lifecycle",
+          "FK-S-poc"
+        ]
+      }
+    ],
+    "v11_pre_startup_policy": [
+      {
+        "candidate": "FK-P-startup-pre-guarantee",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "personal_eligibility",
+          "sh_eligible",
+          "program_open"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？身份及就业资格、创业计划、政策窗口、个人申请授权",
+        "inference": "创业前路径关注个人借款资格及拟创业项目，适用来自地方办法及经办确认。",
+        "next_action": "查最新人社窗口→核路径与准入责任→约定注册和存续核验",
+        "rule_id": "FK-R-v110-startup-pre-guarantee",
+        "source_ids": [
+          "FK-S-v110-s24"
+        ]
+      }
+    ],
+    "v11_public_guarantee_path": [
+      {
+        "candidate": "FK-P-guarantee",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "sh_eligible",
+          "program_open",
+          "verified_budget",
+          "repayment",
+          "guarantor_authority"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？政策窗、企业与项目属地、合作资格、责任、期限和免责",
+        "inference": "银行发贷款，适格担保及再担保提供协定分险，分别核代偿、反担保、追偿和展期。",
+        "next_action": "核经办名录→比融资和增信总成本→在政策退出前复核",
+        "rule_id": "FK-R-v110-guarantee",
+        "source_ids": [
+          "FK-S-guarantee",
+          "FK-S-national-guarantee",
+          "FK-S-v110-s18",
+          "FK-S-v110-s02"
+        ]
+      }
+    ],
+    "v11_rd_capital_project": [
+      {
+        "candidate": "FK-P-rd-fixed",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "asset_owned",
+          "project_ready",
+          "repayment",
+          "capex_verified"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？项目主体、设备与权属、环保和建设手续、付款节点、资本金",
+        "inference": "研发设施、设备和长期安装项目归资本性支出，按购置、安装、验收及投运安排提款。",
+        "next_action": "出费用/设备两账→建设条件核实→按验收和偏离管理",
+        "rule_id": "FK-R-v110-rd-fixed",
+        "source_ids": [
+          "FK-S-fixed",
+          "FK-S-industrial",
+          "FK-S-lease",
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-cib-rd"
+        ]
+      }
+    ],
+    "v11_rd_funding_diagnosis": [
+      {
+        "candidate": "FK-P-research",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "rd_plan",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？立项、财资台账、项目成果、周期和权属",
+        "inference": "总入口只做研发资金分类，具体子类按费用、资产以及阶段分别测算，防止同一支出双计。",
+        "next_action": "访谈→分流子工具→除重及检查",
+        "rule_id": "FK-R-v110-research",
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-fixed",
+          "FK-S-spdb-rd",
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-cib-rd"
+        ]
+      }
+    ],
+    "v11_rd_insurance_request": [
+      {
+        "candidate": "FK-P-rd-insurance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "insurer_qualified",
+          "insurable_evidence",
+          "policy_document"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？工作包、失败定义、责任、预算、报案时限和除外清单",
+        "inference": "保险方承保特定研发、中试和试验责任或费用损失。实际保费、免责、免赔和赔付证据依合同。",
+        "next_action": "甄别适格保险方→比较险种→按实验记录准备理赔",
+        "rule_id": "FK-R-v110-rd-insurance",
+        "source_ids": [
+          "FK-S-v110-s02",
+          "FK-S-picc-pilot",
+          "FK-S-sh-tech-insurance-report"
+        ]
+      }
+    ],
+    "v11_rd_opex_growth": [
+      {
+        "candidate": "FK-P-rd-working",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "permitted_working",
+          "rd_plan"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？研发立项、工作包、发票/工时、费用与资本台账、净现金",
+        "inference": "研发人工、消耗材料、试验和外包等经常性支出，按立项和凭证绑定用途及进度。",
+        "next_action": "先做预算分类→按完成证据付款→看新版本、成本与归还来源",
+        "rule_id": "FK-R-v110-rd-working",
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-spdb-rd",
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-cib-rd"
+        ]
+      }
+    ],
+    "v11_receivable_confirmed": [
+      {
+        "candidate": "FK-P-factor",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "receivable",
+          "assignable",
+          "repayment",
+          "net_receipts"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？合同、验收、债务人确认、转让通知、登记、资金回单",
+        "inference": "基于已形成可转让应收的让与与融资。区分有追索/无追索及质量争议、退货与抵扣。",
+        "next_action": "验收和确权分两步→登记并控回款→到期核实际收账",
+        "rule_id": "FK-R-v110-factor",
+        "source_ids": [
+          "FK-S-factor",
+          "FK-S-civil",
+          "FK-S-chain-policy"
+        ]
+      }
+    ],
+    "v11_renewal_due": [
+      {
+        "candidate": "FK-P-continuity-working",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "verified_budget",
+          "renewal_eligibility"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？原合同及履约、近期流水、经营与风险分类、政策范围及重审记录",
+        "inference": "续贷为真实存续经营安排，循环额处理多次经营周转，分别查到期、已占用和新用途。",
+        "next_action": "到期前访查→判断政策适用→续贷或平稳压降并记录异常",
+        "rule_id": "FK-R-v110-continuity-working",
+        "source_ids": [
+          "FK-S-v110-s29",
+          "FK-S-renewal-notice-v11"
+        ]
+      }
+    ],
+    "v11_risk_coverage_requested": [
+      {
+        "candidate": "FK-P-cyber-insurance",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "insurer_qualified",
+          "policy_document",
+          "insurable_evidence"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？资产和权限、保单触发、事件记录、恢复成本、法务判断",
+        "inference": "网络事故保险看事故发生、业务中断、数据责任和恢复；与专利或版权侵权保障不同，按两类保单拆分。",
+        "next_action": "验证承担人和证据→比保单场景→约报案与止损；知识产权保障另卡",
+        "rule_id": "FK-R-v110-cyber-insurance",
+        "source_ids": [
+          "FK-S-v110-s02",
+          "FK-S-v110-s26",
+          "FK-S-sh-tech-insurance-report"
+        ]
+      }
+    ],
+    "v11_robot_sample_acceptance": [
+      {
+        "candidate": "FK-P-robotics-industrialization",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "sector_milestone",
+          "commercial_path"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？BOM、样机测验、客户产线兼容、合同验收及现场维护责任",
+        "inference": "样机试制、BOM采购测试、现场交付和售后回款分别规划。设备自有和直租按使用处置比较。",
+        "next_action": "先验客户场景→比保函和租赁→依据验收和回款切换",
+        "rule_id": "FK-R-v110-robotics-industrialization",
+        "source_ids": [
+          "FK-S-v110-s11",
+          "FK-S-v110-s12",
+          "FK-S-v110-s01",
+          "FK-S-industrial"
+        ]
+      }
+    ],
+    "v11_sale_leaseback_asset": [
+      {
+        "candidate": "FK-P-lease-back",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "asset_owned",
+          "assignable",
+          "repayment",
+          "lease_contract"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？设备序列号、存量所有权、账面与市场价值、查封抵押和租约",
+        "inference": "企业先转让存量资产，再从出租人租回使用。必须是真实可处分的租赁物和实际交易。",
+        "next_action": "核权、查负担→比抵押与回租→期内检查在用及付款",
+        "rule_id": "FK-R-v110-lease-back",
+        "source_ids": [
+          "FK-S-lease",
+          "FK-S-lease-base",
+          "FK-S-v110-s18",
+          "FK-S-bocom-lease"
+        ]
+      }
+    ],
+    "v11_science_debt_issue": [
+      {
+        "candidate": "FK-P-sci-bond",
+        "conditional_evidence": [
+          {
+            "required": [
+              "mna_compliance"
+            ],
+            "when": "bond_use_mna"
+          }
+        ],
+        "evidence_keys": [
+          "entity_verified",
+          "bond_market",
+          "bond_eligibility",
+          "bond_use",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？发行主体、市场、债务余额、募集用途与偿付方案；并购用途独立验合规",
+        "inference": "区分交易所科创公司债、银行间科技创新债券等市场；发行辅导及承销由适格机构承担。",
+        "next_action": "核市场与主体→按募集用途核验证据→转介适格承销和增信",
+        "rule_id": "FK-R-v110-sci-bond",
+        "source_ids": [
+          "FK-S-sse-bond",
+          "FK-S-national-tech",
+          "FK-S-icbc",
+          "FK-S-v110-s28",
+          "FK-S-v110-s18",
+          "FK-S-nafmii-scitech",
+          "FK-S-szse-scitech",
+          "FK-S-sse-underwriter-scitech"
+        ]
+      }
+    ],
+    "v11_secret_data_structure": [
+      {
+        "candidate": "FK-P-secret-data-combination",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "data_disposable",
+          "secret_controls",
+          "joint_security_review"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？权限日志、秘密保护方案、合同、披露授权及组合处置意见",
+        "inference": "商业秘密保护与数据权益安排并行，分别查控制措施、可处分性和组合风险相关性。",
+        "next_action": "先做最小披露→法审所担权益→独立评估再讨论组合",
+        "rule_id": "FK-R-v110-secret-data-combination",
+        "source_ids": [
+          "FK-S-v110-s25"
+        ]
+      }
+    ],
+    "v11_service_mobilization": [
+      {
+        "candidate": "FK-P-service-project-working",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "service_order",
+          "verified_budget",
+          "pre_delivery"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？生效合同、工作单、客户验收责任、工时及供应商及预付",
+        "inference": "服务合同下工资、外包和算力投入形成验收前垫资；区别货物库存、研发和订阅经营。",
+        "next_action": "抽一单核客户付款条件→分阶段预算→验收后查应收",
+        "rule_id": "FK-R-v110-service-project-working",
+        "source_ids": [
+          "FK-S-v110-s21"
+        ]
+      }
+    ],
+    "v11_service_trade_export": [
+      {
+        "candidate": "FK-P-cross",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "trade_verified",
+          "account_roles",
+          "payment_roles"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？合同、发票或贸易材料、平台对账、入账主体和可核交付",
+        "inference": "识别服务贸易真实背景，软件/API/订阅按付费方、币种和平台净额进行收付与结售汇。",
+        "next_action": "先标交易渠道→做权限和合规核验→对账并更新敞口",
+        "rule_id": "FK-R-v110-cross",
+        "source_ids": [
+          "FK-S-fx",
+          "FK-S-v110-s03",
+          "FK-S-v110-s20"
+        ]
+      }
+    ],
+    "v11_specialized_sme_growth": [
+      {
+        "candidate": "FK-P-specialized-sme-credit",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "credential_current",
+          "market_validation",
+          "net_receipts"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？可核资质及有效期、毛利、第一大客户、回款和技术自主程度",
+        "inference": "专精特新客群标签帮助筛选可比较运营。技术复用、集中度与真实商业化限定信用。",
+        "next_action": "核资质与细分市场→补订单及竞争→排准入和超集中风险",
+        "rule_id": "FK-R-v110-specialized-sme-credit",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s05",
+          "FK-S-v110-s22",
+          "FK-S-szrcb-lending"
+        ]
+      }
+    ],
+    "v11_stock_collateral": [
+      {
+        "candidate": "FK-P-inventory-warehouse",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "inventory_title",
+          "warehouse_control"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？发票、库位和第三方监管、盘点及价格变动、仓单真实性及登记",
+        "inference": "存货实物与依法有效仓单需要核货权及可控制、出入库和重复质押。",
+        "next_action": "抽盘+核仓→设置出入库权限→跌价或库存差异时重审",
+        "rule_id": "FK-R-v110-inventory-warehouse",
+        "source_ids": [
+          "FK-S-v110-s01",
+          "FK-S-v110-s02",
+          "FK-S-ccb-inventory",
+          "FK-S-icbc-warehouse",
+          "FK-S-civil"
+        ]
+      }
+    ],
+    "v11_supply_chain_bill_received": [
+      {
+        "candidate": "FK-P-supply-chain-bill",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "bill_authentic",
+          "bill_rights_chain",
+          "chain_party"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？交易及出票、承兑、电子凭证、背书与付款人",
+        "inference": "供应链票据依真实电子票据系统并有基础交易，核链条和流转，比较持有与贴现。",
+        "next_action": "核票源→验证基础交易→记录流转和到期",
+        "rule_id": "FK-R-v110-supply-chain-bill",
+        "source_ids": [
+          "FK-S-v110-s04",
+          "FK-S-bill-rules-v11",
+          "FK-S-chain-policy"
+        ]
+      }
+    ],
+    "v11_talent_entrepreneurship": [
+      {
+        "candidate": "FK-P-talent",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entrepreneur_identity",
+          "verified_budget",
+          "lawful_business_use"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？人才材料、公司或个体登记、项目控制与用工、个人经营流水授权",
+        "inference": "人才创业观察岗位和项目贡献、实际经营主体与可用回款，分别讨论企业经营及依法适用的自然人路径。",
+        "next_action": "识别主体→核商业路径及真实签约→必要时只给创业政策咨询",
+        "rule_id": "FK-R-v110-talent",
+        "source_ids": [
+          "FK-S-cmb",
+          "FK-S-lifecycle",
+          "FK-S-v110-s06",
+          "FK-S-v110-s26"
+        ]
+      }
+    ],
+    "v11_tapeout_budget": [
+      {
+        "candidate": "FK-P-chip",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "verified_budget",
+          "rd_plan",
+          "repayment",
+          "sector_milestone",
+          "foundry_slot"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？许可、代工安排和批次、样片检测、客户验证及现金来源",
+        "inference": "流片费用包括EDA/IP、掩膜、晶圆、封测及验证，研发失败和重流片要分别列情景。",
+        "next_action": "核关键代工节点→比较一次与返工资金→失败先执行暂停和重审",
+        "rule_id": "FK-R-v110-chip",
+        "source_ids": [
+          "FK-S-chip",
+          "FK-S-industrial",
+          "FK-S-v110-s13",
+          "FK-S-shrcb-2024"
+        ]
+      }
+    ],
+    "v11_tech_purchase_milestone": [
+      {
+        "candidate": "FK-P-tech-license",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "rights_verified",
+          "tech_contract",
+          "verified_budget",
+          "repayment",
+          "commercial_path"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？合同、估值说明、法律查验、交割证明或许可范围、落地实施预算",
+        "inference": "买方用款承担转让或许可对价。转让看权利变更交割，许可看地域、期限、独占和能否分许可，分别判断实施成本。",
+        "next_action": "由技术与法务验权→拆签约、交割、验收付款→见实施进展后续安排",
+        "rule_id": "FK-R-v110-tech-license",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-university-reform",
+          "FK-S-v110-s27",
+          "FK-S-v110-s10"
+        ]
+      }
+    ],
+    "v11_technology_assignment": [
+      {
+        "candidate": "FK-P-tech-assignment",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "tech_contract",
+          "assignment_closed"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？转让合同、权利登记、交割清单、实价及实施能力",
+        "inference": "技术受让支付成交价，需确认权利变更和可实施交割，分付款和税费。",
+        "next_action": "核转让与变更→对价支付→检实施",
+        "rule_id": "FK-R-v110-tech-assignment",
+        "source_ids": [
+          "FK-S-v110-s27",
+          "FK-S-v110-s10"
+        ]
+      }
+    ],
+    "v11_technology_license_purchase": [
+      {
+        "candidate": "FK-P-tech-licensing-buyer",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "tech_contract",
+          "commercial_path"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？许可及限制、终止与续约、继续研发支出及可核现金",
+        "inference": "许可交易按授权范围与期限实施，费用按签约、技术交付及成果阶段付款。",
+        "next_action": "读授权→安排付款→复查授权续期",
+        "rule_id": "FK-R-v110-tech-licensing-buyer",
+        "source_ids": [
+          "FK-S-v110-s27",
+          "FK-S-v110-s10"
+        ]
+      }
+    ],
+    "v11_tender_guarantee": [
+      {
+        "candidate": "FK-P-bid-bond",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "bond_text",
+          "tender_obligation"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？招标文件、投标人授权、保函文本及到期",
+        "inference": "投标义务保函防止违反投标承诺，核开标窗口、受益人及撤标触发。",
+        "next_action": "读标书→复核格式→中标后核切换履约及撤销",
+        "rule_id": "FK-R-v110-bid-bond",
+        "source_ids": [
+          "FK-S-bond"
+        ]
+      }
+    ],
+    "v11_transfer_platform_contract": [
+      {
+        "candidate": "FK-P-conversion-platform",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "own_cashflow",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？技术服务合同、平台收费表、应收账龄、分账权限和银行回单",
+        "inference": "主体是技术转移机构，支持服务合同的人员、测评和运营费用。项目代收和自身服务账独立核算。",
+        "next_action": "先核平台收入流→查是否需改善结算及分账→按自营资金缺口匹配",
+        "rule_id": "FK-R-v110-conversion-platform",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-next",
+          "FK-S-v110-s10",
+          "FK-S-v110-s03"
+        ]
+      }
+    ],
+    "v11_treasury_consolidation": [
+      {
+        "candidate": "FK-P-cash",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "entity_verified",
+          "account_roles",
+          "treasury_scope"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？账户清单、权限、归集安排、集团关系、资金计划及限额",
+        "inference": "司库服务梳理分支、子公司资金、授权与预测。集团内部资金归集须处理法律边界。",
+        "next_action": "画资金和权限图→小范围验证→记录异常、时点和子户差异",
+        "rule_id": "FK-R-v110-cash",
+        "source_ids": [
+          "FK-S-cash",
+          "FK-S-v110-s18",
+          "FK-S-v110-s03"
+        ]
+      }
+    ],
+    "v11_validation_platform_budget": [
+      {
+        "candidate": "FK-P-proof-platform",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "own_cashflow",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？场地合同、共享仪器记录、服务排期、现有回款、建设预算及运营计划",
+        "inference": "项目验证与平台建设、运营分别归口。原平台卡承接自有服务运营，设备建设走资产项目分支。",
+        "next_action": "分费用及资产台账→查是否已有公共装置→按运营或资产批次定向跟踪",
+        "rule_id": "FK-R-v110-proof-platform",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-next",
+          "FK-S-v110-s03",
+          "FK-S-v110-s06"
+        ]
+      }
+    ],
+    "v11_validation_platform_build": [
+      {
+        "candidate": "FK-P-validation-platform-build",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "asset_owned",
+          "project_ready",
+          "shared_usage_contract"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？设施及权属、场地、建设手续、共享计划、设备验收",
+        "inference": "验证平台购建和设备安装按资本项目处理，与平台运营及现有项目经费隔离。",
+        "next_action": "核投资审批→分安装投运→追收费利用",
+        "rule_id": "FK-R-v110-validation-platform-build",
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s06"
+        ]
+      }
+    ],
+    "v11_validation_started": [
+      {
+        "candidate": "FK-P-proof",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "validation_plan",
+          "verified_budget"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？权利人书面授权、验证方案、第三方报告、预算与承接主体流水",
+        "inference": "按可证伪的技术与商业任务分期支持承接主体的验证支出，失败即停下一阶段。",
+        "next_action": "约技术、市场双指标及证伪点→核承接与资金缺口→在里程碑达到后逐笔复核支付",
+        "rule_id": "FK-R-v110-proof",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-policy",
+          "FK-S-poc-voucher",
+          "FK-S-v110-s06",
+          "FK-S-v110-s19",
+          "FK-S-poc-next"
+        ]
+      }
+    ],
+    "v11_vehicle_design_win": [
+      {
+        "candidate": "FK-P-autonomous-driving",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "sector_milestone",
+          "commercial_path"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？定点和验证记录、合格样件、采购、产线及回款",
+        "inference": "研发、车规验证、车型定点、样件、SOP与量产分阶段识别。定点给排期线索，货物融资仍看生效订单。",
+        "next_action": "先核定点条件→评估车规验证→订单生效才进入备货排程",
+        "rule_id": "FK-R-v110-autonomous-driving",
+        "source_ids": [
+          "FK-S-v110-s15"
+        ]
+      }
+    ],
+    "v11_venture_bond_issue": [
+      {
+        "candidate": "FK-P-vc-science-bond",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "venture_issuer",
+          "market_eligibility",
+          "bond_use",
+          "repayment"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？发行方资格、管理和基金架构、用途台账、资产流动性",
+        "inference": "股权投资机构发债的募集与项目、基金扩募和监管约束分别核，企业发行规则不能搬用。",
+        "next_action": "区分发行主体→核募资流向→适格中介完成市场要件",
+        "rule_id": "FK-R-v110-vc-science-bond",
+        "source_ids": [
+          "FK-S-v110-s28",
+          "FK-S-nafmii-scitech",
+          "FK-S-sse-underwriter-scitech"
+        ]
+      }
+    ],
+    "v11_wafer_slot_deposit": [
+      {
+        "candidate": "FK-P-wafer-prepay",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "foundry_slot",
+          "goods_order",
+          "deposit_controls"
+        ],
+        "first_question": "此次交易谁承担义务，是否已核实以下材料？产能分期、可退/不可退、订单、验收、历史良率及现金",
+        "inference": "量产产能预付款围绕具体晶圆合同和有效供货订单，和首次验证流片分开。",
+        "next_action": "核订单窗口→对代工排期→按批次支付和产出跟踪",
+        "rule_id": "FK-R-v110-wafer-prepay",
+        "source_ids": [
+          "FK-S-v110-s13",
+          "FK-S-chip",
+          "FK-S-shrcb-2024"
+        ]
+      }
+    ],
+    "validation_gap": [
+      {
+        "candidate": "FK-P-proof",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "validation_plan",
+          "verified_budget"
+        ],
+        "first_question": "先问验证要排除哪项关键不确定性，谁签合同和承担支出？",
+        "inference": "实验室原理可行，需要确认工程与商业验证预算",
+        "next_action": "先列验证任务和结项标准，查创新券和项目资本；借款主体和回款明确再讨论债务",
+        "rule_id": "FK-R-proof",
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-policy"
+        ]
+      },
+      {
+        "candidate": "FK-N-poc",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "团队能提供什么原型和可复核实验目标？",
+        "inference": "科研项目需要定义或重做技术与市场验证",
+        "next_action": "推荐平台或评审角色，明确停止条件和改进回访节点",
+        "rule_id": "FK-R-poc-service",
+        "source_ids": [
+          "FK-S-poc-policy",
+          "FK-S-poc-next"
+        ]
+      },
+      {
+        "candidate": "FK-N-validation-clinic",
+        "conditional_evidence": [],
+        "evidence_keys": [
+          "project_verified"
+        ],
+        "first_question": "技术、市场和权属哪条最缺材料？",
+        "inference": "多方共识不足时可通过专业诊断安排验证",
+        "next_action": "按关键风险预约专家与场景使用方，形成可复诊工单",
+        "rule_id": "FK-R-demo-clinic",
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-poc-policy"
+        ]
+      }
+    ]
+  },
+  "states": {
+    "asserted": "客户或公域陈述",
+    "conflict": "材料相互冲突",
+    "unknown": "尚无结论",
+    "verified": "已有可追溯证据"
+  }
+}

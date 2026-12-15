@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "dependentRequired": {
+    "scope": [
+      "as_of"
+    ]
+  },
+  "properties": {
+    "as_of": {
+      "format": "date",
+      "type": "string"
+    },
+    "evidence": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "state": {
+              "const": "verified"
+            }
+          }
+        },
+        "properties": {
+          "observed_at": {
+            "format": "date",
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "scope": {
+            "additionalProperties": false,
+            "properties": {
+              "project": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "purpose": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "subject": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "transaction": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "subject",
+              "project",
+              "transaction",
+              "purpose"
+            ],
+            "type": "object"
+          },
+          "state": {
+            "enum": [
+              "verified",
+              "asserted",
+              "conflict",
+              "unknown"
+            ]
+          },
+          "valid_through": {
+            "format": "date",
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "value"
+        ],
+        "then": {
+          "properties": {
+            "ref": {
+              "minLength": 1
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ref"
+          ]
+        },
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "financing_preference": {
+      "enum": [
+        "not_requested",
+        "unconfirmed",
+        "confirmed",
+        "debt_declined",
+        "services_only"
+      ]
+    },
+    "scope": {
+      "additionalProperties": false,
+      "properties": {
+        "project": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "purpose": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "subject": {
+          "minLength": 1,
+          "type": "string"
+        },
+        "transaction": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "subject",
+        "project",
+        "transaction",
+        "purpose"
+      ],
+      "type": "object"
+    },
+    "signals": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "state": {
+              "const": "verified"
+            }
+          }
+        },
+        "properties": {
+          "observed_at": {
+            "format": "date",
+            "type": "string"
+          },
+          "ref": {
+            "type": "string"
+          },
+          "scope": {
+            "additionalProperties": false,
+            "properties": {
+              "project": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "purpose": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "subject": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "transaction": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "subject",
+              "project",
+              "transaction",
+              "purpose"
+            ],
+            "type": "object"
+          },
+          "state": {
+            "enum": [
+              "verified",
+              "asserted",
+              "conflict",
+              "unknown"
+            ]
+          },
+          "valid_through": {
+            "format": "date",
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "state",
+          "value"
+        ],
+        "then": {
+          "properties": {
+            "ref": {
+              "minLength": 1
+            },
+            "value": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "ref"
+          ]
+        },
+        "type": "object"
+      },
+      "type": "object"
+    },
+    "stage": {
+      "enum": [
+        "validation",
+        "seed",
+        "startup",
+        "growth",
+        "mature",
+        null
+      ]
+    }
+  },
+  "required": [
+    "signals",
+    "evidence"
+  ],
+  "type": "object"
+}

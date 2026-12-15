@@ -1,0 +1,402 @@
+[
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "subscription",
+    "candidate": "FK-P-settlement",
+    "before": "priority",
+    "after": "verify",
+    "why": "银行结算共同核角色及交易权限；平台净收款针对平台实收分析分支。 共同证据复核 payment_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "api-compute",
+    "candidate": "FK-P-settlement",
+    "before": "priority",
+    "after": "verify",
+    "why": "银行结算共同核角色及交易权限；平台净收款针对平台实收分析分支。 共同证据复核 payment_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "content",
+    "candidate": "FK-P-settlement",
+    "before": "priority",
+    "after": "verify",
+    "why": "银行结算共同核角色及交易权限；平台净收款针对平台实收分析分支。 共同证据复核 payment_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "industrial-bond",
+    "candidate": "FK-P-bond",
+    "before": "priority",
+    "after": "verify",
+    "why": "明确承担履约与追索的主体、合同义务及保函文本共同核，不套现金贷款条件。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "industrial-equipment",
+    "candidate": "FK-P-fixed",
+    "before": "priority",
+    "after": "verify",
+    "why": "设备的购建权利、项目手续、资本支出和到期偿债共同核。 共同证据复核 capex_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "tapeout",
+    "candidate": "FK-P-rd-working",
+    "before": "priority",
+    "after": "verify",
+    "why": "研发流贷共同核研发方案和费用性边界。 共同证据复核 rd_plan:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "invested",
+    "candidate": "FK-P-equity-debt",
+    "before": "priority",
+    "after": "verify",
+    "why": "既核实际投资资金限制也核真实贷款用途；自由可用也须核。 共同证据复核 fund_controls:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "cross-border",
+    "candidate": "FK-P-cross",
+    "before": "priority",
+    "after": "verify",
+    "why": "跨境交易背景、收付性质及账户授权共同核。 共同证据复核 payment_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "guarantee-remote",
+    "candidate": "FK-P-credit",
+    "before": "priority",
+    "after": "verify",
+    "why": "科技属性、实际可贷用途、成本及偿债共同核。 共同证据复核 lawful_business_use:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "guarantee-local",
+    "candidate": "FK-P-ip",
+    "before": "priority",
+    "after": "verify",
+    "why": "两入口均为质押融资，合法有效权利、登记、支出及偿债适用。 共同证据复核 ip_registerable:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "rd-as-opex",
+    "candidate": "FK-P-rd-working",
+    "before": "priority",
+    "after": "verify",
+    "why": "研发流贷共同核研发方案和费用性边界。 共同证据复核 rd_plan:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "rd-as-capex",
+    "candidate": "FK-P-rd-fixed",
+    "before": "priority",
+    "after": "verify",
+    "why": "研发资本支出、资产权利、工程和独立偿还在两入口等效。 共同证据复核 capex_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "incubating",
+    "candidate": "FK-P-incubation",
+    "before": "priority",
+    "after": "verify",
+    "why": "在孵须核成本、跑道和可验证市场；无收入可用可执行验证计划，已付订单不强制。 共同证据复核 runway_verified:missing,market_validation:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "incubator-organizer",
+    "candidate": "FK-P-incubator-ops",
+    "before": "priority",
+    "after": "verify",
+    "why": "运营只用平台自身服务的收入，逐笔排除代收。 共同证据复核 own_cashflow:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "project-vs-platform",
+    "candidate": "FK-P-proof-platform",
+    "before": "priority",
+    "after": "verify",
+    "why": "平台运营独立举证，不以成员项目现金或资产代偿。 共同证据复核 own_cashflow:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "transformation-platform",
+    "candidate": "FK-P-conversion-platform",
+    "before": "priority",
+    "after": "verify",
+    "why": "技术转移平台靠可归属服务费，排除未证交易收入。 共同证据复核 own_cashflow:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "account-only",
+    "candidate": "FK-P-payroll",
+    "before": "priority",
+    "after": "verify",
+    "why": "用工、账户权限和最小数据授权各需核证。 共同证据复核 data_consent:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "foreign-exposure",
+    "candidate": "FK-P-cross",
+    "before": "priority",
+    "after": "verify",
+    "why": "跨境交易背景、收付性质及账户授权共同核。 共同证据复核 payment_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures-v1.0",
+    "id": "foreign-exposure",
+    "candidate": "FK-P-fx-hedge",
+    "before": "priority",
+    "after": "verify",
+    "why": "套保仅针对已核实际敞口和风险授权。 共同证据复核 risk_authority:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-proof-qualifies",
+    "candidate": "FK-P-proof",
+    "before": "priority",
+    "after": "verify",
+    "why": "验证安排、处分权、验证用途及预算需同一承接主体的独立证据。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-tech-license-qualifies",
+    "candidate": "FK-P-tech-license",
+    "before": "priority",
+    "after": "verify",
+    "why": "取得方核技术权利、合同、支付与偿债；转让和许可的实施证明分别走对应路径。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-conversion-platform-qualifies",
+    "candidate": "FK-P-conversion-platform",
+    "before": "priority",
+    "after": "verify",
+    "why": "技术转移平台靠可归属服务费，排除未证交易收入。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-proof-platform-qualifies",
+    "candidate": "FK-P-proof-platform",
+    "before": "priority",
+    "after": "verify",
+    "why": "平台运营独立举证，不以成员项目现金或资产代偿。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-incubation-qualifies",
+    "candidate": "FK-P-incubation",
+    "before": "priority",
+    "after": "verify",
+    "why": "在孵须核成本、跑道和可验证市场；无收入可用可执行验证计划，已付订单不强制。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-incubator-ops-qualifies",
+    "candidate": "FK-P-incubator-ops",
+    "before": "priority",
+    "after": "verify",
+    "why": "运营只用平台自身服务的收入，逐笔排除代收。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-credit-qualifies",
+    "candidate": "FK-P-credit",
+    "before": "priority",
+    "after": "verify",
+    "why": "科技属性、实际可贷用途、成本及偿债共同核。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-equity-debt-qualifies",
+    "candidate": "FK-P-equity-debt",
+    "before": "priority",
+    "after": "verify",
+    "why": "既核实际投资资金限制也核真实贷款用途；自由可用也须核。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-ip-qualifies",
+    "candidate": "FK-P-ip",
+    "before": "priority",
+    "after": "verify",
+    "why": "两入口均为质押融资，合法有效权利、登记、支出及偿债适用。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-bond-qualifies",
+    "candidate": "FK-P-bond",
+    "before": "priority",
+    "after": "verify",
+    "why": "明确承担履约与追索的主体、合同义务及保函文本共同核，不套现金贷款条件。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-lease-direct-qualifies",
+    "candidate": "FK-P-lease-direct",
+    "before": "priority",
+    "after": "verify",
+    "why": "真实承租主体、租赁物和付租能力；已有报价合同的路径核合同，早期租赁转介不预设成交。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-lease-back-qualifies",
+    "candidate": "FK-P-lease-back",
+    "before": "priority",
+    "after": "verify",
+    "why": "存量资产确权、处分及租金共同核；回租成交路径才核合同文件。 共同证据复核 entity_verified:missing,repayment:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-settlement-qualifies",
+    "candidate": "FK-P-settlement",
+    "before": "priority",
+    "after": "verify",
+    "why": "银行结算共同核角色及交易权限；平台净收款针对平台实收分析分支。 共同证据复核 entity_verified:missing,account_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-cash-qualifies",
+    "candidate": "FK-P-cash",
+    "before": "priority",
+    "after": "verify",
+    "why": "两条财资入口均核集团主体与授权范围。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-payroll-qualifies",
+    "candidate": "FK-P-payroll",
+    "before": "priority",
+    "after": "verify",
+    "why": "用工、账户权限和最小数据授权各需核证。 共同证据复核 entity_verified:missing,account_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-cross-qualifies",
+    "candidate": "FK-P-cross",
+    "before": "priority",
+    "after": "verify",
+    "why": "跨境交易背景、收付性质及账户授权共同核。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-fx-hedge-qualifies",
+    "candidate": "FK-P-fx-hedge",
+    "before": "priority",
+    "after": "verify",
+    "why": "套保仅针对已核实际敞口和风险授权。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "FK-R-v110-tech-insurance-qualifies",
+    "candidate": "FK-P-tech-insurance",
+    "before": "priority",
+    "after": "verify",
+    "why": "拟投保主体、风险、机构资质共同核；特定首台套覆盖核目录资格。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "capital-arrived-debt-refused",
+    "candidate": "FK-P-payroll",
+    "before": "priority",
+    "after": "verify",
+    "why": "用工、账户权限和最小数据授权各需核证。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "capital-and-hiring-no-financing-request",
+    "candidate": "FK-P-payroll",
+    "before": "priority",
+    "after": "verify",
+    "why": "用工、账户权限和最小数据授权各需核证。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "capital-and-hiring-unconfirmed",
+    "candidate": "FK-P-payroll",
+    "before": "priority",
+    "after": "verify",
+    "why": "用工、账户权限和最小数据授权各需核证。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "capital-arrived-no-gap",
+    "candidate": "FK-P-payroll",
+    "before": "priority",
+    "after": "verify",
+    "why": "用工、账户权限和最小数据授权各需核证。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "capital-arrived-asserted-signal",
+    "candidate": "FK-P-payroll",
+    "before": "priority",
+    "after": "verify",
+    "why": "用工、账户权限和最小数据授权各需核证。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "no-debt-keep-insurance-and-payroll",
+    "candidate": "FK-P-payroll",
+    "before": "priority",
+    "after": "verify",
+    "why": "用工、账户权限和最小数据授权各需核证。 共同证据复核 entity_verified:missing,account_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "separate-incubation-credit-and-guarantee",
+    "candidate": "FK-P-incubation",
+    "before": "priority",
+    "after": "verify",
+    "why": "在孵须核成本、跑道和可验证市场；无收入可用可执行验证计划，已付订单不强制。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "platform-build-and-operation-separate",
+    "candidate": "FK-P-proof-platform",
+    "before": "priority",
+    "after": "verify",
+    "why": "平台运营独立举证，不以成员项目现金或资产代偿。 共同证据复核 verified_budget:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "shipment-no-fx-exposure",
+    "candidate": "FK-P-cross",
+    "before": "priority",
+    "after": "verify",
+    "why": "跨境交易背景、收付性质及账户授权共同核。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "investment-signed-not-paid",
+    "candidate": "FK-P-cash",
+    "before": "priority",
+    "after": "verify",
+    "why": "两条财资入口均核集团主体与授权范围。 共同证据复核 entity_verified:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "order-loi-not-effective",
+    "candidate": "FK-P-settlement",
+    "before": "priority",
+    "after": "verify",
+    "why": "银行结算共同核角色及交易权限；平台净收款针对平台实收分析分支。 共同证据复核 entity_verified:missing,account_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "deliverable-accepted-not-receivable",
+    "candidate": "FK-P-settlement",
+    "before": "priority",
+    "after": "verify",
+    "why": "银行结算共同核角色及交易权限；平台净收款针对平台实收分析分支。 共同证据复核 entity_verified:missing,account_roles:missing。"
+  },
+  {
+    "fixture_set": "fixtures",
+    "id": "same-customer-early-stage",
+    "candidate": "FK-P-incubation",
+    "before": "priority",
+    "after": "verify",
+    "why": "在孵须核成本、跑道和可验证市场；无收入可用可执行验证计划，已付订单不强制。 共同证据复核 verified_budget:missing。"
+  }
+]

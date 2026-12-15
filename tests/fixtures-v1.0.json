@@ -1,0 +1,1941 @@
+[
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-account",
+        "state": "priority"
+      }
+    ],
+    "id": "ai-opc",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "new_entity": {
+          "ref": "synthetic/new_entity",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-working",
+        "state": "priority"
+      }
+    ],
+    "id": "service-project",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "permitted_working": {
+          "ref": "synthetic/permitted_working",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "service_order": {
+          "ref": "synthetic/service_order",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "service_contract": {
+          "ref": "synthetic/service_contract",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-settlement",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-working",
+        "state": "priority"
+      }
+    ],
+    "id": "subscription",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        },
+        "permitted_working": {
+          "ref": "synthetic/permitted_working",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "operating_gap": {
+          "ref": "synthetic/operating_gap",
+          "state": "verified",
+          "value": true
+        },
+        "subscription_cash": {
+          "ref": "synthetic/subscription_cash",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-compute",
+        "state": "research_only"
+      },
+      {
+        "candidate": "FK-P-settlement",
+        "state": "priority"
+      }
+    ],
+    "id": "api-compute",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "compute_contract": {
+          "ref": "synthetic/compute_contract",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "api_volume": {
+          "ref": "synthetic/api_volume",
+          "state": "verified",
+          "value": true
+        },
+        "compute_prepay": {
+          "ref": "synthetic/compute_prepay",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-settlement",
+        "state": "priority"
+      }
+    ],
+    "id": "content",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "platform_split": {
+          "ref": "synthetic/platform_split",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-bond",
+        "state": "priority"
+      }
+    ],
+    "id": "industrial-bond",
+    "input": {
+      "evidence": {
+        "bond_text": {
+          "ref": "synthetic/bond_text",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "performance": {
+          "ref": "synthetic/performance",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "buyer_guarantee": {
+          "ref": "synthetic/buyer_guarantee",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-fixed",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-lease-direct",
+        "state": "priority"
+      }
+    ],
+    "id": "industrial-equipment",
+    "input": {
+      "evidence": {
+        "asset_identifiable": {
+          "ref": "synthetic/asset_identifiable",
+          "state": "verified",
+          "value": true
+        },
+        "asset_owned": {
+          "ref": "synthetic/asset_owned",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        },
+        "project_ready": {
+          "ref": "synthetic/project_ready",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "equipment_buy": {
+          "ref": "synthetic/equipment_buy",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-chip",
+        "state": "research_only"
+      },
+      {
+        "candidate": "FK-P-rd-working",
+        "state": "priority"
+      }
+    ],
+    "id": "tapeout",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "permitted_working": {
+          "ref": "synthetic/permitted_working",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "sector_milestone": {
+          "ref": "synthetic/sector_milestone",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "tapeout": {
+          "ref": "synthetic/tapeout",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-clinical",
+        "state": "excluded"
+      }
+    ],
+    "id": "clinical",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": false
+        },
+        "stage_approval": {
+          "ref": "synthetic/stage_approval",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "clinical_stage": {
+          "ref": "synthetic/clinical_stage",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-equity-debt",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-cash",
+        "state": "priority"
+      }
+    ],
+    "id": "invested",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        },
+        "equity_paid": {
+          "ref": "synthetic/equity_paid",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "treasury_scope": {
+          "ref": "synthetic/treasury_scope",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "round_closed": {
+          "ref": "synthetic/round_closed",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-equity-debt",
+        "state": "excluded"
+      },
+      {
+        "candidate": "FK-N-capital",
+        "state": "priority"
+      }
+    ],
+    "id": "investment-intent",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "equity_paid": {
+          "ref": "synthetic/equity_paid",
+          "state": "verified",
+          "value": false
+        },
+        "project_verified": {
+          "ref": "synthetic/project_verified",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "round_planned": {
+          "ref": "synthetic/round_planned",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-proof",
+        "state": "excluded"
+      },
+      {
+        "candidate": "FK-N-poc",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-N-capital",
+        "state": "priority"
+      }
+    ],
+    "id": "university",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": false
+        },
+        "project_verified": {
+          "ref": "synthetic/project_verified",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "no_borrower": {
+          "ref": "synthetic/no_borrower",
+          "state": "verified",
+          "value": true
+        },
+        "validation_gap": {
+          "ref": "synthetic/validation_gap",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "validation"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-order",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-factor",
+        "state": "absent"
+      }
+    ],
+    "id": "before-delivery",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "goods_order": {
+          "ref": "synthetic/goods_order",
+          "state": "verified",
+          "value": true
+        },
+        "pre_delivery": {
+          "ref": "synthetic/pre_delivery",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "order_signed": {
+          "ref": "synthetic/order_signed",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-factor",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-order",
+        "state": "excluded"
+      }
+    ],
+    "id": "after-acceptance",
+    "input": {
+      "evidence": {
+        "assignable": {
+          "ref": "synthetic/assignable",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "goods_order": {
+          "ref": "synthetic/goods_order",
+          "state": "verified",
+          "value": true
+        },
+        "pre_delivery": {
+          "ref": "synthetic/pre_delivery",
+          "state": "verified",
+          "value": false
+        },
+        "receivable": {
+          "ref": "synthetic/receivable",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "delivery_accepted": {
+          "ref": "synthetic/delivery_accepted",
+          "state": "verified",
+          "value": true
+        },
+        "order_signed": {
+          "ref": "synthetic/order_signed",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-working",
+        "state": "excluded"
+      }
+    ],
+    "id": "creator-no-income",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "permitted_working": {
+          "ref": "synthetic/permitted_working",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": false
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "operating_gap": {
+          "ref": "synthetic/operating_gap",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-factor",
+        "state": "verify"
+      },
+      {
+        "candidate": "FK-P-chain",
+        "state": "verify"
+      }
+    ],
+    "id": "missing-receivable",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "chain_confirm": {
+          "ref": "synthetic/chain_confirm",
+          "state": "verified",
+          "value": true
+        },
+        "delivery_accepted": {
+          "ref": "synthetic/delivery_accepted",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-working",
+        "state": "excluded"
+      }
+    ],
+    "id": "equity-buy-with-working",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "permitted_working": {
+          "ref": "synthetic/permitted_working",
+          "state": "verified",
+          "value": false
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "operating_gap": {
+          "ref": "synthetic/operating_gap",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-cross",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-working",
+        "state": "absent"
+      }
+    ],
+    "id": "cross-border",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        },
+        "trade_verified": {
+          "ref": "synthetic/trade_verified",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "foreign_sales": {
+          "ref": "synthetic/foreign_sales",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-guarantee",
+        "state": "excluded"
+      },
+      {
+        "candidate": "FK-P-credit",
+        "state": "priority"
+      }
+    ],
+    "id": "guarantee-remote",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "program_open": {
+          "ref": "synthetic/program_open",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "sh_eligible": {
+          "ref": "synthetic/sh_eligible",
+          "state": "verified",
+          "value": false
+        },
+        "tech_verified": {
+          "ref": "synthetic/tech_verified",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "credit_gap": {
+          "ref": "synthetic/credit_gap",
+          "state": "verified",
+          "value": true
+        },
+        "local_support": {
+          "ref": "synthetic/local_support",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-guarantee",
+        "state": "research_only"
+      },
+      {
+        "candidate": "FK-P-ip",
+        "state": "priority"
+      }
+    ],
+    "id": "guarantee-local",
+    "input": {
+      "evidence": {
+        "assignable": {
+          "ref": "synthetic/assignable",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "program_open": {
+          "ref": "synthetic/program_open",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "rights_verified": {
+          "ref": "synthetic/rights_verified",
+          "state": "verified",
+          "value": true
+        },
+        "sh_eligible": {
+          "ref": "synthetic/sh_eligible",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "ip_right": {
+          "ref": "synthetic/ip_right",
+          "state": "verified",
+          "value": true
+        },
+        "local_support": {
+          "ref": "synthetic/local_support",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-step-interest",
+        "state": "research_only"
+      },
+      {
+        "candidate": "FK-P-warrant",
+        "state": "absent"
+      }
+    ],
+    "id": "step-interest",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "interest_scenario": {
+          "ref": "synthetic/interest_scenario",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "interest_pressure": {
+          "ref": "synthetic/interest_pressure",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-warrant",
+        "state": "excluded"
+      }
+    ],
+    "id": "warrant-rejected",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "eligible_holder": {
+          "ref": "synthetic/eligible_holder",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "shareholder_consent": {
+          "ref": "synthetic/shareholder_consent",
+          "state": "verified",
+          "value": false
+        }
+      },
+      "signals": {
+        "dilution_review": {
+          "ref": "synthetic/dilution_review",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-license-income",
+        "state": "excluded"
+      }
+    ],
+    "id": "license-missing",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "license_verified": {
+          "ref": "synthetic/license_verified",
+          "state": "verified",
+          "value": false
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "license_payment": {
+          "ref": "synthetic/license_payment",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-cash",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-working",
+        "state": "absent"
+      }
+    ],
+    "id": "cash-mature",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        },
+        "treasury_scope": {
+          "ref": "synthetic/treasury_scope",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "multi_accounts": {
+          "ref": "synthetic/multi_accounts",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "mature"
+    }
+  },
+  {
+    "expect": [],
+    "id": "without-fit",
+    "input": {
+      "evidence": {},
+      "signals": {
+        "unmapped_signal": {
+          "ref": "synthetic/unmapped_signal",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-rd-working",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-rd-fixed",
+        "state": "absent"
+      }
+    ],
+    "id": "rd-as-opex",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "permitted_working": {
+          "ref": "synthetic/permitted_working",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "rd_opex": {
+          "ref": "synthetic/rd_opex",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-rd-fixed",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-rd-working",
+        "state": "absent"
+      }
+    ],
+    "id": "rd-as-capex",
+    "input": {
+      "evidence": {
+        "asset_owned": {
+          "ref": "synthetic/asset_owned",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "project_ready": {
+          "ref": "synthetic/project_ready",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "rd_capex": {
+          "ref": "synthetic/rd_capex",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-equity-debt",
+        "state": "verify"
+      }
+    ],
+    "id": "round-conflict",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "equity_paid": {
+          "ref": "synthetic/equity_paid",
+          "state": "conflict",
+          "value": null
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "round_closed": {
+          "ref": "synthetic/round_closed",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-settlement",
+        "state": "verify"
+      }
+    ],
+    "id": "subscription-claim",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "subscription_cash": {
+          "ref": "synthetic/subscription_cash",
+          "state": "asserted",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-incubation",
+        "state": "priority"
+      }
+    ],
+    "id": "incubating",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "incubation_verified": {
+          "ref": "synthetic/incubation_verified",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "in_incubator": {
+          "ref": "synthetic/in_incubator",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "seed"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-incubator-ops",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-incubation",
+        "state": "absent"
+      }
+    ],
+    "id": "incubator-organizer",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "platform_contract": {
+          "ref": "synthetic/platform_contract",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "incubator_operates": {
+          "ref": "synthetic/incubator_operates",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "seed"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-proof-platform",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-proof",
+        "state": "absent"
+      }
+    ],
+    "id": "project-vs-platform",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "platform_contract": {
+          "ref": "synthetic/platform_contract",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "platform_validates": {
+          "ref": "synthetic/platform_validates",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "validation"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-tech-license",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-license-income",
+        "state": "absent"
+      }
+    ],
+    "id": "tech-purchase",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "rights_verified": {
+          "ref": "synthetic/rights_verified",
+          "state": "verified",
+          "value": true
+        },
+        "tech_contract": {
+          "ref": "synthetic/tech_contract",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "tech_purchase": {
+          "ref": "synthetic/tech_purchase",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-conversion-platform",
+        "state": "priority"
+      }
+    ],
+    "id": "transformation-platform",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "platform_contract": {
+          "ref": "synthetic/platform_contract",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "transfer_platform": {
+          "ref": "synthetic/transfer_platform",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-account",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-payroll",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-cash",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-working",
+        "state": "excluded"
+      }
+    ],
+    "id": "account-only",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        },
+        "financing_wanted": {
+          "ref": "synthetic/financing_wanted",
+          "state": "verified",
+          "value": false
+        },
+        "payroll_verified": {
+          "ref": "synthetic/payroll_verified",
+          "state": "verified",
+          "value": true
+        },
+        "permitted_working": {
+          "ref": "synthetic/permitted_working",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "treasury_scope": {
+          "ref": "synthetic/treasury_scope",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "idle_account": {
+          "ref": "synthetic/idle_account",
+          "state": "verified",
+          "value": true
+        },
+        "multi_accounts": {
+          "ref": "synthetic/multi_accounts",
+          "state": "verified",
+          "value": true
+        },
+        "operating_gap": {
+          "ref": "synthetic/operating_gap",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-N-poc",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-N-industry",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-order",
+        "state": "absent"
+      }
+    ],
+    "id": "rejected-pilot",
+    "input": {
+      "evidence": {
+        "project_verified": {
+          "ref": "synthetic/project_verified",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "proto_rejected": {
+          "ref": "synthetic/proto_rejected",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "validation"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-proof",
+        "state": "verify"
+      },
+      {
+        "candidate": "FK-N-poc",
+        "state": "priority"
+      }
+    ],
+    "id": "proof-provisional",
+    "input": {
+      "evidence": {
+        "project_verified": {
+          "ref": "synthetic/project_verified",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "validation_gap": {
+          "ref": "synthetic/validation_gap",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "seed"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-working",
+        "state": "verify"
+      }
+    ],
+    "id": "out-of-stage",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "permitted_working": {
+          "ref": "synthetic/permitted_working",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "operating_gap": {
+          "ref": "synthetic/operating_gap",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "validation"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-score-credit",
+        "state": "excluded"
+      }
+    ],
+    "id": "local-program-expired",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "program_open": {
+          "ref": "synthetic/program_open",
+          "state": "verified",
+          "value": false
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "sh_eligible": {
+          "ref": "synthetic/sh_eligible",
+          "state": "verified",
+          "value": true
+        },
+        "tech_verified": {
+          "ref": "synthetic/tech_verified",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "new_score": {
+          "ref": "synthetic/new_score",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [],
+    "id": "released-order-signal",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "goods_order": {
+          "ref": "synthetic/goods_order",
+          "state": "verified",
+          "value": true
+        },
+        "pre_delivery": {
+          "ref": "synthetic/pre_delivery",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "verified_budget": {
+          "ref": "synthetic/verified_budget",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "order_signed": {
+          "ref": "synthetic/order_signed",
+          "state": "verified",
+          "value": false
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-factor",
+        "state": "verify"
+      }
+    ],
+    "id": "no-receivables-with-claim",
+    "input": {
+      "evidence": {
+        "assignable": {
+          "ref": "synthetic/assignable",
+          "state": "verified",
+          "value": true
+        },
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "receivable": {
+          "ref": "synthetic/receivable",
+          "state": "asserted",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "delivery_accepted": {
+          "ref": "synthetic/delivery_accepted",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-warrant",
+        "state": "research_only"
+      }
+    ],
+    "id": "dilution-research",
+    "input": {
+      "evidence": {
+        "borrower": {
+          "ref": "synthetic/borrower",
+          "state": "verified",
+          "value": true
+        },
+        "eligible_holder": {
+          "ref": "synthetic/eligible_holder",
+          "state": "verified",
+          "value": true
+        },
+        "repayment": {
+          "ref": "synthetic/repayment",
+          "state": "verified",
+          "value": true
+        },
+        "shareholder_consent": {
+          "ref": "synthetic/shareholder_consent",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "dilution_review": {
+          "ref": "synthetic/dilution_review",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "startup"
+    }
+  },
+  {
+    "expect": [
+      {
+        "candidate": "FK-P-cross",
+        "state": "priority"
+      },
+      {
+        "candidate": "FK-P-fx-hedge",
+        "state": "priority"
+      }
+    ],
+    "id": "foreign-exposure",
+    "input": {
+      "evidence": {
+        "account_roles": {
+          "ref": "synthetic/account_roles",
+          "state": "verified",
+          "value": true
+        },
+        "entity_verified": {
+          "ref": "synthetic/entity_verified",
+          "state": "verified",
+          "value": true
+        },
+        "exposure_verified": {
+          "ref": "synthetic/exposure_verified",
+          "state": "verified",
+          "value": true
+        },
+        "trade_verified": {
+          "ref": "synthetic/trade_verified",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "signals": {
+        "foreign_sales": {
+          "ref": "synthetic/foreign_sales",
+          "state": "verified",
+          "value": true
+        },
+        "fx_exposure": {
+          "ref": "synthetic/fx_exposure",
+          "state": "verified",
+          "value": true
+        }
+      },
+      "stage": "growth"
+    }
+  }
+]

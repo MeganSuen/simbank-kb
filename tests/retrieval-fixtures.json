@@ -1,0 +1,79 @@
+[
+  {
+    "expected": {
+      "cases": [
+        "FK-C-v110-industrial-delivery"
+      ],
+      "module": [
+        "FK-K-MOD-10"
+      ]
+    },
+    "query": "工业AI项目交付垫资"
+  },
+  {
+    "expected": {
+      "module": [
+        "FK-K-MOD-11"
+      ],
+      "products": [
+        "FK-P-fundraising-settlement"
+      ]
+    },
+    "query": "融资已到资但不借款 募集资金账户"
+  },
+  {
+    "expected": {
+      "products": [
+        "FK-P-sci-bond"
+      ],
+      "rules": [
+        "FK-R-bond-market"
+      ]
+    },
+    "query": "科创债非并购 募集资金用途"
+  },
+  {
+    "expected": {
+      "module": [
+        "FK-K-MOD-12"
+      ],
+      "products": [
+        "FK-P-data-ip-pledge"
+      ]
+    },
+    "query": "数据权益 数据金融"
+  },
+  {
+    "expected": {
+      "module": [
+        "FK-K-MOD-07"
+      ],
+      "products": [
+        "FK-P-pilot-platform-build"
+      ]
+    },
+    "query": "中试平台建设 公共中试平台"
+  },
+  {
+    "expected": {
+      "cases": [
+        "FK-C-v110-license-cash"
+      ],
+      "products": [
+        "FK-P-license-out"
+      ]
+    },
+    "query": "管线许可 License 生物医药"
+  },
+  {
+    "expected": {
+      "module": [
+        "FK-K-MOD-09"
+      ],
+      "sources": [
+        "FK-S-v110-s09"
+      ]
+    },
+    "query": "孵化器筛选与经营"
+  }
+]

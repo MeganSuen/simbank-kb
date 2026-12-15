@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "properties": {
+      "applicable_rule_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      },
+      "candidate": {
+        "pattern": "^FK-[PN]-",
+        "type": "string"
+      },
+      "common_evidence": {
+        "required": [
+          "pending_evidence",
+          "failed_evidence",
+          "blockers",
+          "evidence_status"
+        ],
+        "type": "object"
+      },
+      "path_diagnostics": {
+        "items": {
+          "properties": {
+            "local_path_state": {
+              "enum": [
+                "priority",
+                "verify",
+                "research_only",
+                "excluded"
+              ]
+            },
+            "status": {
+              "enum": [
+                "priority",
+                "verify",
+                "research_only",
+                "excluded"
+              ]
+            }
+          },
+          "required": [
+            "rule_id",
+            "status",
+            "local_path_state",
+            "path_evidence",
+            "signals",
+            "next_action",
+            "source_ids"
+          ],
+          "type": "object"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "recommendation_position": {
+        "properties": {
+          "incremental_capacity_established": {
+            "const": false
+          }
+        },
+        "required": [
+          "key",
+          "lane",
+          "relations",
+          "incremental_capacity_established"
+        ],
+        "type": "object"
+      },
+      "rule_id": {
+        "pattern": "^FK-R-",
+        "type": "string"
+      },
+      "scope": {
+        "type": [
+          "object",
+          "null"
+        ]
+      },
+      "status": {
+        "enum": [
+          "priority",
+          "verify",
+          "research_only",
+          "excluded"
+        ]
+      },
+      "triggered_rule_ids": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array",
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "rule_id",
+      "candidate",
+      "status",
+      "scope",
+      "triggered_rule_ids",
+      "applicable_rule_ids",
+      "common_evidence",
+      "path_diagnostics",
+      "recommendation_position"
+    ],
+    "type": "object"
+  },
+  "type": "array"
+}

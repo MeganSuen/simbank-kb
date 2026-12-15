@@ -1,0 +1,6539 @@
+[
+  {
+    "candidate": "FK-P-proof",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "rights_verified",
+        "validation_plan",
+        "verified_budget"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-proof": [],
+        "FK-R-v110-proof": []
+      },
+      "rationale": "验证安排、处分权、验证用途及预算需同一承接主体的独立证据。",
+      "required_if": [],
+      "support": [
+        {
+          "effect": "non_gating",
+          "key": "sector_milestone"
+        }
+      ]
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "概念验证专项融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-proof",
+        "needed_before": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "rights_verified",
+          "validation_plan"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "先问验证要排除哪项关键不确定性，谁签合同和承担支出？",
+        "signals": [
+          "validation_gap"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-policy"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-proof",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "validation_plan"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？权利人书面授权、验证方案、第三方报告、预算与承接主体流水",
+        "signals": [
+          "v11_validation_started"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-policy",
+          "FK-S-poc-voucher",
+          "FK-S-v110-s06",
+          "FK-S-v110-s19",
+          "FK-S-poc-next"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-conversion",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "rights_verified",
+        "verified_budget",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-conversion": [],
+        "FK-R-v110-conversion": [
+          "commercial_path"
+        ]
+      },
+      "rationale": "源头成果及转化支出先核权与偿债；具体产业接力为转化路径。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "validation_plan"
+    ],
+    "mechanism": "loan",
+    "name": "成果转化里程碑融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-conversion",
+        "needed_before": [
+          "borrower",
+          "rights_verified",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "谁取得技术，下一节点什么样才算通过？",
+        "signals": [
+          "prototype_to_pilot"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-next"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-conversion",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "commercial_path",
+          "verified_budget"
+        ],
+        "path_conditions": [
+          "commercial_path"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？科技成果登记/权利链、职务成果处置审批、承接协议、合规转化计划和可核回款",
+        "signals": [
+          "v11_originator_transfer"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-conversion",
+          "FK-S-poc-next",
+          "FK-S-v110-s06",
+          "FK-S-v110-s19",
+          "FK-S-v110-s10"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-incubation",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "incubation_verified",
+        "verified_budget",
+        "runway_verified",
+        "market_validation",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-incubation": [],
+        "FK-R-v110-incubation": []
+      },
+      "rationale": "在孵须核成本、跑道和可验证市场；无收入可用可执行验证计划，已付订单不强制。",
+      "required_if": [],
+      "support": [
+        {
+          "effect": "non_gating",
+          "key": "enterprise_activity"
+        },
+        {
+          "effect": "non_gating",
+          "key": "net_receipts"
+        }
+      ]
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "孵化阶段信用或担保融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "runway_verified",
+          "market_validation"
+        ],
+        "conditional": [],
+        "id": "FK-R-incubation",
+        "needed_before": [
+          "borrower",
+          "incubation_verified",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "在孵服务交付了什么，有哪项指标可验证？",
+        "signals": [
+          "in_incubator"
+        ],
+        "source_ids": [
+          "FK-S-incubation"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-incubation",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "incubation_verified",
+          "runway_verified",
+          "market_validation"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？入孵合约和活跃记录、团队、测试报告、实际客户反馈及现金跑道",
+        "signals": [
+          "v11_incubation_credit"
+        ],
+        "source_ids": [
+          "FK-S-incubation",
+          "FK-S-lifecycle",
+          "FK-S-shrcb-incubation-case",
+          "FK-S-shrcb-incubation-offer",
+          "FK-S-v110-s10"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-research",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "verified_budget",
+        "rd_plan",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-research": [],
+        "FK-R-v110-research": []
+      },
+      "rationale": "聚合研发诊断先核项目与现金；费用和资本性用款另分流。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "研发资金贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "rd_plan"
+        ],
+        "conditional": [],
+        "id": "FK-R-research",
+        "needed_before": [
+          "borrower",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "研发人员、委外、实验设施分别何时付？",
+        "signals": [
+          "research_plan"
+        ],
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-fixed",
+          "FK-S-spdb-rd"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-research",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "rd_plan",
+          "verified_budget"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？立项、财资台账、项目成果、周期和权属",
+        "signals": [
+          "v11_rd_funding_diagnosis"
+        ],
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-fixed",
+          "FK-S-spdb-rd",
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-cib-rd"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-clinical",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "stage_approval",
+        "verified_budget",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-clinical": [],
+        "FK-R-v110-clinical": [
+          "clinical_contract"
+        ]
+      },
+      "rationale": "试验阶段、安全证据与项目成本均适用；具体试验合同就实施分支核。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "clinical_plan"
+    ],
+    "mechanism": "loan",
+    "name": "临床试验阶段融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-clinical",
+        "needed_before": [
+          "borrower",
+          "stage_approval",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "试验节点和服务付款哪个先到？失败后资金如何覆盖？",
+        "signals": [
+          "clinical_stage"
+        ],
+        "source_ids": [
+          "FK-S-clinical"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-clinical",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "stage_approval",
+          "clinical_contract"
+        ],
+        "path_conditions": [
+          "clinical_contract"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？适用监管批准或备案、试验及CRO付款合同、伦理及预算、可用资金",
+        "signals": [
+          "v11_clinical_trial_launch"
+        ],
+        "source_ids": [
+          "FK-S-clinical",
+          "FK-S-lifecycle",
+          "FK-S-v110-s12",
+          "FK-S-v110-s18",
+          "FK-S-picc-pilot"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-chip",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "verified_budget",
+        "rd_plan",
+        "repayment",
+        "sector_milestone"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-chip": [],
+        "FK-R-v110-chip": [
+          "foundry_slot"
+        ]
+      },
+      "rationale": "流片研发成本及里程碑共同核；产能预约是已进入代工的路径。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "流片与封测专项融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "rd_plan"
+        ],
+        "conditional": [],
+        "id": "FK-R-chip",
+        "needed_before": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "sector_milestone"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "代工排期和首轮复投预留如何，哪一笔是真实客户款？",
+        "signals": [
+          "tapeout"
+        ],
+        "source_ids": [
+          "FK-S-chip"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-chip",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "rd_plan",
+          "sector_milestone",
+          "foundry_slot"
+        ],
+        "path_conditions": [
+          "foundry_slot"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？许可、代工安排和批次、样片检测、客户验证及现金来源",
+        "signals": [
+          "v11_tapeout_budget"
+        ],
+        "source_ids": [
+          "FK-S-chip",
+          "FK-S-industrial",
+          "FK-S-v110-s13",
+          "FK-S-shrcb-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-compute",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "compute_contract",
+        "repayment",
+        "verified_budget"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-compute": [],
+        "FK-R-v110-compute": [
+          "net_receipts"
+        ]
+      },
+      "rationale": "预付规模和合同共同核；商业化算力服务核实际净收款。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "算力服务采购融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-compute",
+        "needed_before": [
+          "borrower",
+          "compute_contract",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "采购的是按调用服务、包时服务还是自有设备？",
+        "signals": [
+          "compute_prepay"
+        ],
+        "source_ids": [
+          "FK-S-compute",
+          "FK-S-working"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-compute",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "compute_contract",
+          "net_receipts",
+          "verified_budget"
+        ],
+        "path_conditions": [
+          "net_receipts"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？GPU租用/云合同、账单、授权、下游净入账、客户结算周期",
+        "signals": [
+          "v11_compute_purchase"
+        ],
+        "source_ids": [
+          "FK-S-compute",
+          "FK-S-working",
+          "FK-S-v110-s12",
+          "FK-S-v110-s21"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-order",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "goods_order",
+        "verified_budget",
+        "repayment",
+        "pre_delivery"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-order": [],
+        "FK-R-v110-order": []
+      },
+      "rationale": "均指生效货物订单的交付前耗用与回款。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "signed_order"
+    ],
+    "mechanism": "loan",
+    "name": "货物订单备货融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-order",
+        "needed_before": [
+          "borrower",
+          "goods_order",
+          "verified_budget",
+          "repayment",
+          "pre_delivery"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "订单能否取消，验收及付款由谁确认？",
+        "signals": [
+          "order_signed"
+        ],
+        "source_ids": [
+          "FK-S-order",
+          "FK-S-chain-policy"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-order",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "goods_order",
+          "pre_delivery",
+          "verified_budget"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？确实订单、买方确认、采购及出入库、预付款、回款安排",
+        "signals": [
+          "v11_effective_goods_order"
+        ],
+        "source_ids": [
+          "FK-S-order",
+          "FK-S-chain-policy",
+          "FK-S-v110-s04"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-factor",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "receivable",
+        "assignable",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-factor": [],
+        "FK-R-v110-factor": [
+          "net_receipts"
+        ]
+      },
+      "rationale": "债权、可转让和兑付均共同；历史净收款是经营回款路径的额外验证。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "已确认应收账款保理",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-factor",
+        "needed_before": [
+          "borrower",
+          "receivable",
+          "assignable",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "验收口径、债务人确认、付款日及转让限制是什么？",
+        "signals": [
+          "delivery_accepted"
+        ],
+        "source_ids": [
+          "FK-S-factor",
+          "FK-S-civil"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-factor",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "receivable",
+          "assignable",
+          "net_receipts"
+        ],
+        "path_conditions": [
+          "net_receipts"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？合同、验收、债务人确认、转让通知、登记、资金回单",
+        "signals": [
+          "v11_receivable_confirmed"
+        ],
+        "source_ids": [
+          "FK-S-factor",
+          "FK-S-civil",
+          "FK-S-chain-policy"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-chain",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "receivable",
+        "assignable",
+        "chain_party",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-chain": [],
+        "FK-R-v110-chain": []
+      },
+      "rationale": "两路径均指供应商锚定债权；买方采购融资另设卡。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "链主确权供应链融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-chain",
+        "needed_before": [
+          "borrower",
+          "receivable",
+          "assignable",
+          "chain_party",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "链主签章、凭证与实际贸易能否一一追溯？",
+        "signals": [
+          "chain_confirm"
+        ],
+        "source_ids": [
+          "FK-S-chain-policy"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-chain",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "chain_party",
+          "receivable",
+          "assignable"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？链上相互对应订单、货物及验收、买方确认、票据或债权链",
+        "signals": [
+          "v11_anchor_payable_confirmed"
+        ],
+        "source_ids": [
+          "FK-S-chain-policy",
+          "FK-S-civil",
+          "FK-S-v110-s04",
+          "FK-S-v110-s18",
+          "FK-S-abc-chain-v11"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-bond",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "bond_text",
+        "performance"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-bond": [
+          "borrower"
+        ],
+        "FK-R-v110-bond": []
+      },
+      "rationale": "明确承担履约与追索的主体、合同义务及保函文本共同核，不套现金贷款条件。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "bond_required"
+    ],
+    "mechanism": "credit_commitment",
+    "name": "项目履约保函",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [
+          "entity_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-bond",
+        "needed_before": [
+          "borrower",
+          "bond_text",
+          "performance"
+        ],
+        "path_conditions": [
+          "borrower"
+        ],
+        "role": "兼容经营入口",
+        "route_question": "受益人要求哪种格式，何时解除、以何证明索赔？",
+        "signals": [
+          "buyer_guarantee"
+        ],
+        "source_ids": [
+          "FK-S-bond"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [
+          "entity_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-bond",
+        "needed_before": [
+          "bond_text",
+          "performance"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？履约合同、明确受益人、文本、反担保与项目能力",
+        "signals": [
+          "v11_performance_guarantee"
+        ],
+        "source_ids": [
+          "FK-S-bond",
+          "FK-S-v110-s18"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-working",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "verified_budget",
+        "repayment",
+        "permitted_working"
+      ],
+      "context_evidence_equivalences": {
+        "lawful_business_use": "permitted_working"
+      },
+      "path_requirements": {
+        "FK-R-v110-working": [],
+        "FK-R-working": [],
+        "FK-R-working-project": [
+          "service_order"
+        ]
+      },
+      "rationale": "三入口同一周转缺口；有效服务订单是项目入口特有条件，合规经营用途同义。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "settlement_trail",
+      "signed_order"
+    ],
+    "mechanism": "loan",
+    "name": "经营周转贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-working",
+        "needed_before": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "permitted_working"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "扣除退款、费用和受限款，未来各时段差多少？",
+        "signals": [
+          "operating_gap"
+        ],
+        "source_ids": [
+          "FK-S-working"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-working-project",
+        "needed_before": [
+          "borrower",
+          "service_order",
+          "verified_budget",
+          "repayment",
+          "permitted_working"
+        ],
+        "path_conditions": [
+          "service_order"
+        ],
+        "role": "兼容经营入口",
+        "route_question": "服务交付证据、阶段收款与实际费用怎样对应？",
+        "signals": [
+          "service_contract"
+        ],
+        "source_ids": [
+          "FK-S-working"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "permitted_working"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-working",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "lawful_business_use",
+          "verified_budget"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？净回款、应付、占用、销售或服务合同、用途通知",
+        "signals": [
+          "v11_ordinary_cash_gap"
+        ],
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-v110-s21"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-credit",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "tech_verified",
+        "verified_budget",
+        "repayment",
+        "lawful_business_use"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-credit": [],
+        "FK-R-v110-credit": []
+      },
+      "rationale": "科技属性、实际可贷用途、成本及偿债共同核。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "lawful_operating_use"
+    ],
+    "mechanism": "loan",
+    "name": "科创信用融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "lawful_business_use"
+        ],
+        "conditional": [],
+        "id": "FK-R-credit",
+        "needed_before": [
+          "borrower",
+          "tech_verified",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "研发投入形成了什么验证和现金证据？",
+        "signals": [
+          "credit_gap"
+        ],
+        "source_ids": [
+          "FK-S-sh-tech",
+          "FK-S-lifecycle"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-credit",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "tech_verified",
+          "lawful_business_use"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？成果与团队、客户复购/验收、企业流水、成本及替代资金",
+        "signals": [
+          "v11_early_credit_review"
+        ],
+        "source_ids": [
+          "FK-S-lifecycle",
+          "FK-S-sh-tech",
+          "FK-S-sh-score",
+          "FK-S-v110-s03",
+          "FK-S-v110-s06"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-ip",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "rights_verified",
+        "assignable",
+        "verified_budget",
+        "repayment",
+        "ip_registerable"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-ip": [],
+        "FK-R-v110-ip": []
+      },
+      "rationale": "两入口均为质押融资，合法有效权利、登记、支出及偿债适用。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "ip_disposable"
+    ],
+    "mechanism": "loan",
+    "name": "知识产权质押融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "ip_registerable"
+        ],
+        "conditional": [],
+        "id": "FK-R-ip",
+        "needed_before": [
+          "borrower",
+          "rights_verified",
+          "assignable",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "是否共有、已许可或重复设权，谁可执行处置？",
+        "signals": [
+          "ip_right"
+        ],
+        "source_ids": [
+          "FK-S-ip",
+          "FK-S-civil"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-ip",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "assignable",
+          "ip_registerable"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？权利证书、转让限制、质权顺位、检索及可处置报告、还款",
+        "signals": [
+          "v11_ip_pledge_review"
+        ],
+        "source_ids": [
+          "FK-S-ip",
+          "FK-S-civil",
+          "FK-S-v110-s27",
+          "FK-S-v110-s26"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-guarantee",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "sh_eligible",
+        "program_open",
+        "verified_budget",
+        "repayment",
+        "guarantor_authority"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-guarantee": [],
+        "FK-R-v110-guarantee": []
+      },
+      "rationale": "上海分担项目须确认受理经办权限与净缺口，不凭政策名称替代。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "tech_profile",
+      "guarantee_route"
+    ],
+    "mechanism": "loan",
+    "name": "上海科技专项担保贷款参考",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "guarantor_authority"
+        ],
+        "conditional": [],
+        "id": "FK-R-guarantee",
+        "needed_before": [
+          "borrower",
+          "sh_eligible",
+          "program_open",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "登记、经营和项目所在地分别是哪里，参加机构有哪些？",
+        "signals": [
+          "local_support"
+        ],
+        "source_ids": [
+          "FK-S-guarantee",
+          "FK-S-national-guarantee"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-guarantee",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "sh_eligible",
+          "program_open",
+          "guarantor_authority"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？政策窗、企业与项目属地、合作资格、责任、期限和免责",
+        "signals": [
+          "v11_public_guarantee_path"
+        ],
+        "source_ids": [
+          "FK-S-guarantee",
+          "FK-S-national-guarantee",
+          "FK-S-v110-s18",
+          "FK-S-v110-s02"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-insurance",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "program_open",
+        "policy_document",
+        "repayment",
+        "insurer_qualified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-insurance": [
+          "sh_eligible"
+        ],
+        "FK-R-v110-insurance": []
+      },
+      "rationale": "信用工具围绕银行债务与有效承保；上海试点路径额外核属地。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "tech_profile",
+      "insurance_route"
+    ],
+    "mechanism": "loan",
+    "name": "科技履约保证保险贷款参考",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "insurer_qualified"
+        ],
+        "conditional": [],
+        "id": "FK-R-insurance",
+        "needed_before": [
+          "borrower",
+          "sh_eligible",
+          "program_open",
+          "policy_document",
+          "repayment"
+        ],
+        "path_conditions": [
+          "sh_eligible"
+        ],
+        "role": "兼容经营入口",
+        "route_question": "保单具体保障谁、什么风险、何时赔付？",
+        "signals": [
+          "credit_insurance"
+        ],
+        "source_ids": [
+          "FK-S-lifecycle",
+          "FK-S-first-set"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-insurance",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "policy_document",
+          "insurer_qualified",
+          "program_open"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？保单、借款合同、保障人资格、责任范围、持续披露要求",
+        "signals": [
+          "v11_credit_insurance_path"
+        ],
+        "source_ids": [
+          "FK-S-lifecycle",
+          "FK-S-first-set",
+          "FK-S-v110-s18"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-equity-debt",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "equity_paid",
+        "verified_budget",
+        "repayment",
+        "fund_controls"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-equity-debt": [],
+        "FK-R-v110-equity-debt": []
+      },
+      "rationale": "既核实际投资资金限制也核真实贷款用途；自由可用也须核。",
+      "required_if": [],
+      "support": [
+        {
+          "effect": "non_gating",
+          "key": "net_receipts"
+        }
+      ]
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "外部股权投资协同贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "fund_controls"
+        ],
+        "conditional": [],
+        "id": "FK-R-equity-debt",
+        "needed_before": [
+          "borrower",
+          "equity_paid",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "认缴、签约、实缴、资金可用与下轮计划各是什么状态？",
+        "signals": [
+          "round_closed",
+          "round_planned"
+        ],
+        "source_ids": [
+          "FK-S-sh-tech",
+          "FK-S-national-tech"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-equity-debt",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "equity_paid",
+          "fund_controls"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？投资决议、协议、银行入账、用途限制、下一阶段的独立现金预测",
+        "signals": [
+          "v11_equity_settled"
+        ],
+        "source_ids": [
+          "FK-S-sh-tech",
+          "FK-S-national-tech",
+          "FK-S-icbc",
+          "FK-S-v110-s03",
+          "FK-S-v110-s18",
+          "FK-S-v110-s22",
+          "FK-S-interest-case",
+          "FK-S-sh-investor-v11"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-step-interest",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "interest_scenario",
+        "trigger_terms",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-step-interest": [],
+        "FK-R-v110-step-interest": [
+          "cost_stress"
+        ]
+      },
+      "rationale": "成长触发息必核有效触发条款、压力费用及偿付；研究成本明细仍保留。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "成长触发式利息安排",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "trigger_terms"
+        ],
+        "conditional": [],
+        "id": "FK-R-step-interest",
+        "needed_before": [
+          "borrower",
+          "interest_scenario",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "触发和未触发各付多少，提前还款或融资延后如何？",
+        "signals": [
+          "interest_pressure"
+        ],
+        "source_ids": [
+          "FK-S-interest-case"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "interest_scenario"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-step-interest",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "trigger_terms",
+          "cost_stress"
+        ],
+        "path_conditions": [
+          "cost_stress"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？条款、事件和证明责任、触发窗口、计息基数、通知及法审",
+        "signals": [
+          "v11_growth_interest_requested"
+        ],
+        "source_ids": [
+          "FK-S-interest-case",
+          "FK-S-v110-s07",
+          "FK-S-v110-s10",
+          "FK-S-szrcb-lending",
+          "FK-S-shrcb-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-warrant",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "shareholder_consent",
+        "eligible_holder",
+        "exercise_structure",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-warrant": [],
+        "FK-R-warrant": []
+      },
+      "rationale": "研究期审选择权主体、股东同意、行权和独立债务偿还。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "warrant_terms"
+    ],
+    "mechanism": "loan",
+    "name": "附认股选择权融资参考",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "exercise_structure"
+        ],
+        "conditional": [],
+        "id": "FK-R-warrant",
+        "needed_before": [
+          "borrower",
+          "shareholder_consent",
+          "eligible_holder",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "现股东是否接受稀释，持权人资格和退出条件如何核实？",
+        "signals": [
+          "dilution_accepted",
+          "dilution_review"
+        ],
+        "source_ids": [
+          "FK-S-warrant",
+          "FK-S-national-tech"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-warrant",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "eligible_holder",
+          "shareholder_consent",
+          "exercise_structure"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？股权表、章程、股东决议、权利协议、法审、行权价格及退出安排",
+        "signals": [
+          "v11_option_financing_requested"
+        ],
+        "source_ids": [
+          "FK-S-warrant",
+          "FK-S-national-tech",
+          "FK-S-warrant-offer",
+          "FK-S-v110-s07",
+          "FK-S-v110-s10",
+          "FK-S-hz-option"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-account",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "account_roles"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-account": [],
+        "FK-R-v110-account": []
+      },
+      "rationale": "合法主体与开户授权共同核。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "经营账户服务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-account",
+        "needed_before": [
+          "entity_verified",
+          "account_roles"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "签约、开票、履约和收款由同一主体承担吗？",
+        "signals": [
+          "new_entity",
+          "idle_account"
+        ],
+        "source_ids": [
+          "FK-S-account"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-account",
+        "needed_before": [
+          "entity_verified",
+          "account_roles"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？证照、实际经营和授权、受益所有人及资金用途",
+        "signals": [
+          "v11_entity_and_account"
+        ],
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-v110-s20"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-settlement",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "account_roles",
+        "payment_roles"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-settlement": [],
+        "FK-R-v110-settlement": [
+          "net_receipts"
+        ]
+      },
+      "rationale": "银行结算共同核角色及交易权限；平台净收款针对平台实收分析分支。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "settlement_trail"
+    ],
+    "mechanism": "service",
+    "name": "收付结算与对账",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [
+          "payment_roles"
+        ],
+        "conditional": [],
+        "id": "FK-R-settlement",
+        "needed_before": [
+          "entity_verified",
+          "account_roles"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "平台抽成、退款期和签约收款主体如何映射？",
+        "signals": [
+          "platform_split",
+          "subscription_cash",
+          "api_volume"
+        ],
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [
+          "entity_verified",
+          "account_roles"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-settlement",
+        "needed_before": [
+          "payment_roles",
+          "net_receipts"
+        ],
+        "path_conditions": [
+          "net_receipts"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？订单和结算协议、平台权限、商户收单、退款和净回款",
+        "signals": [
+          "v11_platform_payment"
+        ],
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash",
+          "FK-S-v110-s20",
+          "FK-S-v110-s21"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-cash",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "account_roles",
+        "treasury_scope"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-cash": [],
+        "FK-R-v110-cash": []
+      },
+      "rationale": "两条财资入口均核集团主体与授权范围。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "现金管理与账户权限",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-cash",
+        "needed_before": [
+          "entity_verified",
+          "account_roles",
+          "treasury_scope"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "受限资金有多少，谁能付、批、复核？",
+        "signals": [
+          "multi_accounts",
+          "round_closed"
+        ],
+        "source_ids": [
+          "FK-S-cash"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [
+          "entity_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-cash",
+        "needed_before": [
+          "treasury_scope",
+          "account_roles"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？账户清单、权限、归集安排、集团关系、资金计划及限额",
+        "signals": [
+          "v11_treasury_consolidation"
+        ],
+        "source_ids": [
+          "FK-S-cash",
+          "FK-S-v110-s18",
+          "FK-S-v110-s03"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-cross",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "trade_verified",
+        "account_roles",
+        "payment_roles"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-cross": [],
+        "FK-R-v110-cross": []
+      },
+      "rationale": "跨境交易背景、收付性质及账户授权共同核。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "跨境服务贸易收付与汇兑",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [
+          "payment_roles"
+        ],
+        "conditional": [],
+        "id": "FK-R-cross",
+        "needed_before": [
+          "entity_verified",
+          "trade_verified",
+          "account_roles"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "交易、交付、收付款及退汇的主体和币种如何对应？",
+        "signals": [
+          "foreign_sales"
+        ],
+        "source_ids": [
+          "FK-S-fx"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [
+          "entity_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-cross",
+        "needed_before": [
+          "trade_verified",
+          "account_roles",
+          "payment_roles"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？合同、发票或贸易材料、平台对账、入账主体和可核交付",
+        "signals": [
+          "v11_service_trade_export"
+        ],
+        "source_ids": [
+          "FK-S-fx",
+          "FK-S-v110-s03",
+          "FK-S-v110-s20"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-fixed",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "asset_owned",
+        "project_ready",
+        "repayment",
+        "capex_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-fixed": [],
+        "FK-R-v110-fixed": []
+      },
+      "rationale": "设备的购建权利、项目手续、资本支出和到期偿债共同核。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "asset_project"
+    ],
+    "mechanism": "loan",
+    "name": "设备及技术改造固定资产贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "capex_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-fixed",
+        "needed_before": [
+          "borrower",
+          "asset_owned",
+          "project_ready",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "设备所有权、安装验收、自有资金和达产时点如何？",
+        "signals": [
+          "equipment_buy"
+        ],
+        "source_ids": [
+          "FK-S-fixed",
+          "FK-S-lease"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-fixed",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "asset_owned",
+          "project_ready",
+          "capex_verified"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？产能报告、设备清单、审批、采购合同、投产与现金预测",
+        "signals": [
+          "v11_equipment_modernization"
+        ],
+        "source_ids": [
+          "FK-S-fixed",
+          "FK-S-industrial",
+          "FK-S-v110-s01",
+          "FK-S-v110-s02",
+          "FK-S-equipment-policy-v11",
+          "FK-S-relending-v11"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-ma",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "mna_compliance",
+        "acquisition_form",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-ma": [],
+        "FK-R-v110-ma": []
+      },
+      "rationale": "并购资金的交易形式、合规与独立偿债共同核。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "acquisition_plan"
+    ],
+    "mechanism": "loan",
+    "name": "并购贷款咨询",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "acquisition_form"
+        ],
+        "conditional": [],
+        "id": "FK-R-ma",
+        "needed_before": [
+          "borrower",
+          "mna_compliance",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "控制权、出资、交易法律边界及整合现金流怎样分？",
+        "signals": [
+          "mna_plan"
+        ],
+        "source_ids": [
+          "FK-S-ma"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-ma",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "mna_compliance",
+          "acquisition_form"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？交易协议、股权图、审批披露、对价来源、目标现金和老债",
+        "signals": [
+          "v11_acquisition_considered"
+        ],
+        "source_ids": [
+          "FK-S-ma",
+          "FK-S-industrial",
+          "FK-S-v110-s03",
+          "FK-S-v110-s02"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-license-income",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "license_verified",
+        "assignable",
+        "receivable",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-license-income": [],
+        "FK-R-v110-license-income": []
+      },
+      "rationale": "许可现金流已产生、债权可转让，且同一收款与偿债主体。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "许可收益权融资参考",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-license-income",
+        "needed_before": [
+          "borrower",
+          "license_verified",
+          "assignable",
+          "receivable",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "许可首款、里程碑、特许费中哪笔已产生并可转让？",
+        "signals": [
+          "license_payment"
+        ],
+        "source_ids": [
+          "FK-S-license",
+          "FK-S-civil"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-license-income",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "license_verified",
+          "receivable",
+          "assignable"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？协议、验收、履约、转让限制、付款方资信及汇路",
+        "signals": [
+          "v11_earned_royalty"
+        ],
+        "source_ids": [
+          "FK-S-license",
+          "FK-S-civil",
+          "FK-S-v110-s17",
+          "FK-S-v110-s26"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-tech-license",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "rights_verified",
+        "tech_contract",
+        "verified_budget",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-tech-license": [],
+        "FK-R-v110-tech-license": [
+          "commercial_path"
+        ]
+      },
+      "rationale": "取得方核技术权利、合同、支付与偿债；转让和许可的实施证明分别走对应路径。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "技术交易关联融资参考",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-tech-license",
+        "needed_before": [
+          "borrower",
+          "rights_verified",
+          "tech_contract",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "许可权利、付款触发及未交割退出如何安排？",
+        "signals": [
+          "tech_purchase"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-university-reform"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-tech-license",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "tech_contract",
+          "commercial_path"
+        ],
+        "path_conditions": [
+          "commercial_path"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？合同、估值说明、法律查验、交割证明或许可范围、落地实施预算",
+        "signals": [
+          "v11_tech_purchase_milestone"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-university-reform",
+          "FK-S-v110-s27",
+          "FK-S-v110-s10"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-employee-equity",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "equity_plan",
+        "employee_eligibility",
+        "program_open"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-employee-equity": [
+          "entity_verified"
+        ],
+        "FK-R-v110-employee-equity": [
+          "borrower",
+          "repayment"
+        ]
+      },
+      "rationale": "激励计划及员工适格与窗口在研究也重要。企业计划研究只查主体；个人信贷路径才核借款人和偿付。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "员工股权安排配套服务研究",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "employee_eligibility",
+          "program_open"
+        ],
+        "conditional": [],
+        "id": "FK-R-employee-equity",
+        "needed_before": [
+          "entity_verified",
+          "equity_plan"
+        ],
+        "path_conditions": [
+          "entity_verified"
+        ],
+        "role": "兼容经营入口",
+        "route_question": "由谁出资、谁受益、是否需要披露或锁定？",
+        "signals": [
+          "esop"
+        ],
+        "source_ids": [
+          "FK-S-icbc",
+          "FK-S-cmb"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-employee-equity",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "equity_plan",
+          "employee_eligibility",
+          "program_open"
+        ],
+        "path_conditions": [
+          "borrower",
+          "repayment"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？方案、股权证据、员工资格、有效试点、借款人资金与属地",
+        "signals": [
+          "v11_employee_share_plan"
+        ],
+        "source_ids": [
+          "FK-S-cmb",
+          "FK-S-icbc",
+          "FK-S-sh-esop",
+          "FK-S-sh-jingan-pilot",
+          "FK-S-v110-s18",
+          "FK-S-v110-s01"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-poc",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "project_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-poc-service": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "概念验证与技术转移",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-poc-service",
+        "needed_before": [
+          "project_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "团队能提供什么原型和可复核实验目标？",
+        "signals": [
+          "validation_gap",
+          "proto_rejected"
+        ],
+        "source_ids": [
+          "FK-S-poc-policy",
+          "FK-S-poc-next"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-incubator-ops",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "platform_contract",
+        "verified_budget",
+        "own_cashflow",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-incubator-ops": [],
+        "FK-R-v110-incubator-ops": []
+      },
+      "rationale": "运营只用平台自身服务的收入，逐笔排除代收。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "在孵载体经营与设备融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "own_cashflow"
+        ],
+        "conditional": [],
+        "id": "FK-R-incubator-ops",
+        "needed_before": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "平台运营收益和在孵企业资金能否逐项分开？",
+        "signals": [
+          "incubator_operates"
+        ],
+        "source_ids": [
+          "FK-S-incubation",
+          "FK-S-lease"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-incubator-ops",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "platform_contract",
+          "own_cashflow"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？租赁权、合同、设施及运营台账、收费流水、维保费用",
+        "signals": [
+          "v11_incubator_operating"
+        ],
+        "source_ids": [
+          "FK-S-incubation",
+          "FK-S-lease",
+          "FK-S-v110-s10",
+          "FK-S-v110-s03"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-proof-platform",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "platform_contract",
+        "verified_budget",
+        "own_cashflow",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-proof-platform": [],
+        "FK-R-v110-proof-platform": []
+      },
+      "rationale": "平台运营独立举证，不以成员项目现金或资产代偿。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "概念验证平台运营融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "own_cashflow"
+        ],
+        "conditional": [],
+        "id": "FK-R-proof-platform",
+        "needed_before": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "运营方和项目接受方的合同、钱和知识产权怎么分？",
+        "signals": [
+          "platform_validates"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-next"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-proof-platform",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "platform_contract",
+          "own_cashflow"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？场地合同、共享仪器记录、服务排期、现有回款、建设预算及运营计划",
+        "signals": [
+          "v11_validation_platform_budget"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-next",
+          "FK-S-v110-s03",
+          "FK-S-v110-s06"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-conversion-platform",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "platform_contract",
+        "verified_budget",
+        "own_cashflow",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-conversion-platform": [],
+        "FK-R-v110-conversion-platform": []
+      },
+      "rationale": "技术转移平台靠可归属服务费，排除未证交易收入。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "技术转移平台运营融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "own_cashflow"
+        ],
+        "conditional": [],
+        "id": "FK-R-conversion-platform",
+        "needed_before": [
+          "borrower",
+          "platform_contract",
+          "verified_budget",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "服务费、成功费、代收资金可分辨吗？",
+        "signals": [
+          "transfer_platform"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "verified_budget"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-conversion-platform",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "platform_contract",
+          "own_cashflow"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？技术服务合同、平台收费表、应收账龄、分账权限和银行回单",
+        "signals": [
+          "v11_transfer_platform_contract"
+        ],
+        "source_ids": [
+          "FK-S-proof-launch",
+          "FK-S-poc-next",
+          "FK-S-v110-s10",
+          "FK-S-v110-s03"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-rd-working",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "verified_budget",
+        "repayment",
+        "permitted_working",
+        "rd_plan"
+      ],
+      "context_evidence_equivalences": {
+        "lawful_business_use": "permitted_working"
+      },
+      "path_requirements": {
+        "FK-R-rd-working": [],
+        "FK-R-v110-rd-working": []
+      },
+      "rationale": "研发流贷共同核研发方案和费用性边界。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "研发运营支出贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "rd_plan"
+        ],
+        "conditional": [],
+        "id": "FK-R-rd-working",
+        "needed_before": [
+          "borrower",
+          "verified_budget",
+          "repayment",
+          "permitted_working"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "项目中哪些能核为经常性消耗，费用何时支付？",
+        "signals": [
+          "rd_opex",
+          "tapeout"
+        ],
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-spdb-rd"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "permitted_working"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-rd-working",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "lawful_business_use",
+          "rd_plan",
+          "verified_budget"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？研发立项、工作包、发票/工时、费用与资本台账、净现金",
+        "signals": [
+          "v11_rd_opex_growth"
+        ],
+        "source_ids": [
+          "FK-S-working",
+          "FK-S-spdb-rd",
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-cib-rd"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-rd-fixed",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "asset_owned",
+        "project_ready",
+        "repayment",
+        "capex_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-rd-fixed": [],
+        "FK-R-v110-rd-fixed": []
+      },
+      "rationale": "研发资本支出、资产权利、工程和独立偿还在两入口等效。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "研发设施固定资产贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "capex_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-rd-fixed",
+        "needed_before": [
+          "borrower",
+          "asset_owned",
+          "project_ready",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "建设或购置后由谁控制资产，手续和验收如何？",
+        "signals": [
+          "rd_capex"
+        ],
+        "source_ids": [
+          "FK-S-fixed",
+          "FK-S-industrial"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-rd-fixed",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "asset_owned",
+          "project_ready",
+          "capex_verified"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？项目主体、设备与权属、环保和建设手续、付款节点、资本金",
+        "signals": [
+          "v11_rd_capital_project"
+        ],
+        "source_ids": [
+          "FK-S-fixed",
+          "FK-S-industrial",
+          "FK-S-lease",
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-cib-rd"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-score-credit",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "sh_eligible",
+        "program_open",
+        "tech_verified",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-score": [],
+        "FK-R-v110-score-credit": []
+      },
+      "rationale": "同一上海政策下主体、名单与独立偿付共同核。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "创新积分政策信用路径",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-score",
+        "needed_before": [
+          "borrower",
+          "sh_eligible",
+          "program_open",
+          "tech_verified",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "是哪个版本、何时取得、是否同意授权查询？",
+        "signals": [
+          "new_score"
+        ],
+        "source_ids": [
+          "FK-S-sh-score",
+          "FK-S-sh-score-v2",
+          "FK-S-national-score-v2"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-score-credit",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "sh_eligible",
+          "program_open",
+          "tech_verified"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？积分版本、官方结果、经办范围与使用授权",
+        "signals": [
+          "v11_innovation_score_verified"
+        ],
+        "source_ids": [
+          "FK-S-sh-score",
+          "FK-S-sh-score-v2",
+          "FK-S-national-score-v2",
+          "FK-S-lifecycle",
+          "FK-S-v110-s23"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-lease-direct",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "entity_verified",
+        "asset_identifiable",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-lease": [],
+        "FK-R-v110-lease-direct": [
+          "lease_contract"
+        ]
+      },
+      "rationale": "真实承租主体、租赁物和付租能力；已有报价合同的路径核合同，早期租赁转介不预设成交。",
+      "required_if": [],
+      "support": [
+        {
+          "effect": "non_gating",
+          "key": "project_ready"
+        }
+      ]
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "lease_debt",
+    "name": "设备融资租赁直租咨询",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-lease",
+        "needed_before": [
+          "entity_verified",
+          "asset_identifiable",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "设备所有权、购入、租金和处置安排怎样？",
+        "signals": [
+          "equipment_buy",
+          "paid_pilot"
+        ],
+        "source_ids": [
+          "FK-S-lease",
+          "FK-S-lease-base"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "entity_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-lease-direct",
+        "needed_before": [
+          "asset_identifiable",
+          "lease_contract",
+          "repayment"
+        ],
+        "path_conditions": [
+          "lease_contract"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？标的、权属、供应商、验收、租金与买断且合资格",
+        "signals": [
+          "v11_leased_equipment_purchase"
+        ],
+        "source_ids": [
+          "FK-S-lease",
+          "FK-S-lease-base",
+          "FK-S-fixed",
+          "FK-S-bocom-lease",
+          "FK-S-v110-s18"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-lease-back",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "entity_verified",
+        "asset_owned",
+        "assignable",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-lease-back": [],
+        "FK-R-v110-lease-back": [
+          "lease_contract"
+        ]
+      },
+      "rationale": "存量资产确权、处分及租金共同核；回租成交路径才核合同文件。",
+      "required_if": [],
+      "support": [
+        {
+          "effect": "non_gating",
+          "key": "net_receipts"
+        }
+      ]
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "lease_debt",
+    "name": "设备售后回租咨询",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-lease-back",
+        "needed_before": [
+          "entity_verified",
+          "asset_owned",
+          "assignable",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "设备真实购买、占有、处分和登记是否一致？",
+        "signals": [
+          "asset_sale_lease"
+        ],
+        "source_ids": [
+          "FK-S-lease"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "entity_verified",
+          "repayment"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-lease-back",
+        "needed_before": [
+          "asset_owned",
+          "assignable",
+          "lease_contract"
+        ],
+        "path_conditions": [
+          "lease_contract"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？设备序列号、存量所有权、账面与市场价值、查封抵押和租约",
+        "signals": [
+          "v11_sale_leaseback_asset"
+        ],
+        "source_ids": [
+          "FK-S-lease",
+          "FK-S-lease-base",
+          "FK-S-v110-s18",
+          "FK-S-bocom-lease"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-sci-bond",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "bond_market",
+        "bond_eligibility",
+        "bond_use",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-bond-market": [],
+        "FK-R-v110-sci-bond": []
+      },
+      "rationale": "全入口只在并购用途另加并购核实；用途未知待核。",
+      "required_if": [
+        {
+          "required": [
+            "mna_compliance"
+          ],
+          "when": "bond_use_mna"
+        }
+      ],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "capital_advice",
+    "name": "科技创新公司债券咨询",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [
+          {
+            "required": [
+              "mna_compliance"
+            ],
+            "when": "bond_use_mna"
+          }
+        ],
+        "id": "FK-R-bond-market",
+        "needed_before": [
+          "entity_verified",
+          "bond_market",
+          "bond_eligibility",
+          "bond_use",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "拟申请哪个市场的何种债务工具、募集用途和偿债安排是什么？",
+        "signals": [
+          "debt_issuance"
+        ],
+        "source_ids": [
+          "FK-S-sse-bond",
+          "FK-S-national-tech"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [
+          {
+            "required": [
+              "mna_compliance"
+            ],
+            "when": "bond_use_mna"
+          }
+        ],
+        "id": "FK-R-v110-sci-bond",
+        "needed_before": [
+          "entity_verified",
+          "bond_market",
+          "bond_eligibility",
+          "bond_use",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？发行主体、市场、债务余额、募集用途与偿付方案；并购用途独立验合规",
+        "signals": [
+          "v11_science_debt_issue"
+        ],
+        "source_ids": [
+          "FK-S-sse-bond",
+          "FK-S-national-tech",
+          "FK-S-icbc",
+          "FK-S-v110-s28",
+          "FK-S-v110-s18",
+          "FK-S-nafmii-scitech",
+          "FK-S-szse-scitech",
+          "FK-S-sse-underwriter-scitech"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-buyback",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "entity_verified",
+        "equity_plan",
+        "program_open",
+        "market_eligibility"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-buyback": [],
+        "FK-R-v110-buyback": [
+          "borrower",
+          "repayment"
+        ]
+      },
+      "rationale": "上市主体、窗口、计划、市场资格共同核；债务执行路径再看举债和偿付。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "上市公司回购增持融资研究",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "market_eligibility"
+        ],
+        "conditional": [],
+        "id": "FK-R-buyback",
+        "needed_before": [
+          "entity_verified",
+          "equity_plan",
+          "program_open"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "谁是资金使用方，是否具备当期政策资格？",
+        "signals": [
+          "buyback_plan"
+        ],
+        "source_ids": [
+          "FK-S-buyback-policy",
+          "FK-S-sse-star"
+        ]
+      },
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [
+          "entity_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-buyback",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "equity_plan",
+          "program_open",
+          "market_eligibility"
+        ],
+        "path_conditions": [
+          "borrower",
+          "repayment"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？决议、公告、资金账户、经办人资质、还款、自筹和范围",
+        "signals": [
+          "v11_listed_share_buyback"
+        ],
+        "source_ids": [
+          "FK-S-buyback-policy",
+          "FK-S-sse-star",
+          "FK-S-v110-s02"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-payroll",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "account_roles",
+        "payroll_verified",
+        "data_consent"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-payroll": [],
+        "FK-R-v110-payroll": []
+      },
+      "rationale": "用工、账户权限和最小数据授权各需核证。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "service",
+    "name": "薪酬代发与财资权限",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [
+          "data_consent"
+        ],
+        "conditional": [],
+        "id": "FK-R-payroll",
+        "needed_before": [
+          "entity_verified",
+          "account_roles",
+          "payroll_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "员工和代发授权怎样维护，退回处理如何？",
+        "signals": [
+          "hiring",
+          "idle_account"
+        ],
+        "source_ids": [
+          "FK-S-cash",
+          "FK-S-account"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [
+          "entity_verified",
+          "account_roles"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-payroll",
+        "needed_before": [
+          "payroll_verified",
+          "data_consent"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？薪资合同和批准、批次及身份数据最小化、异常或退回机制",
+        "signals": [
+          "v11_hiring_and_payroll"
+        ],
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash",
+          "FK-S-v110-s18"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-fx-hedge",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "trade_verified",
+        "exposure_verified",
+        "risk_authority"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-hedge": [],
+        "FK-R-v110-fx-hedge": []
+      },
+      "rationale": "套保仅针对已核实际敞口和风险授权。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "hedge",
+    "name": "真实外汇敞口管理",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [
+          "risk_authority"
+        ],
+        "conditional": [],
+        "id": "FK-R-hedge",
+        "needed_before": [
+          "entity_verified",
+          "trade_verified",
+          "exposure_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "何时金额和币种确定，哪些可能退款或取消？",
+        "signals": [
+          "fx_exposure"
+        ],
+        "source_ids": [
+          "FK-S-fx"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [
+          "entity_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-fx-hedge",
+        "needed_before": [
+          "exposure_verified",
+          "trade_verified",
+          "risk_authority"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？订单及货币、净收付预测、现有套保、权限和适当性",
+        "signals": [
+          "v11_foreign_currency_exposure"
+        ],
+        "source_ids": [
+          "FK-S-fx",
+          "FK-S-cash",
+          "FK-S-v110-s03"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-tech-insurance",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "insurable_evidence",
+        "insurer_qualified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-insurance-tech": [],
+        "FK-R-v110-tech-insurance": [
+          "credential_current"
+        ]
+      },
+      "rationale": "拟投保主体、风险、机构资质共同核；特定首台套覆盖核目录资格。",
+      "required_if": [],
+      "support": [
+        {
+          "effect": "non_gating",
+          "key": "market_validation"
+        }
+      ]
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "insurance",
+    "name": "科技研发与首台套风险保险协作",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [
+          "insurer_qualified"
+        ],
+        "conditional": [],
+        "id": "FK-R-insurance-tech",
+        "needed_before": [
+          "entity_verified",
+          "insurable_evidence"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "拟转移哪个风险，免责和损失证明如何？",
+        "signals": [
+          "first_set",
+          "pilot_risk"
+        ],
+        "source_ids": [
+          "FK-S-first-set",
+          "FK-S-national-tech"
+        ]
+      },
+      {
+        "blocks": [],
+        "common_added": [
+          "entity_verified"
+        ],
+        "conditional": [],
+        "id": "FK-R-v110-tech-insurance",
+        "needed_before": [
+          "insurer_qualified",
+          "insurable_evidence",
+          "credential_current"
+        ],
+        "path_conditions": [
+          "credential_current"
+        ],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？产品目录或资格、首批应用合同、保单、验收及故障记录",
+        "signals": [
+          "v11_first_equipment_coverage"
+        ],
+        "source_ids": [
+          "FK-S-first-set",
+          "FK-S-national-tech",
+          "FK-S-picc-pilot",
+          "FK-S-v110-s02",
+          "FK-S-v110-s01"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-capital",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "project_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-capital-plan": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "股权资金准备与资本对接",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-capital-plan",
+        "needed_before": [
+          "project_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "实际股权投资、补助或自有资金分别到什么阶段？",
+        "signals": [
+          "round_planned",
+          "no_borrower"
+        ],
+        "source_ids": [
+          "FK-S-sh-venture",
+          "FK-S-national-tech"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-industry",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "project_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-industry-pilot": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "产业场景、试点与链主对接",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-industry-pilot",
+        "needed_before": [
+          "project_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "哪家场景方愿提供数据、签约或验收？",
+        "signals": [
+          "pilot_partner",
+          "proto_rejected"
+        ],
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-industrial"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-validation-clinic",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "project_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-demo-clinic": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "成果转化联诊与复诊",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-demo-clinic",
+        "needed_before": [
+          "project_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "技术、市场和权属哪条最缺材料？",
+        "signals": [
+          "proto_rejected",
+          "validation_gap"
+        ],
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-poc-policy"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-founder-growth",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "project_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-founder-growth": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "创业项目训练与孵化接力",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-founder-growth",
+        "needed_before": [
+          "project_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "哪项验证或组织能力决定下步能否交付？",
+        "signals": [
+          "in_incubator",
+          "first_product"
+        ],
+        "source_ids": [
+          "FK-S-poc-next",
+          "FK-S-sh-investor"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-capital-market",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-listing-service": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "治理及资本市场准备",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-listing-service",
+        "needed_before": [
+          "entity_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "企业治理与可公开财务材料目前做到哪步？",
+        "signals": [
+          "listing_plan",
+          "debt_issuance"
+        ],
+        "source_ids": [
+          "FK-S-sse-star",
+          "FK-S-sse-bond"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-go-global",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "trade_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-going-global": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "出海收付与专业协作",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-going-global",
+        "needed_before": [
+          "entity_verified",
+          "trade_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "收款地、付款人、发票和实际交付由谁承担？",
+        "signals": [
+          "foreign_sales"
+        ],
+        "source_ids": [
+          "FK-S-fx",
+          "FK-S-cash"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-talent-services",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-talent-services": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "企业人才与个人服务协作",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-talent-services",
+        "needed_before": [
+          "entity_verified"
+        ],
+        "path_conditions": [],
+        "role": "兼容经营入口",
+        "route_question": "哪些属于企业授权，哪些由个人自主选择？",
+        "signals": [
+          "hiring"
+        ],
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cmb"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-pilot-platform-build",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "project_ready",
+        "asset_owned",
+        "shared_usage_contract"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-pilot-platform-build": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "科技中试平台建设融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-pilot-platform-build",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "project_ready",
+          "asset_owned",
+          "shared_usage_contract"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？建设手续、租约、服务合同、排期、能耗和安全设施预算",
+        "signals": [
+          "v11_pilot_facility_build"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-sh-pilot-finance",
+          "FK-S-lease"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-incubation-guarantee",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "incubation_verified",
+        "program_open",
+        "guarantor_authority"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-incubation-guarantee": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "在孵企业政府性担保融资（孵化担保贷）",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-incubation-guarantee",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "incubation_verified",
+          "program_open",
+          "guarantor_authority"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？当地经办名录、入孵凭证、担保协议及责任比例、代偿与追偿条款",
+        "signals": [
+          "v11_incubation_guarantee"
+        ],
+        "source_ids": [
+          "FK-S-v110-s09",
+          "FK-S-national-guarantee"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-talent",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "entrepreneur_identity",
+        "verified_budget",
+        "lawful_business_use"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-talent": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "人才团队科创经营融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-talent",
+        "needed_before": [
+          "entrepreneur_identity",
+          "verified_budget",
+          "lawful_business_use"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？人才材料、公司或个体登记、项目控制与用工、个人经营流水授权",
+        "signals": [
+          "v11_talent_entrepreneurship"
+        ],
+        "source_ids": [
+          "FK-S-cmb",
+          "FK-S-lifecycle",
+          "FK-S-v110-s06",
+          "FK-S-v110-s26"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-startup-pre-guarantee",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "personal_eligibility",
+        "sh_eligible",
+        "program_open"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-startup-pre-guarantee": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "创业前创业担保贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-startup-pre-guarantee",
+        "needed_before": [
+          "personal_eligibility",
+          "sh_eligible",
+          "program_open"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？身份及就业资格、创业计划、政策窗口、个人申请授权",
+        "signals": [
+          "v11_pre_startup_policy"
+        ],
+        "source_ids": [
+          "FK-S-v110-s24"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-startup-personal-guarantee",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "personal_eligibility",
+        "operator_registered",
+        "program_open"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-startup-personal-guarantee": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "个人创业担保贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-startup-personal-guarantee",
+        "needed_before": [
+          "personal_eligibility",
+          "operator_registered",
+          "program_open"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？属地登记、经营收入、就业条件及经办核实",
+        "signals": [
+          "v11_personal_startup_policy"
+        ],
+        "source_ids": [
+          "FK-S-v110-s24"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-startup-org-guarantee",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "employment_verified",
+        "program_open"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-startup-org-guarantee": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "创业组织担保贷款",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-startup-org-guarantee",
+        "needed_before": [
+          "borrower",
+          "employment_verified",
+          "program_open"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？组织登记、劳动及就业佐证、借款授权、实际用款证明",
+        "signals": [
+          "v11_organization_startup_policy"
+        ],
+        "source_ids": [
+          "FK-S-v110-s24"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-competition-finance",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "competition_record",
+        "enterprise_activity"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-competition-finance": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "科创赛事专项融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-competition-finance",
+        "needed_before": [
+          "competition_record",
+          "enterprise_activity"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？赛事主办方与名单、授权访谈、交易活动及现金证据",
+        "signals": [
+          "v11_competition_progress"
+        ],
+        "source_ids": [
+          "FK-S-v110-s11"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-opc-business",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "payment_roles",
+        "net_receipts"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-opc-business": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "OPC及轻组织经营融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-opc-business",
+        "needed_before": [
+          "payment_roles",
+          "net_receipts"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？经营主体、订单及客户、对账单、退款和平台扣费、算力合同",
+        "signals": [
+          "v11_opc_trade_signal"
+        ],
+        "source_ids": [
+          "FK-S-v110-s11",
+          "FK-S-v110-s20",
+          "FK-S-v110-s21"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-online-tech-credit",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "data_consent",
+        "tax_trade_trace",
+        "manual_review_path"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-online-tech-credit": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "科创线上信用贷",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-online-tech-credit",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "data_consent",
+          "tax_trade_trace",
+          "manual_review_path"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？授权范围、税务申报与流水、异常规则和复核记录",
+        "signals": [
+          "v11_online_credit_requested"
+        ],
+        "source_ids": [
+          "FK-S-v110-s06",
+          "FK-S-v110-s18",
+          "FK-S-citic-dongguan"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-specialized-sme-credit",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "credential_current",
+        "market_validation",
+        "net_receipts"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-specialized-sme-credit": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "专精特新及高成长企业信用贷",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-specialized-sme-credit",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "credential_current",
+          "market_validation",
+          "net_receipts"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？可核资质及有效期、毛利、第一大客户、回款和技术自主程度",
+        "signals": [
+          "v11_specialized_sme_growth"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s05",
+          "FK-S-v110-s22",
+          "FK-S-szrcb-lending"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-data-guarantee-policy",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "sh_eligible",
+        "program_open",
+        "data_enterprise_eligibility"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-data-guarantee-policy": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "数据企业政策性担保融资（数商类）",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-data-guarantee-policy",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "sh_eligible",
+          "program_open",
+          "data_enterprise_eligibility"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？数据企业资格、现行细则、真实订单及收款",
+        "signals": [
+          "v11_data_enterprise_guarantee"
+        ],
+        "source_ids": [
+          "FK-S-v110-s29"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-equity-trigger-plan",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "equity_paid",
+        "trigger_terms",
+        "cost_stress"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-equity-trigger-plan": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "投贷联动与成长利息组合方案",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-equity-trigger-plan",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "equity_paid",
+          "trigger_terms",
+          "cost_stress"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？实缴文件、可用资金、底层借款协议、书面触发及费用情景",
+        "signals": [
+          "v11_equity_and_interest_structure"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s07",
+          "FK-S-interest-case"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-equity-option-plan",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "equity_paid",
+        "eligible_holder",
+        "exercise_structure"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-equity-option-plan": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "投贷联动与股权选择权组合方案",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-equity-option-plan",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "equity_paid",
+          "eligible_holder",
+          "exercise_structure"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？已实缴、投资条款、权利人、股权表及冲突披露",
+        "signals": [
+          "v11_equity_and_option_structure"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s07",
+          "FK-S-hz-option",
+          "FK-S-warrant-offer"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-continuity-working",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "verified_budget",
+        "renewal_eligibility"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-continuity-working": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "科创企业续贷及循环周转安排",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-continuity-working",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "verified_budget",
+          "renewal_eligibility"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？原合同及履约、近期流水、经营与风险分类、政策范围及重审记录",
+        "signals": [
+          "v11_renewal_due"
+        ],
+        "source_ids": [
+          "FK-S-v110-s29",
+          "FK-S-renewal-notice-v11"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-equity-pledge",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "share_disposable",
+        "ip_registerable"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-equity-pledge": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "股权质押融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-equity-pledge",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "share_disposable",
+          "ip_registerable"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？股东名册、章程、登记、已质押及冻结记录、估值和变现折让",
+        "signals": [
+          "v11_equity_pledge_review"
+        ],
+        "source_ids": [
+          "FK-S-v110-s07",
+          "FK-S-civil",
+          "FK-S-gw-equity-pledge"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-data-ip-pledge",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "data_lawful_origin",
+        "data_disposable",
+        "ip_registerable"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-data-ip-pledge": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "数据知识产权质押融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-data-ip-pledge",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "data_lawful_origin",
+          "data_disposable",
+          "ip_registerable"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？授权链和加工合同、合规审查、产品收益、登记说明及商业敏感性",
+        "signals": [
+          "v11_data_rights_pledge"
+        ],
+        "source_ids": [
+          "FK-S-v110-s25",
+          "FK-S-v110-s26",
+          "FK-S-civil"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-secret-data-combination",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "data_disposable",
+        "secret_controls",
+        "joint_security_review"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-secret-data-combination": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "商业秘密与数据知识产权组合增信",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-secret-data-combination",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "data_disposable",
+          "secret_controls",
+          "joint_security_review"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？权限日志、秘密保护方案、合同、披露授权及组合处置意见",
+        "signals": [
+          "v11_secret_data_structure"
+        ],
+        "source_ids": [
+          "FK-S-v110-s25"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-copyright-software",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "rights_verified",
+        "revenue_right_defined"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-copyright-software": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "版权及软件知识产权金融服务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-copyright-software",
+        "needed_before": [
+          "rights_verified",
+          "revenue_right_defined"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？权利链及授权期限、开源与第三方成分、发行结算、赔偿责任",
+        "signals": [
+          "v11_copyright_finance_review"
+        ],
+        "source_ids": [
+          "FK-S-v110-s27",
+          "FK-S-v110-s26"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-ip-securitization",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "cashflow_pool",
+        "assignable",
+        "market_eligibility"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-ip-securitization": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "capital_advice",
+    "name": "知识产权ABS/ABN融资咨询",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-ip-securitization",
+        "needed_before": [
+          "cashflow_pool",
+          "assignable",
+          "market_eligibility"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？资产池、期限和历史回款、转让有效性、服务及增信安排",
+        "signals": [
+          "v11_ip_cashflow_pool"
+        ],
+        "source_ids": [
+          "FK-S-v110-s26",
+          "FK-S-sse-bond-guide-v11",
+          "FK-S-nafmii-scitech"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-ip-coverage-use-first",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "rights_verified",
+        "trial_contract",
+        "policy_document"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-ip-coverage-use-first": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "知识产权保险及科技成果先用后转服务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-ip-coverage-use-first",
+        "needed_before": [
+          "rights_verified",
+          "trial_contract",
+          "policy_document"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？试用协议、权利和限制、转化条件、保单及赔付范围",
+        "signals": [
+          "v11_ip_trial_and_insurance"
+        ],
+        "source_ids": [
+          "FK-S-v110-s26",
+          "FK-S-v110-s27",
+          "FK-S-sh-tech-insurance-report"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-compute-infra",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "asset_owned",
+        "project_ready",
+        "capacity_committed"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-compute-infra": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "智算设施建设及设备融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-compute-infra",
+        "needed_before": [
+          "asset_owned",
+          "project_ready",
+          "capacity_committed"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？设备权属、施工及能源条件、验收、算力订单或有据租约",
+        "signals": [
+          "v11_compute_facility"
+        ],
+        "source_ids": [
+          "FK-S-v110-s12",
+          "FK-S-v110-s03"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-model-rd-plan",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "rd_plan",
+        "validation_plan",
+        "data_lawful_origin"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-model-rd-plan": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "AI模型研发资金方案",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-model-rd-plan",
+        "needed_before": [
+          "rd_plan",
+          "validation_plan",
+          "data_lawful_origin"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？训练预算、数据权限、迭代及评测记录、潜在交付到可核订单",
+        "signals": [
+          "v11_model_iteration"
+        ],
+        "source_ids": [
+          "FK-S-v110-s12",
+          "FK-S-v110-s03"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-wafer-prepay",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "foundry_slot",
+        "goods_order",
+        "deposit_controls"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-wafer-prepay": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "晶圆产能预付款融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-wafer-prepay",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "foundry_slot",
+          "goods_order",
+          "deposit_controls"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？产能分期、可退/不可退、订单、验收、历史良率及现金",
+        "signals": [
+          "v11_wafer_slot_deposit"
+        ],
+        "source_ids": [
+          "FK-S-v110-s13",
+          "FK-S-chip",
+          "FK-S-shrcb-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-gas-station-plan",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "long_supply_contract",
+        "project_ready",
+        "permit_scope"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-gas-station-plan": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "半导体特种气体设施及运营融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-gas-station-plan",
+        "needed_before": [
+          "long_supply_contract",
+          "project_ready",
+          "permit_scope"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？厂区使用权、安全许可、供气协议、保供责任、设备及最低采购",
+        "signals": [
+          "v11_gas_supply_project"
+        ],
+        "source_ids": [
+          "FK-S-v110-s14"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-pipeline-pledge",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "underlying_rights",
+        "data_disposable",
+        "ip_registerable"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-pipeline-pledge": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "生物医药研发管线质押融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-pipeline-pledge",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "underlying_rights",
+          "data_disposable",
+          "ip_registerable"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？权利资产清单、专利和许可、处置法律意见、真实支付人及限制",
+        "signals": [
+          "v11_pipeline_asset_proposed"
+        ],
+        "source_ids": [
+          "FK-S-v110-s18"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-license-out",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "license_verified",
+        "payment_structure",
+        "export_route"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-license-out": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "生物医药许可转出融资（License-out）",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-license-out",
+        "needed_before": [
+          "license_verified",
+          "payment_structure",
+          "export_route"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？授权地域及阶段、买方、合同、首付款回单、里程碑达成及币种",
+        "signals": [
+          "v11_license_out_deal"
+        ],
+        "source_ids": [
+          "FK-S-v110-s17",
+          "FK-S-license",
+          "FK-S-fx",
+          "FK-S-shrcb-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-license-in",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "license_verified",
+        "payment_structure",
+        "commercial_path"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-license-in": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "生物医药许可引进融资（License-in）",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-license-in",
+        "needed_before": [
+          "license_verified",
+          "payment_structure",
+          "commercial_path"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？许可合同、交割、监管及销售计划、已用自筹与独立还款",
+        "signals": [
+          "v11_license_in_deal"
+        ],
+        "source_ids": [
+          "FK-S-v110-s17",
+          "FK-S-license",
+          "FK-S-fx"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-license-newco",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "rights_verified",
+        "corporate_structure"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-license-newco": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "生物医药NewCo交易金融服务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-license-newco",
+        "needed_before": [
+          "entity_verified",
+          "rights_verified",
+          "corporate_structure"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？设立和出资、各方股权及协议、许可与地域、资金用途和主体授权",
+        "signals": [
+          "v11_license_newco_deal"
+        ],
+        "source_ids": [
+          "FK-S-v110-s17",
+          "FK-S-license",
+          "FK-S-fx"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-autonomous-driving",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "sector_milestone",
+        "commercial_path"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-autonomous-driving": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "智能驾驶产业融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-autonomous-driving",
+        "needed_before": [
+          "sector_milestone",
+          "commercial_path"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？定点和验证记录、合格样件、采购、产线及回款",
+        "signals": [
+          "v11_vehicle_design_win"
+        ],
+        "source_ids": [
+          "FK-S-v110-s15"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-commercial-space",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "permit_scope",
+        "sector_milestone",
+        "payment_structure"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-commercial-space": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "商业航天及空间装备产业融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-commercial-space",
+        "needed_before": [
+          "permit_scope",
+          "sector_milestone",
+          "payment_structure"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？业务许可、商务合同、交付或服务验收、保险除外与付款责任",
+        "signals": [
+          "v11_commercial_space_contract"
+        ],
+        "source_ids": [
+          "FK-S-v110-s16"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-robotics-industrialization",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "sector_milestone",
+        "commercial_path"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-robotics-industrialization": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "机器人研发、样机及量产融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-robotics-industrialization",
+        "needed_before": [
+          "sector_milestone",
+          "commercial_path"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？BOM、样机测验、客户产线兼容、合同验收及现场维护责任",
+        "signals": [
+          "v11_robot_sample_acceptance"
+        ],
+        "source_ids": [
+          "FK-S-v110-s11",
+          "FK-S-v110-s12",
+          "FK-S-v110-s01",
+          "FK-S-industrial"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-materials-pilot-scale",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "project_ready",
+        "sector_milestone",
+        "permit_scope"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-materials-pilot-scale": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "新能源/新材料中试与扩产融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-materials-pilot-scale",
+        "needed_before": [
+          "project_ready",
+          "sector_milestone",
+          "permit_scope"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？中试报告、采购/承购、环评、设备及能耗数据",
+        "signals": [
+          "v11_pilot_scaleup"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s01",
+          "FK-S-v110-s05",
+          "FK-S-industrial",
+          "FK-S-sh-pilot-finance"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-service-project-working",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "service_order",
+        "verified_budget",
+        "pre_delivery"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-service-project-working": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "服务项目交付垫资融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-service-project-working",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "service_order",
+          "verified_budget",
+          "pre_delivery"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？生效合同、工作单、客户验收责任、工时及供应商及预付",
+        "signals": [
+          "v11_service_mobilization"
+        ],
+        "source_ids": [
+          "FK-S-v110-s21"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-buyer-payable",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "buyer_contract",
+        "payment_roles",
+        "verified_budget"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-buyer-payable": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "loan",
+    "name": "供应链买方采购融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-buyer-payable",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "buyer_contract",
+          "payment_roles",
+          "verified_budget"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？采购合同、供应商核验、收货与付款、买方流入",
+        "signals": [
+          "v11_buyer_procurement"
+        ],
+        "source_ids": [
+          "FK-S-chain-policy",
+          "FK-S-industrial",
+          "FK-S-v110-s04",
+          "FK-S-abc-trade-v11"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-inventory-warehouse",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "inventory_title",
+        "warehouse_control"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-inventory-warehouse": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "存货/仓单质押融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-inventory-warehouse",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "inventory_title",
+          "warehouse_control"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？发票、库位和第三方监管、盘点及价格变动、仓单真实性及登记",
+        "signals": [
+          "v11_stock_collateral"
+        ],
+        "source_ids": [
+          "FK-S-v110-s01",
+          "FK-S-v110-s02",
+          "FK-S-ccb-inventory",
+          "FK-S-icbc-warehouse",
+          "FK-S-civil"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-bank-acceptance",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "trade_verified",
+        "acceptance_funds",
+        "due_funding"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-bank-acceptance": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "credit_commitment",
+    "name": "银行承兑汇票业务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-bank-acceptance",
+        "needed_before": [
+          "trade_verified",
+          "acceptance_funds",
+          "due_funding"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？基础合同、出票承兑信息、保证金、到期还款、权利链",
+        "signals": [
+          "v11_acceptance_requested"
+        ],
+        "source_ids": [
+          "FK-S-v110-s04",
+          "FK-S-bill-rules-v11"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-commercial-bill-discount",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "bill_authentic",
+        "bill_rights_chain",
+        "trade_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-commercial-bill-discount": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "商业汇票贴现及供应链票据融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-commercial-bill-discount",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "bill_authentic",
+          "bill_rights_chain",
+          "trade_verified"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？票面及电子平台信息、背书链、承兑人、贸易与到期安排",
+        "signals": [
+          "v11_bill_discount_request"
+        ],
+        "source_ids": [
+          "FK-S-v110-s04",
+          "FK-S-bill-rules-v11",
+          "FK-S-chain-policy"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-bid-bond",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "bond_text",
+        "tender_obligation"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-bid-bond": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "credit_commitment",
+    "name": "投标保函",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-bid-bond",
+        "needed_before": [
+          "bond_text",
+          "tender_obligation"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？招标文件、投标人授权、保函文本及到期",
+        "signals": [
+          "v11_tender_guarantee"
+        ],
+        "source_ids": [
+          "FK-S-bond"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-advance-payment-bond",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "bond_text",
+        "advance_payment_terms"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-advance-payment-bond": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "credit_commitment",
+    "name": "预付款保函",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-advance-payment-bond",
+        "needed_before": [
+          "bond_text",
+          "advance_payment_terms"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？实际预付款、核销节点、索赔条件、受益人及反担保",
+        "signals": [
+          "v11_advance_payment_guarantee"
+        ],
+        "source_ids": [
+          "FK-S-bond"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-listing-prep-plan",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "entity_verified",
+        "mandate_scope"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-listing-prep-plan": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "科技企业上市筹备金融服务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-listing-prep-plan",
+        "needed_before": [
+          "entity_verified",
+          "mandate_scope"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？登记、授权、股权图、审计财务、上市地意向及合规顾问",
+        "signals": [
+          "v11_listing_preparation"
+        ],
+        "source_ids": [
+          "FK-S-v110-s05",
+          "FK-S-v110-s22",
+          "FK-S-v110-s18",
+          "FK-S-sse-star",
+          "FK-S-nbcb-adviser"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-vc-science-bond",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "venture_issuer",
+        "market_eligibility",
+        "bond_use",
+        "repayment"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-vc-science-bond": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "capital_advice",
+    "name": "股权投资机构科技创新债券服务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-vc-science-bond",
+        "needed_before": [
+          "venture_issuer",
+          "market_eligibility",
+          "bond_use",
+          "repayment"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？发行方资格、管理和基金架构、用途台账、资产流动性",
+        "signals": [
+          "v11_venture_bond_issue"
+        ],
+        "source_ids": [
+          "FK-S-v110-s28",
+          "FK-S-nafmii-scitech",
+          "FK-S-sse-underwriter-scitech"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-bond-support-underwrite",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "market_eligibility",
+        "handler_qualified",
+        "mandate_scope"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-bond-support-underwrite": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "capital_advice",
+    "name": "科创债信用增进与承销协作",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-bond-support-underwrite",
+        "needed_before": [
+          "market_eligibility",
+          "handler_qualified",
+          "mandate_scope"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？委托、牌照、增进或风险分担合同、发行文件和实际责任",
+        "signals": [
+          "v11_bond_external_support"
+        ],
+        "source_ids": [
+          "FK-S-v110-s28",
+          "FK-S-nafmii-scitech",
+          "FK-S-szse-scitech",
+          "FK-S-sse-underwriter-scitech"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-treasury-mna",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "payment_roles",
+        "treasury_scope",
+        "mandate_scope"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-treasury-mna": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [
+      "evidence_review"
+    ],
+    "mechanism": "advice",
+    "name": "并购交割与投后财资服务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-treasury-mna",
+        "needed_before": [
+          "payment_roles",
+          "treasury_scope",
+          "mandate_scope"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？交割条件、资金方、授权签字、股权变更和退款路径",
+        "signals": [
+          "v11_deal_closing_account"
+        ],
+        "source_ids": [
+          "FK-S-ma",
+          "FK-S-cash",
+          "FK-S-industrial",
+          "FK-S-v110-s03"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-fundraising-settlement",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "equity_paid",
+        "account_roles",
+        "fund_controls"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-fundraising-settlement": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "募集资金账户及融资款结算服务",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-fundraising-settlement",
+        "needed_before": [
+          "equity_paid",
+          "account_roles",
+          "fund_controls"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？投资协议、银行入账和户名、用途限制、董事授权",
+        "signals": [
+          "v11_fundraising_credit"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s20"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-export-receivable",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "trade_verified",
+        "receivable",
+        "export_route"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-export-receivable": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "出口贸易融资及出口应收融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-export-receivable",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "trade_verified",
+          "receivable",
+          "export_route"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？贸易合同、装运/服务验收、境外买方、回款账户和保险单",
+        "signals": [
+          "v11_export_goods_receivable"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-boc-export-factoring",
+          "FK-S-fx"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-import-lc-equipment",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "trade_verified",
+        "lc_documents",
+        "capex_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-import-lc-equipment": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "credit_commitment",
+    "name": "跨境信用证与进口设备融资",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-import-lc-equipment",
+        "needed_before": [
+          "trade_verified",
+          "lc_documents",
+          "capex_verified"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？进口合同、货权与交付、单据清单、币种、安装及资本安排",
+        "signals": [
+          "v11_import_equipment_terms"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-boc-import-lc",
+          "FK-S-fx"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-tech-global-plan",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "export_route",
+        "mandate_scope",
+        "enterprise_activity"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-tech-global-plan": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "advice",
+    "name": "科技出海综合金融服务方案",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-tech-global-plan",
+        "needed_before": [
+          "export_route",
+          "mandate_scope",
+          "enterprise_activity"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？贸易、目标地、设立及资本路径、付款与持有主体、税务和数据权限",
+        "signals": [
+          "v11_overseas_market_entry"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-fx",
+          "FK-S-nbcb-adviser"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-rd-insurance",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "insurer_qualified",
+        "insurable_evidence",
+        "policy_document"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-rd-insurance": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "insurance",
+    "name": "科技研发保险",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-rd-insurance",
+        "needed_before": [
+          "insurer_qualified",
+          "insurable_evidence",
+          "policy_document"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？工作包、失败定义、责任、预算、报案时限和除外清单",
+        "signals": [
+          "v11_rd_insurance_request"
+        ],
+        "source_ids": [
+          "FK-S-v110-s02",
+          "FK-S-picc-pilot",
+          "FK-S-sh-tech-insurance-report"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-cyber-insurance",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "insurer_qualified",
+        "policy_document",
+        "insurable_evidence"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-cyber-insurance": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "insurance",
+    "name": "科技企业网络安全及知识产权保险",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-cyber-insurance",
+        "needed_before": [
+          "insurer_qualified",
+          "policy_document",
+          "insurable_evidence"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？资产和权限、保单触发、事件记录、恢复成本、法务判断",
+        "signals": [
+          "v11_risk_coverage_requested"
+        ],
+        "source_ids": [
+          "FK-S-v110-s02",
+          "FK-S-v110-s26",
+          "FK-S-sh-tech-insurance-report"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-tech-assignment",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "rights_verified",
+        "tech_contract",
+        "assignment_closed"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-tech-assignment": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "技术转让受让方融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-tech-assignment",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "tech_contract",
+          "assignment_closed"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？转让合同、权利登记、交割清单、实价及实施能力",
+        "signals": [
+          "v11_technology_assignment"
+        ],
+        "source_ids": [
+          "FK-S-v110-s27",
+          "FK-S-v110-s10"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-tech-licensing-buyer",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "rights_verified",
+        "tech_contract",
+        "commercial_path"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-tech-licensing-buyer": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "技术许可取得方融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-tech-licensing-buyer",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "rights_verified",
+          "tech_contract",
+          "commercial_path"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？许可及限制、终止与续约、继续研发支出及可核现金",
+        "signals": [
+          "v11_technology_license_purchase"
+        ],
+        "source_ids": [
+          "FK-S-v110-s27",
+          "FK-S-v110-s10"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-validation-platform-build",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "asset_owned",
+        "project_ready",
+        "shared_usage_contract"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-validation-platform-build": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "验证平台建设融资",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-validation-platform-build",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "asset_owned",
+          "project_ready",
+          "shared_usage_contract"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？设施及权属、场地、建设手续、共享计划、设备验收",
+        "signals": [
+          "v11_validation_platform_build"
+        ],
+        "source_ids": [
+          "FK-S-v110-s03",
+          "FK-S-v110-s06"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-supply-chain-bill",
+    "gate": {
+      "block_when_true": [
+        "no_funding_gap"
+      ],
+      "common": [
+        "borrower",
+        "repayment",
+        "bill_authentic",
+        "bill_rights_chain",
+        "chain_party"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-supply-chain-bill": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "loan",
+    "name": "供应链票据贴现变体",
+    "routes": [
+      {
+        "blocks": [
+          "no_funding_gap"
+        ],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-supply-chain-bill",
+        "needed_before": [
+          "borrower",
+          "repayment",
+          "bill_authentic",
+          "bill_rights_chain",
+          "chain_party"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？交易及出票、承兑、电子凭证、背书与付款人",
+        "signals": [
+          "v11_supply_chain_bill_received"
+        ],
+        "source_ids": [
+          "FK-S-v110-s04",
+          "FK-S-bill-rules-v11",
+          "FK-S-chain-policy"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-P-ip-insurance",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "insurer_qualified",
+        "policy_document",
+        "rights_verified"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-ip-insurance": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "insurance",
+    "name": "知识产权专项保险咨询",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-ip-insurance",
+        "needed_before": [
+          "insurer_qualified",
+          "policy_document",
+          "rights_verified"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "此次交易谁承担义务，是否已核实以下材料？权利证书、保障地区、保单、侵权通知、开支与责任",
+        "signals": [
+          "v11_ip_insurance_request"
+        ],
+        "source_ids": [
+          "FK-S-v110-s02",
+          "FK-S-v110-s26",
+          "FK-S-sh-tech-insurance-report"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-community",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "data_consent",
+        "enterprise_activity"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-service-community": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "开放社区走访与孵化诊断",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-service-community",
+        "needed_before": [
+          "data_consent",
+          "enterprise_activity"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "有公开可核的创业载体或活动入口。",
+        "signals": [
+          "v11_community_event"
+        ],
+        "source_ids": [
+          "FK-S-incubation",
+          "FK-S-lifecycle"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-policy",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "program_open",
+        "local_policy_fit"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-service-policy": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "政策筛选与担保渠道核对",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-service-policy",
+        "needed_before": [
+          "program_open",
+          "local_policy_fit"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "企业提出补助、贴息、担保或创新评价需求。",
+        "signals": [
+          "v11_policy_need"
+        ],
+        "source_ids": [
+          "FK-S-guarantee",
+          "FK-S-national-guarantee",
+          "FK-S-lifecycle",
+          "FK-S-poc"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-treasury",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "account_roles",
+        "mandate_scope"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-service-treasury": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "财资诊断与回款证据整理",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-service-treasury",
+        "needed_before": [
+          "account_roles",
+          "mandate_scope"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "需要整理收支、回款或融资证据。",
+        "signals": [
+          "v11_cash_reconciliation_gap"
+        ],
+        "source_ids": [
+          "FK-S-account",
+          "FK-S-cash",
+          "FK-S-factor",
+          "FK-S-working",
+          "FK-S-fx"
+        ]
+      }
+    ]
+  },
+  {
+    "candidate": "FK-N-ip",
+    "gate": {
+      "block_when_true": [],
+      "common": [
+        "data_consent",
+        "mandate_scope"
+      ],
+      "context_evidence_equivalences": {},
+      "path_requirements": {
+        "FK-R-v110-service-ip": []
+      },
+      "rationale": "单路径按卡片固有机制执行全部既有必要条件，条件事件和阻断键单独核实。",
+      "required_if": [],
+      "support": []
+    },
+    "manual_keys": [],
+    "mechanism": "service",
+    "name": "知识产权权属与价值核对",
+    "routes": [
+      {
+        "blocks": [],
+        "common_added": [],
+        "conditional": [],
+        "id": "FK-R-v110-service-ip",
+        "needed_before": [
+          "data_consent",
+          "mandate_scope"
+        ],
+        "path_conditions": [],
+        "role": "现代专用路径",
+        "route_question": "存在技术许可、成果处置或知识产权增信。",
+        "signals": [
+          "v11_ip_rights_unclear"
+        ],
+        "source_ids": [
+          "FK-S-civil",
+          "FK-S-ip",
+          "FK-S-university-reform"
+        ]
+      }
+    ]
+  }
+]

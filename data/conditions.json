@@ -1,0 +1,2498 @@
+{
+  "keys": {
+    "acceptance_funds": {
+      "definition": "承兑申请人已核保证金及其他到期备款安排",
+      "roles": {
+        "common": [
+          "FK-R-v110-bank-acceptance"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-bank-acceptance"
+      ]
+    },
+    "account_roles": {
+      "definition": "开户、收款、控制和实际授权主体可互证",
+      "roles": {
+        "common": [
+          "FK-R-account",
+          "FK-R-cash",
+          "FK-R-cross",
+          "FK-R-payroll",
+          "FK-R-settlement",
+          "FK-R-v110-account",
+          "FK-R-v110-cash",
+          "FK-R-v110-cross",
+          "FK-R-v110-fundraising-settlement",
+          "FK-R-v110-payroll",
+          "FK-R-v110-service-treasury",
+          "FK-R-v110-settlement"
+        ]
+      },
+      "rules": [
+        "FK-R-account",
+        "FK-R-cash",
+        "FK-R-cross",
+        "FK-R-payroll",
+        "FK-R-settlement",
+        "FK-R-v110-account",
+        "FK-R-v110-cash",
+        "FK-R-v110-cross",
+        "FK-R-v110-fundraising-settlement",
+        "FK-R-v110-payroll",
+        "FK-R-v110-service-treasury",
+        "FK-R-v110-settlement"
+      ]
+    },
+    "acquisition_form": {
+      "definition": "控制型、参股型或资产并购形式可查",
+      "roles": {
+        "common": [
+          "FK-R-ma",
+          "FK-R-v110-ma"
+        ]
+      },
+      "rules": [
+        "FK-R-ma",
+        "FK-R-v110-ma"
+      ]
+    },
+    "advance_payment_terms": {
+      "definition": "合同列明预付款金额、核销、返还和保证",
+      "roles": {
+        "common": [
+          "FK-R-v110-advance-payment-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-advance-payment-bond"
+      ]
+    },
+    "asset_identifiable": {
+      "definition": "特定资产可独立识别和核验",
+      "roles": {
+        "common": [
+          "FK-R-lease",
+          "FK-R-v110-lease-direct"
+        ]
+      },
+      "rules": [
+        "FK-R-lease",
+        "FK-R-v110-lease-direct"
+      ]
+    },
+    "asset_owned": {
+      "definition": "在该项目的对价和产权路径可查",
+      "roles": {
+        "common": [
+          "FK-R-fixed",
+          "FK-R-lease-back",
+          "FK-R-rd-fixed",
+          "FK-R-v110-compute-infra",
+          "FK-R-v110-fixed",
+          "FK-R-v110-lease-back",
+          "FK-R-v110-pilot-platform-build",
+          "FK-R-v110-rd-fixed",
+          "FK-R-v110-validation-platform-build"
+        ]
+      },
+      "rules": [
+        "FK-R-fixed",
+        "FK-R-lease-back",
+        "FK-R-rd-fixed",
+        "FK-R-v110-compute-infra",
+        "FK-R-v110-fixed",
+        "FK-R-v110-lease-back",
+        "FK-R-v110-pilot-platform-build",
+        "FK-R-v110-rd-fixed",
+        "FK-R-v110-validation-platform-build"
+      ]
+    },
+    "assignable": {
+      "definition": "合同、规则和权利状态允许转让或处分",
+      "roles": {
+        "common": [
+          "FK-R-chain",
+          "FK-R-factor",
+          "FK-R-ip",
+          "FK-R-lease-back",
+          "FK-R-license-income",
+          "FK-R-v110-chain",
+          "FK-R-v110-factor",
+          "FK-R-v110-ip",
+          "FK-R-v110-ip-securitization",
+          "FK-R-v110-lease-back",
+          "FK-R-v110-license-income"
+        ]
+      },
+      "rules": [
+        "FK-R-chain",
+        "FK-R-factor",
+        "FK-R-ip",
+        "FK-R-lease-back",
+        "FK-R-license-income",
+        "FK-R-v110-chain",
+        "FK-R-v110-factor",
+        "FK-R-v110-ip",
+        "FK-R-v110-ip-securitization",
+        "FK-R-v110-lease-back",
+        "FK-R-v110-license-income"
+      ]
+    },
+    "assignment_closed": {
+      "definition": "权利交割及依法需有的变更登记可查",
+      "roles": {
+        "common": [
+          "FK-R-v110-tech-assignment"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-tech-assignment"
+      ]
+    },
+    "bill_authentic": {
+      "definition": "票据真实性、出票及承兑状态可核",
+      "roles": {
+        "common": [
+          "FK-R-v110-commercial-bill-discount",
+          "FK-R-v110-supply-chain-bill"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-commercial-bill-discount",
+        "FK-R-v110-supply-chain-bill"
+      ]
+    },
+    "bill_rights_chain": {
+      "definition": "电子系统的背书链、持票人及权利无冲突",
+      "roles": {
+        "common": [
+          "FK-R-v110-commercial-bill-discount",
+          "FK-R-v110-supply-chain-bill"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-commercial-bill-discount",
+        "FK-R-v110-supply-chain-bill"
+      ]
+    },
+    "bond_eligibility": {
+      "definition": "主体符合该发行市场适用规则和基本资格",
+      "roles": {
+        "common": [
+          "FK-R-bond-market",
+          "FK-R-v110-sci-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-bond-market",
+        "FK-R-v110-sci-bond"
+      ]
+    },
+    "bond_market": {
+      "definition": "拟用的交易所或银行间市场和品种已核实",
+      "roles": {
+        "common": [
+          "FK-R-bond-market",
+          "FK-R-v110-sci-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-bond-market",
+        "FK-R-v110-sci-bond"
+      ]
+    },
+    "bond_text": {
+      "definition": "保函义务、受益方、时点和索赔文本可核",
+      "roles": {
+        "common": [
+          "FK-R-bond",
+          "FK-R-v110-advance-payment-bond",
+          "FK-R-v110-bid-bond",
+          "FK-R-v110-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-bond",
+        "FK-R-v110-advance-payment-bond",
+        "FK-R-v110-bid-bond",
+        "FK-R-v110-bond"
+      ]
+    },
+    "bond_use": {
+      "definition": "募集资金用途、项目和使用主体已核实",
+      "roles": {
+        "common": [
+          "FK-R-bond-market",
+          "FK-R-v110-sci-bond",
+          "FK-R-v110-vc-science-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-bond-market",
+        "FK-R-v110-sci-bond",
+        "FK-R-v110-vc-science-bond"
+      ]
+    },
+    "bond_use_mna": {
+      "definition": "经核募集资金拟用于并购交易",
+      "roles": {
+        "conditional": [
+          "FK-R-bond-market",
+          "FK-R-v110-sci-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-bond-market",
+        "FK-R-v110-sci-bond"
+      ]
+    },
+    "borrower": {
+      "definition": "主体成立、有合法借款资格并可独立承担债务",
+      "roles": {
+        "common": [
+          "FK-R-chain",
+          "FK-R-chip",
+          "FK-R-clinical",
+          "FK-R-compute",
+          "FK-R-conversion",
+          "FK-R-conversion-platform",
+          "FK-R-credit",
+          "FK-R-equity-debt",
+          "FK-R-factor",
+          "FK-R-fixed",
+          "FK-R-guarantee",
+          "FK-R-incubation",
+          "FK-R-incubator-ops",
+          "FK-R-insurance",
+          "FK-R-ip",
+          "FK-R-license-income",
+          "FK-R-ma",
+          "FK-R-order",
+          "FK-R-proof",
+          "FK-R-proof-platform",
+          "FK-R-rd-fixed",
+          "FK-R-rd-working",
+          "FK-R-research",
+          "FK-R-score",
+          "FK-R-step-interest",
+          "FK-R-tech-license",
+          "FK-R-v110-buyer-payable",
+          "FK-R-v110-chain",
+          "FK-R-v110-chip",
+          "FK-R-v110-clinical",
+          "FK-R-v110-commercial-bill-discount",
+          "FK-R-v110-compute",
+          "FK-R-v110-continuity-working",
+          "FK-R-v110-conversion",
+          "FK-R-v110-conversion-platform",
+          "FK-R-v110-credit",
+          "FK-R-v110-data-guarantee-policy",
+          "FK-R-v110-data-ip-pledge",
+          "FK-R-v110-equity-debt",
+          "FK-R-v110-equity-option-plan",
+          "FK-R-v110-equity-pledge",
+          "FK-R-v110-equity-trigger-plan",
+          "FK-R-v110-export-receivable",
+          "FK-R-v110-factor",
+          "FK-R-v110-fixed",
+          "FK-R-v110-guarantee",
+          "FK-R-v110-incubation",
+          "FK-R-v110-incubation-guarantee",
+          "FK-R-v110-incubator-ops",
+          "FK-R-v110-insurance",
+          "FK-R-v110-inventory-warehouse",
+          "FK-R-v110-ip",
+          "FK-R-v110-license-income",
+          "FK-R-v110-ma",
+          "FK-R-v110-online-tech-credit",
+          "FK-R-v110-order",
+          "FK-R-v110-pilot-platform-build",
+          "FK-R-v110-pipeline-pledge",
+          "FK-R-v110-proof",
+          "FK-R-v110-proof-platform",
+          "FK-R-v110-rd-fixed",
+          "FK-R-v110-rd-working",
+          "FK-R-v110-research",
+          "FK-R-v110-score-credit",
+          "FK-R-v110-secret-data-combination",
+          "FK-R-v110-service-project-working",
+          "FK-R-v110-specialized-sme-credit",
+          "FK-R-v110-startup-org-guarantee",
+          "FK-R-v110-step-interest",
+          "FK-R-v110-supply-chain-bill",
+          "FK-R-v110-tech-assignment",
+          "FK-R-v110-tech-license",
+          "FK-R-v110-tech-licensing-buyer",
+          "FK-R-v110-validation-platform-build",
+          "FK-R-v110-wafer-prepay",
+          "FK-R-v110-warrant",
+          "FK-R-v110-working",
+          "FK-R-warrant",
+          "FK-R-working",
+          "FK-R-working-project"
+        ],
+        "path": [
+          "FK-R-bond",
+          "FK-R-v110-buyback",
+          "FK-R-v110-employee-equity"
+        ]
+      },
+      "rules": [
+        "FK-R-bond",
+        "FK-R-chain",
+        "FK-R-chip",
+        "FK-R-clinical",
+        "FK-R-compute",
+        "FK-R-conversion",
+        "FK-R-conversion-platform",
+        "FK-R-credit",
+        "FK-R-equity-debt",
+        "FK-R-factor",
+        "FK-R-fixed",
+        "FK-R-guarantee",
+        "FK-R-incubation",
+        "FK-R-incubator-ops",
+        "FK-R-insurance",
+        "FK-R-ip",
+        "FK-R-license-income",
+        "FK-R-ma",
+        "FK-R-order",
+        "FK-R-proof",
+        "FK-R-proof-platform",
+        "FK-R-rd-fixed",
+        "FK-R-rd-working",
+        "FK-R-research",
+        "FK-R-score",
+        "FK-R-step-interest",
+        "FK-R-tech-license",
+        "FK-R-v110-buyback",
+        "FK-R-v110-buyer-payable",
+        "FK-R-v110-chain",
+        "FK-R-v110-chip",
+        "FK-R-v110-clinical",
+        "FK-R-v110-commercial-bill-discount",
+        "FK-R-v110-compute",
+        "FK-R-v110-continuity-working",
+        "FK-R-v110-conversion",
+        "FK-R-v110-conversion-platform",
+        "FK-R-v110-credit",
+        "FK-R-v110-data-guarantee-policy",
+        "FK-R-v110-data-ip-pledge",
+        "FK-R-v110-employee-equity",
+        "FK-R-v110-equity-debt",
+        "FK-R-v110-equity-option-plan",
+        "FK-R-v110-equity-pledge",
+        "FK-R-v110-equity-trigger-plan",
+        "FK-R-v110-export-receivable",
+        "FK-R-v110-factor",
+        "FK-R-v110-fixed",
+        "FK-R-v110-guarantee",
+        "FK-R-v110-incubation",
+        "FK-R-v110-incubation-guarantee",
+        "FK-R-v110-incubator-ops",
+        "FK-R-v110-insurance",
+        "FK-R-v110-inventory-warehouse",
+        "FK-R-v110-ip",
+        "FK-R-v110-license-income",
+        "FK-R-v110-ma",
+        "FK-R-v110-online-tech-credit",
+        "FK-R-v110-order",
+        "FK-R-v110-pilot-platform-build",
+        "FK-R-v110-pipeline-pledge",
+        "FK-R-v110-proof",
+        "FK-R-v110-proof-platform",
+        "FK-R-v110-rd-fixed",
+        "FK-R-v110-rd-working",
+        "FK-R-v110-research",
+        "FK-R-v110-score-credit",
+        "FK-R-v110-secret-data-combination",
+        "FK-R-v110-service-project-working",
+        "FK-R-v110-specialized-sme-credit",
+        "FK-R-v110-startup-org-guarantee",
+        "FK-R-v110-step-interest",
+        "FK-R-v110-supply-chain-bill",
+        "FK-R-v110-tech-assignment",
+        "FK-R-v110-tech-license",
+        "FK-R-v110-tech-licensing-buyer",
+        "FK-R-v110-validation-platform-build",
+        "FK-R-v110-wafer-prepay",
+        "FK-R-v110-warrant",
+        "FK-R-v110-working",
+        "FK-R-warrant",
+        "FK-R-working",
+        "FK-R-working-project"
+      ]
+    },
+    "buyer_contract": {
+      "definition": "该笔实际采购合同已核生效及买方义务",
+      "roles": {
+        "common": [
+          "FK-R-v110-buyer-payable"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-buyer-payable"
+      ]
+    },
+    "capacity_committed": {
+      "definition": "有效租用或购入合同对应特定产能",
+      "roles": {
+        "common": [
+          "FK-R-v110-compute-infra"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-compute-infra"
+      ]
+    },
+    "capex_verified": {
+      "definition": "支出属于真实固定资产项目且预算可核",
+      "roles": {
+        "common": [
+          "FK-R-fixed",
+          "FK-R-rd-fixed",
+          "FK-R-v110-fixed",
+          "FK-R-v110-import-lc-equipment",
+          "FK-R-v110-rd-fixed"
+        ]
+      },
+      "rules": [
+        "FK-R-fixed",
+        "FK-R-rd-fixed",
+        "FK-R-v110-fixed",
+        "FK-R-v110-import-lc-equipment",
+        "FK-R-v110-rd-fixed"
+      ]
+    },
+    "cashflow_pool": {
+      "definition": "基础资产池和归集现金流可穿透验证",
+      "roles": {
+        "common": [
+          "FK-R-v110-ip-securitization"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-ip-securitization"
+      ]
+    },
+    "chain_party": {
+      "definition": "链主身份、确认及实际付款责任可核",
+      "roles": {
+        "common": [
+          "FK-R-chain",
+          "FK-R-v110-chain",
+          "FK-R-v110-supply-chain-bill"
+        ]
+      },
+      "rules": [
+        "FK-R-chain",
+        "FK-R-v110-chain",
+        "FK-R-v110-supply-chain-bill"
+      ]
+    },
+    "clinical_contract": {
+      "definition": "试验及第三方服务合同及付款节点可核",
+      "roles": {
+        "path": [
+          "FK-R-v110-clinical"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-clinical"
+      ]
+    },
+    "commercial_path": {
+      "definition": "明确市场验证和可行产业化及交付安排",
+      "roles": {
+        "common": [
+          "FK-R-v110-autonomous-driving",
+          "FK-R-v110-license-in",
+          "FK-R-v110-robotics-industrialization",
+          "FK-R-v110-tech-licensing-buyer"
+        ],
+        "path": [
+          "FK-R-v110-conversion",
+          "FK-R-v110-tech-license"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-autonomous-driving",
+        "FK-R-v110-conversion",
+        "FK-R-v110-license-in",
+        "FK-R-v110-robotics-industrialization",
+        "FK-R-v110-tech-license",
+        "FK-R-v110-tech-licensing-buyer"
+      ]
+    },
+    "competition_record": {
+      "definition": "赛事参加或获奖、时间与组别可核",
+      "roles": {
+        "common": [
+          "FK-R-v110-competition-finance"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-competition-finance"
+      ]
+    },
+    "compute_contract": {
+      "definition": "实际算力采购合同、计费及使用归属可核",
+      "roles": {
+        "common": [
+          "FK-R-compute",
+          "FK-R-v110-compute"
+        ]
+      },
+      "rules": [
+        "FK-R-compute",
+        "FK-R-v110-compute"
+      ]
+    },
+    "corporate_structure": {
+      "definition": "相关公司的设立、授权和股权架构已核",
+      "roles": {
+        "common": [
+          "FK-R-v110-license-newco"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-license-newco"
+      ]
+    },
+    "cost_stress": {
+      "definition": "已比较基础息、触发、提前还款与费用情景",
+      "roles": {
+        "common": [
+          "FK-R-v110-equity-trigger-plan"
+        ],
+        "path": [
+          "FK-R-v110-step-interest"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-equity-trigger-plan",
+        "FK-R-v110-step-interest"
+      ]
+    },
+    "credential_current": {
+      "definition": "适用资格及其时点和范围经核有效",
+      "roles": {
+        "common": [
+          "FK-R-v110-specialized-sme-credit"
+        ],
+        "path": [
+          "FK-R-v110-tech-insurance"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-specialized-sme-credit",
+        "FK-R-v110-tech-insurance"
+      ]
+    },
+    "data_consent": {
+      "definition": "处理或共享范围、用途和客户授权经核",
+      "roles": {
+        "common": [
+          "FK-R-payroll",
+          "FK-R-v110-online-tech-credit",
+          "FK-R-v110-payroll",
+          "FK-R-v110-service-community",
+          "FK-R-v110-service-ip"
+        ]
+      },
+      "rules": [
+        "FK-R-payroll",
+        "FK-R-v110-online-tech-credit",
+        "FK-R-v110-payroll",
+        "FK-R-v110-service-community",
+        "FK-R-v110-service-ip"
+      ]
+    },
+    "data_disposable": {
+      "definition": "数据或相关具体权益可合法处分且同意有效",
+      "roles": {
+        "common": [
+          "FK-R-v110-data-ip-pledge",
+          "FK-R-v110-pipeline-pledge",
+          "FK-R-v110-secret-data-combination"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-data-ip-pledge",
+        "FK-R-v110-pipeline-pledge",
+        "FK-R-v110-secret-data-combination"
+      ]
+    },
+    "data_enterprise_eligibility": {
+      "definition": "企业与作用符合当期数据企业政策",
+      "roles": {
+        "common": [
+          "FK-R-v110-data-guarantee-policy"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-data-guarantee-policy"
+      ]
+    },
+    "data_lawful_origin": {
+      "definition": "数据来源、加工和使用经核符合授权",
+      "roles": {
+        "common": [
+          "FK-R-v110-data-ip-pledge",
+          "FK-R-v110-model-rd-plan"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-data-ip-pledge",
+        "FK-R-v110-model-rd-plan"
+      ]
+    },
+    "deposit_controls": {
+      "definition": "特定预付款约定、退回或转移控制存在",
+      "roles": {
+        "common": [
+          "FK-R-v110-wafer-prepay"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-wafer-prepay"
+      ]
+    },
+    "due_funding": {
+      "definition": "到期兑付的资金与备款路径已核",
+      "roles": {
+        "common": [
+          "FK-R-v110-bank-acceptance"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-bank-acceptance"
+      ]
+    },
+    "eligible_holder": {
+      "definition": "拟承担或持有股权权利的主体适格",
+      "roles": {
+        "common": [
+          "FK-R-v110-equity-option-plan",
+          "FK-R-v110-warrant",
+          "FK-R-warrant"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-equity-option-plan",
+        "FK-R-v110-warrant",
+        "FK-R-warrant"
+      ]
+    },
+    "employee_eligibility": {
+      "definition": "该持股参与者资格、身份及限制经核",
+      "roles": {
+        "common": [
+          "FK-R-employee-equity",
+          "FK-R-v110-employee-equity"
+        ]
+      },
+      "rules": [
+        "FK-R-employee-equity",
+        "FK-R-v110-employee-equity"
+      ]
+    },
+    "employment_verified": {
+      "definition": "政策所要求的实际用工记录已核",
+      "roles": {
+        "common": [
+          "FK-R-v110-startup-org-guarantee"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-startup-org-guarantee"
+      ]
+    },
+    "enterprise_activity": {
+      "definition": "合法注册主体或团队有可核实际经营活动",
+      "roles": {
+        "common": [
+          "FK-R-v110-competition-finance",
+          "FK-R-v110-service-community",
+          "FK-R-v110-tech-global-plan"
+        ],
+        "support": [
+          "FK-R-incubation",
+          "FK-R-v110-incubation"
+        ]
+      },
+      "rules": [
+        "FK-R-incubation",
+        "FK-R-v110-competition-finance",
+        "FK-R-v110-incubation",
+        "FK-R-v110-service-community",
+        "FK-R-v110-tech-global-plan"
+      ]
+    },
+    "entity_verified": {
+      "definition": "经营主体登记、身份及经办授权经核",
+      "roles": {
+        "common": [
+          "FK-R-account",
+          "FK-R-bond",
+          "FK-R-bond-market",
+          "FK-R-buyback",
+          "FK-R-cash",
+          "FK-R-cross",
+          "FK-R-going-global",
+          "FK-R-hedge",
+          "FK-R-insurance-tech",
+          "FK-R-lease",
+          "FK-R-lease-back",
+          "FK-R-listing-service",
+          "FK-R-payroll",
+          "FK-R-settlement",
+          "FK-R-talent-services",
+          "FK-R-v110-account",
+          "FK-R-v110-bond",
+          "FK-R-v110-buyback",
+          "FK-R-v110-cash",
+          "FK-R-v110-cross",
+          "FK-R-v110-fx-hedge",
+          "FK-R-v110-lease-back",
+          "FK-R-v110-lease-direct",
+          "FK-R-v110-license-newco",
+          "FK-R-v110-listing-prep-plan",
+          "FK-R-v110-payroll",
+          "FK-R-v110-sci-bond",
+          "FK-R-v110-settlement",
+          "FK-R-v110-tech-insurance"
+        ],
+        "path": [
+          "FK-R-employee-equity"
+        ]
+      },
+      "rules": [
+        "FK-R-account",
+        "FK-R-bond",
+        "FK-R-bond-market",
+        "FK-R-buyback",
+        "FK-R-cash",
+        "FK-R-cross",
+        "FK-R-employee-equity",
+        "FK-R-going-global",
+        "FK-R-hedge",
+        "FK-R-insurance-tech",
+        "FK-R-lease",
+        "FK-R-lease-back",
+        "FK-R-listing-service",
+        "FK-R-payroll",
+        "FK-R-settlement",
+        "FK-R-talent-services",
+        "FK-R-v110-account",
+        "FK-R-v110-bond",
+        "FK-R-v110-buyback",
+        "FK-R-v110-cash",
+        "FK-R-v110-cross",
+        "FK-R-v110-fx-hedge",
+        "FK-R-v110-lease-back",
+        "FK-R-v110-lease-direct",
+        "FK-R-v110-license-newco",
+        "FK-R-v110-listing-prep-plan",
+        "FK-R-v110-payroll",
+        "FK-R-v110-sci-bond",
+        "FK-R-v110-settlement",
+        "FK-R-v110-tech-insurance"
+      ]
+    },
+    "entrepreneur_identity": {
+      "definition": "个人经营者或运营组织及责任明确",
+      "roles": {
+        "common": [
+          "FK-R-v110-talent"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-talent"
+      ]
+    },
+    "equity_paid": {
+      "definition": "依协议应归该主体的投资确已实缴到账",
+      "roles": {
+        "common": [
+          "FK-R-equity-debt",
+          "FK-R-v110-equity-debt",
+          "FK-R-v110-equity-option-plan",
+          "FK-R-v110-equity-trigger-plan",
+          "FK-R-v110-fundraising-settlement"
+        ]
+      },
+      "rules": [
+        "FK-R-equity-debt",
+        "FK-R-v110-equity-debt",
+        "FK-R-v110-equity-option-plan",
+        "FK-R-v110-equity-trigger-plan",
+        "FK-R-v110-fundraising-settlement"
+      ]
+    },
+    "equity_plan": {
+      "definition": "可核的持股、回购、增持或出资安排",
+      "roles": {
+        "common": [
+          "FK-R-buyback",
+          "FK-R-employee-equity",
+          "FK-R-v110-buyback",
+          "FK-R-v110-employee-equity"
+        ]
+      },
+      "rules": [
+        "FK-R-buyback",
+        "FK-R-employee-equity",
+        "FK-R-v110-buyback",
+        "FK-R-v110-employee-equity"
+      ]
+    },
+    "exercise_structure": {
+      "definition": "行权方式、对方、责任和退出安排已核",
+      "roles": {
+        "common": [
+          "FK-R-v110-equity-option-plan",
+          "FK-R-v110-warrant",
+          "FK-R-warrant"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-equity-option-plan",
+        "FK-R-v110-warrant",
+        "FK-R-warrant"
+      ]
+    },
+    "export_route": {
+      "definition": "合法跨境收付、贸易或投资路径已核",
+      "roles": {
+        "common": [
+          "FK-R-v110-export-receivable",
+          "FK-R-v110-license-out",
+          "FK-R-v110-tech-global-plan"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-export-receivable",
+        "FK-R-v110-license-out",
+        "FK-R-v110-tech-global-plan"
+      ]
+    },
+    "exposure_verified": {
+      "definition": "存在可验证的实际外汇敞口",
+      "roles": {
+        "common": [
+          "FK-R-hedge",
+          "FK-R-v110-fx-hedge"
+        ]
+      },
+      "rules": [
+        "FK-R-hedge",
+        "FK-R-v110-fx-hedge"
+      ]
+    },
+    "foundry_slot": {
+      "definition": "可证实的代工流片或晶圆产能合同及批次",
+      "roles": {
+        "common": [
+          "FK-R-v110-wafer-prepay"
+        ],
+        "path": [
+          "FK-R-v110-chip"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-chip",
+        "FK-R-v110-wafer-prepay"
+      ]
+    },
+    "fund_controls": {
+      "definition": "可用资金、限制、授权和出金责任已核",
+      "roles": {
+        "common": [
+          "FK-R-equity-debt",
+          "FK-R-v110-equity-debt",
+          "FK-R-v110-fundraising-settlement"
+        ]
+      },
+      "rules": [
+        "FK-R-equity-debt",
+        "FK-R-v110-equity-debt",
+        "FK-R-v110-fundraising-settlement"
+      ]
+    },
+    "goods_order": {
+      "definition": "有效货物订单及该卖方义务均可核",
+      "roles": {
+        "common": [
+          "FK-R-order",
+          "FK-R-v110-order",
+          "FK-R-v110-wafer-prepay"
+        ]
+      },
+      "rules": [
+        "FK-R-order",
+        "FK-R-v110-order",
+        "FK-R-v110-wafer-prepay"
+      ]
+    },
+    "guarantor_authority": {
+      "definition": "担保机构和银行经办范围及责任条款可核",
+      "roles": {
+        "common": [
+          "FK-R-guarantee",
+          "FK-R-v110-guarantee",
+          "FK-R-v110-incubation-guarantee"
+        ]
+      },
+      "rules": [
+        "FK-R-guarantee",
+        "FK-R-v110-guarantee",
+        "FK-R-v110-incubation-guarantee"
+      ]
+    },
+    "handler_qualified": {
+      "definition": "对应服务机构资质及业务权限已核",
+      "roles": {
+        "common": [
+          "FK-R-v110-bond-support-underwrite"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-bond-support-underwrite"
+      ]
+    },
+    "incubation_verified": {
+      "definition": "真实在孵及其服务、期限和主体经核",
+      "roles": {
+        "common": [
+          "FK-R-incubation",
+          "FK-R-v110-incubation",
+          "FK-R-v110-incubation-guarantee"
+        ]
+      },
+      "rules": [
+        "FK-R-incubation",
+        "FK-R-v110-incubation",
+        "FK-R-v110-incubation-guarantee"
+      ]
+    },
+    "insurable_evidence": {
+      "definition": "具体可核定的风险标的和事件材料",
+      "roles": {
+        "common": [
+          "FK-R-insurance-tech",
+          "FK-R-v110-cyber-insurance",
+          "FK-R-v110-rd-insurance",
+          "FK-R-v110-tech-insurance"
+        ]
+      },
+      "rules": [
+        "FK-R-insurance-tech",
+        "FK-R-v110-cyber-insurance",
+        "FK-R-v110-rd-insurance",
+        "FK-R-v110-tech-insurance"
+      ]
+    },
+    "insurer_qualified": {
+      "definition": "承保方资格、场景和地域有效",
+      "roles": {
+        "common": [
+          "FK-R-insurance",
+          "FK-R-insurance-tech",
+          "FK-R-v110-cyber-insurance",
+          "FK-R-v110-insurance",
+          "FK-R-v110-ip-insurance",
+          "FK-R-v110-rd-insurance",
+          "FK-R-v110-tech-insurance"
+        ]
+      },
+      "rules": [
+        "FK-R-insurance",
+        "FK-R-insurance-tech",
+        "FK-R-v110-cyber-insurance",
+        "FK-R-v110-insurance",
+        "FK-R-v110-ip-insurance",
+        "FK-R-v110-rd-insurance",
+        "FK-R-v110-tech-insurance"
+      ]
+    },
+    "interest_scenario": {
+      "definition": "触发利息与费用的主要压力情景已核",
+      "roles": {
+        "common": [
+          "FK-R-step-interest",
+          "FK-R-v110-step-interest"
+        ]
+      },
+      "rules": [
+        "FK-R-step-interest",
+        "FK-R-v110-step-interest"
+      ]
+    },
+    "inventory_title": {
+      "definition": "库存真实、货权清楚且对应同一项目",
+      "roles": {
+        "common": [
+          "FK-R-v110-inventory-warehouse"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-inventory-warehouse"
+      ]
+    },
+    "ip_registerable": {
+      "definition": "存在依适用法律可执行的担保登记路径",
+      "roles": {
+        "common": [
+          "FK-R-ip",
+          "FK-R-v110-data-ip-pledge",
+          "FK-R-v110-equity-pledge",
+          "FK-R-v110-ip",
+          "FK-R-v110-pipeline-pledge"
+        ]
+      },
+      "rules": [
+        "FK-R-ip",
+        "FK-R-v110-data-ip-pledge",
+        "FK-R-v110-equity-pledge",
+        "FK-R-v110-ip",
+        "FK-R-v110-pipeline-pledge"
+      ]
+    },
+    "joint_security_review": {
+      "definition": "组合权利、联合登记与处置由专业人员核对",
+      "roles": {
+        "common": [
+          "FK-R-v110-secret-data-combination"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-secret-data-combination"
+      ]
+    },
+    "lawful_business_use": {
+      "definition": "用途合法且与申请资金机制一致",
+      "roles": {
+        "common": [
+          "FK-R-credit",
+          "FK-R-v110-credit",
+          "FK-R-v110-talent"
+        ]
+      },
+      "rules": [
+        "FK-R-credit",
+        "FK-R-v110-credit",
+        "FK-R-v110-talent"
+      ]
+    },
+    "lc_documents": {
+      "definition": "开证申请、信用证责任与可交付单据已查",
+      "roles": {
+        "common": [
+          "FK-R-v110-import-lc-equipment"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-import-lc-equipment"
+      ]
+    },
+    "lease_contract": {
+      "definition": "租赁物、租约、出租方和实际履约可查",
+      "roles": {
+        "path": [
+          "FK-R-v110-lease-back",
+          "FK-R-v110-lease-direct"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-lease-back",
+        "FK-R-v110-lease-direct"
+      ]
+    },
+    "license_verified": {
+      "definition": "现行许可的权利范围、合同主体与有效性经核",
+      "roles": {
+        "common": [
+          "FK-R-license-income",
+          "FK-R-v110-license-in",
+          "FK-R-v110-license-income",
+          "FK-R-v110-license-out"
+        ]
+      },
+      "rules": [
+        "FK-R-license-income",
+        "FK-R-v110-license-in",
+        "FK-R-v110-license-income",
+        "FK-R-v110-license-out"
+      ]
+    },
+    "local_policy_fit": {
+      "definition": "当前申请人和地区符合该政策初步范围",
+      "roles": {
+        "common": [
+          "FK-R-v110-service-policy"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-service-policy"
+      ]
+    },
+    "long_supply_contract": {
+      "definition": "具备可核长期供应合同和实际付款责任",
+      "roles": {
+        "common": [
+          "FK-R-v110-gas-station-plan"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-gas-station-plan"
+      ]
+    },
+    "mandate_scope": {
+      "definition": "该次项目服务和分享授权范围明确有效",
+      "roles": {
+        "common": [
+          "FK-R-v110-bond-support-underwrite",
+          "FK-R-v110-listing-prep-plan",
+          "FK-R-v110-service-ip",
+          "FK-R-v110-service-treasury",
+          "FK-R-v110-tech-global-plan",
+          "FK-R-v110-treasury-mna"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-bond-support-underwrite",
+        "FK-R-v110-listing-prep-plan",
+        "FK-R-v110-service-ip",
+        "FK-R-v110-service-treasury",
+        "FK-R-v110-tech-global-plan",
+        "FK-R-v110-treasury-mna"
+      ]
+    },
+    "manual_review_path": {
+      "definition": "缺证及异常有明确人工复核路径",
+      "roles": {
+        "common": [
+          "FK-R-v110-online-tech-credit"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-online-tech-credit"
+      ]
+    },
+    "market_eligibility": {
+      "definition": "具体金融市场、适格主体、品种和时点经核",
+      "roles": {
+        "common": [
+          "FK-R-buyback",
+          "FK-R-v110-bond-support-underwrite",
+          "FK-R-v110-buyback",
+          "FK-R-v110-ip-securitization",
+          "FK-R-v110-vc-science-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-buyback",
+        "FK-R-v110-bond-support-underwrite",
+        "FK-R-v110-buyback",
+        "FK-R-v110-ip-securitization",
+        "FK-R-v110-vc-science-bond"
+      ]
+    },
+    "market_validation": {
+      "definition": "已核真实付费场景或具有可执行验证安排",
+      "roles": {
+        "common": [
+          "FK-R-incubation",
+          "FK-R-v110-incubation",
+          "FK-R-v110-specialized-sme-credit"
+        ],
+        "support": [
+          "FK-R-insurance-tech",
+          "FK-R-v110-tech-insurance"
+        ]
+      },
+      "rules": [
+        "FK-R-incubation",
+        "FK-R-insurance-tech",
+        "FK-R-v110-incubation",
+        "FK-R-v110-specialized-sme-credit",
+        "FK-R-v110-tech-insurance"
+      ]
+    },
+    "mna_compliance": {
+      "definition": "如涉并购，已独立复核交易及适用规则",
+      "roles": {
+        "common": [
+          "FK-R-ma",
+          "FK-R-v110-ma"
+        ],
+        "conditional": [
+          "FK-R-bond-market",
+          "FK-R-v110-sci-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-bond-market",
+        "FK-R-ma",
+        "FK-R-v110-ma",
+        "FK-R-v110-sci-bond"
+      ]
+    },
+    "net_receipts": {
+      "definition": "实际净收入扣退款、佣金与代收后可查",
+      "roles": {
+        "common": [
+          "FK-R-v110-opc-business",
+          "FK-R-v110-specialized-sme-credit"
+        ],
+        "path": [
+          "FK-R-v110-compute",
+          "FK-R-v110-factor",
+          "FK-R-v110-settlement"
+        ],
+        "support": [
+          "FK-R-equity-debt",
+          "FK-R-incubation",
+          "FK-R-lease-back",
+          "FK-R-v110-equity-debt",
+          "FK-R-v110-incubation",
+          "FK-R-v110-lease-back"
+        ]
+      },
+      "rules": [
+        "FK-R-equity-debt",
+        "FK-R-incubation",
+        "FK-R-lease-back",
+        "FK-R-v110-compute",
+        "FK-R-v110-equity-debt",
+        "FK-R-v110-factor",
+        "FK-R-v110-incubation",
+        "FK-R-v110-lease-back",
+        "FK-R-v110-opc-business",
+        "FK-R-v110-settlement",
+        "FK-R-v110-specialized-sme-credit"
+      ]
+    },
+    "no_funding_gap": {
+      "definition": "当前用途的预收、可用自筹等已覆盖净支出",
+      "roles": {
+        "block": [
+          "FK-R-buyback",
+          "FK-R-chain",
+          "FK-R-chip",
+          "FK-R-clinical",
+          "FK-R-compute",
+          "FK-R-conversion",
+          "FK-R-conversion-platform",
+          "FK-R-credit",
+          "FK-R-employee-equity",
+          "FK-R-equity-debt",
+          "FK-R-factor",
+          "FK-R-fixed",
+          "FK-R-guarantee",
+          "FK-R-incubation",
+          "FK-R-incubator-ops",
+          "FK-R-insurance",
+          "FK-R-ip",
+          "FK-R-lease",
+          "FK-R-lease-back",
+          "FK-R-license-income",
+          "FK-R-ma",
+          "FK-R-order",
+          "FK-R-proof",
+          "FK-R-proof-platform",
+          "FK-R-rd-fixed",
+          "FK-R-rd-working",
+          "FK-R-research",
+          "FK-R-score",
+          "FK-R-step-interest",
+          "FK-R-tech-license",
+          "FK-R-v110-buyback",
+          "FK-R-v110-buyer-payable",
+          "FK-R-v110-chain",
+          "FK-R-v110-chip",
+          "FK-R-v110-clinical",
+          "FK-R-v110-commercial-bill-discount",
+          "FK-R-v110-compute",
+          "FK-R-v110-continuity-working",
+          "FK-R-v110-conversion",
+          "FK-R-v110-conversion-platform",
+          "FK-R-v110-credit",
+          "FK-R-v110-data-guarantee-policy",
+          "FK-R-v110-data-ip-pledge",
+          "FK-R-v110-employee-equity",
+          "FK-R-v110-equity-debt",
+          "FK-R-v110-equity-option-plan",
+          "FK-R-v110-equity-pledge",
+          "FK-R-v110-equity-trigger-plan",
+          "FK-R-v110-export-receivable",
+          "FK-R-v110-factor",
+          "FK-R-v110-fixed",
+          "FK-R-v110-guarantee",
+          "FK-R-v110-incubation",
+          "FK-R-v110-incubation-guarantee",
+          "FK-R-v110-incubator-ops",
+          "FK-R-v110-insurance",
+          "FK-R-v110-inventory-warehouse",
+          "FK-R-v110-ip",
+          "FK-R-v110-lease-back",
+          "FK-R-v110-lease-direct",
+          "FK-R-v110-license-income",
+          "FK-R-v110-ma",
+          "FK-R-v110-online-tech-credit",
+          "FK-R-v110-order",
+          "FK-R-v110-pilot-platform-build",
+          "FK-R-v110-pipeline-pledge",
+          "FK-R-v110-proof",
+          "FK-R-v110-proof-platform",
+          "FK-R-v110-rd-fixed",
+          "FK-R-v110-rd-working",
+          "FK-R-v110-research",
+          "FK-R-v110-score-credit",
+          "FK-R-v110-secret-data-combination",
+          "FK-R-v110-service-project-working",
+          "FK-R-v110-specialized-sme-credit",
+          "FK-R-v110-startup-org-guarantee",
+          "FK-R-v110-startup-personal-guarantee",
+          "FK-R-v110-startup-pre-guarantee",
+          "FK-R-v110-step-interest",
+          "FK-R-v110-supply-chain-bill",
+          "FK-R-v110-talent",
+          "FK-R-v110-tech-assignment",
+          "FK-R-v110-tech-license",
+          "FK-R-v110-tech-licensing-buyer",
+          "FK-R-v110-validation-platform-build",
+          "FK-R-v110-wafer-prepay",
+          "FK-R-v110-warrant",
+          "FK-R-v110-working",
+          "FK-R-warrant",
+          "FK-R-working",
+          "FK-R-working-project"
+        ]
+      },
+      "rules": [
+        "FK-R-buyback",
+        "FK-R-chain",
+        "FK-R-chip",
+        "FK-R-clinical",
+        "FK-R-compute",
+        "FK-R-conversion",
+        "FK-R-conversion-platform",
+        "FK-R-credit",
+        "FK-R-employee-equity",
+        "FK-R-equity-debt",
+        "FK-R-factor",
+        "FK-R-fixed",
+        "FK-R-guarantee",
+        "FK-R-incubation",
+        "FK-R-incubator-ops",
+        "FK-R-insurance",
+        "FK-R-ip",
+        "FK-R-lease",
+        "FK-R-lease-back",
+        "FK-R-license-income",
+        "FK-R-ma",
+        "FK-R-order",
+        "FK-R-proof",
+        "FK-R-proof-platform",
+        "FK-R-rd-fixed",
+        "FK-R-rd-working",
+        "FK-R-research",
+        "FK-R-score",
+        "FK-R-step-interest",
+        "FK-R-tech-license",
+        "FK-R-v110-buyback",
+        "FK-R-v110-buyer-payable",
+        "FK-R-v110-chain",
+        "FK-R-v110-chip",
+        "FK-R-v110-clinical",
+        "FK-R-v110-commercial-bill-discount",
+        "FK-R-v110-compute",
+        "FK-R-v110-continuity-working",
+        "FK-R-v110-conversion",
+        "FK-R-v110-conversion-platform",
+        "FK-R-v110-credit",
+        "FK-R-v110-data-guarantee-policy",
+        "FK-R-v110-data-ip-pledge",
+        "FK-R-v110-employee-equity",
+        "FK-R-v110-equity-debt",
+        "FK-R-v110-equity-option-plan",
+        "FK-R-v110-equity-pledge",
+        "FK-R-v110-equity-trigger-plan",
+        "FK-R-v110-export-receivable",
+        "FK-R-v110-factor",
+        "FK-R-v110-fixed",
+        "FK-R-v110-guarantee",
+        "FK-R-v110-incubation",
+        "FK-R-v110-incubation-guarantee",
+        "FK-R-v110-incubator-ops",
+        "FK-R-v110-insurance",
+        "FK-R-v110-inventory-warehouse",
+        "FK-R-v110-ip",
+        "FK-R-v110-lease-back",
+        "FK-R-v110-lease-direct",
+        "FK-R-v110-license-income",
+        "FK-R-v110-ma",
+        "FK-R-v110-online-tech-credit",
+        "FK-R-v110-order",
+        "FK-R-v110-pilot-platform-build",
+        "FK-R-v110-pipeline-pledge",
+        "FK-R-v110-proof",
+        "FK-R-v110-proof-platform",
+        "FK-R-v110-rd-fixed",
+        "FK-R-v110-rd-working",
+        "FK-R-v110-research",
+        "FK-R-v110-score-credit",
+        "FK-R-v110-secret-data-combination",
+        "FK-R-v110-service-project-working",
+        "FK-R-v110-specialized-sme-credit",
+        "FK-R-v110-startup-org-guarantee",
+        "FK-R-v110-startup-personal-guarantee",
+        "FK-R-v110-startup-pre-guarantee",
+        "FK-R-v110-step-interest",
+        "FK-R-v110-supply-chain-bill",
+        "FK-R-v110-talent",
+        "FK-R-v110-tech-assignment",
+        "FK-R-v110-tech-license",
+        "FK-R-v110-tech-licensing-buyer",
+        "FK-R-v110-validation-platform-build",
+        "FK-R-v110-wafer-prepay",
+        "FK-R-v110-warrant",
+        "FK-R-v110-working",
+        "FK-R-warrant",
+        "FK-R-working",
+        "FK-R-working-project"
+      ]
+    },
+    "operator_registered": {
+      "definition": "个人经营主体已依法登记或有适格证明",
+      "roles": {
+        "common": [
+          "FK-R-v110-startup-personal-guarantee"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-startup-personal-guarantee"
+      ]
+    },
+    "own_cashflow": {
+      "definition": "排除代收及受限资金后，净回款归该主体",
+      "roles": {
+        "common": [
+          "FK-R-conversion-platform",
+          "FK-R-incubator-ops",
+          "FK-R-proof-platform",
+          "FK-R-v110-conversion-platform",
+          "FK-R-v110-incubator-ops",
+          "FK-R-v110-proof-platform"
+        ]
+      },
+      "rules": [
+        "FK-R-conversion-platform",
+        "FK-R-incubator-ops",
+        "FK-R-proof-platform",
+        "FK-R-v110-conversion-platform",
+        "FK-R-v110-incubator-ops",
+        "FK-R-v110-proof-platform"
+      ]
+    },
+    "payment_roles": {
+      "definition": "该交易交付、收付款主体及权限相符",
+      "roles": {
+        "common": [
+          "FK-R-cross",
+          "FK-R-settlement",
+          "FK-R-v110-buyer-payable",
+          "FK-R-v110-cross",
+          "FK-R-v110-opc-business",
+          "FK-R-v110-settlement",
+          "FK-R-v110-treasury-mna"
+        ]
+      },
+      "rules": [
+        "FK-R-cross",
+        "FK-R-settlement",
+        "FK-R-v110-buyer-payable",
+        "FK-R-v110-cross",
+        "FK-R-v110-opc-business",
+        "FK-R-v110-settlement",
+        "FK-R-v110-treasury-mna"
+      ]
+    },
+    "payment_structure": {
+      "definition": "金额、首款、里程碑或分成条件明确且可查",
+      "roles": {
+        "common": [
+          "FK-R-v110-commercial-space",
+          "FK-R-v110-license-in",
+          "FK-R-v110-license-out"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-commercial-space",
+        "FK-R-v110-license-in",
+        "FK-R-v110-license-out"
+      ]
+    },
+    "payroll_verified": {
+      "definition": "真实用工、工资安排及支付授权经核",
+      "roles": {
+        "common": [
+          "FK-R-payroll",
+          "FK-R-v110-payroll"
+        ]
+      },
+      "rules": [
+        "FK-R-payroll",
+        "FK-R-v110-payroll"
+      ]
+    },
+    "performance": {
+      "definition": "实际合同履约责任和履约能力可核",
+      "roles": {
+        "common": [
+          "FK-R-bond",
+          "FK-R-v110-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-bond",
+        "FK-R-v110-bond"
+      ]
+    },
+    "permit_scope": {
+      "definition": "业务、场所及特定活动合法许可经核",
+      "roles": {
+        "common": [
+          "FK-R-v110-commercial-space",
+          "FK-R-v110-gas-station-plan",
+          "FK-R-v110-materials-pilot-scale"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-commercial-space",
+        "FK-R-v110-gas-station-plan",
+        "FK-R-v110-materials-pilot-scale"
+      ]
+    },
+    "permitted_working": {
+      "definition": "申请用途符合周转资金的适用范围",
+      "roles": {
+        "common": [
+          "FK-R-rd-working",
+          "FK-R-v110-rd-working",
+          "FK-R-v110-working",
+          "FK-R-working",
+          "FK-R-working-project"
+        ]
+      },
+      "rules": [
+        "FK-R-rd-working",
+        "FK-R-v110-rd-working",
+        "FK-R-v110-working",
+        "FK-R-working",
+        "FK-R-working-project"
+      ]
+    },
+    "personal_eligibility": {
+      "definition": "自然人创业就业及属地等政策资格经核",
+      "roles": {
+        "common": [
+          "FK-R-v110-startup-personal-guarantee",
+          "FK-R-v110-startup-pre-guarantee"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-startup-personal-guarantee",
+        "FK-R-v110-startup-pre-guarantee"
+      ]
+    },
+    "platform_contract": {
+      "definition": "平台服务合同及自身责任、收费可查",
+      "roles": {
+        "common": [
+          "FK-R-conversion-platform",
+          "FK-R-incubator-ops",
+          "FK-R-proof-platform",
+          "FK-R-v110-conversion-platform",
+          "FK-R-v110-incubator-ops",
+          "FK-R-v110-proof-platform"
+        ]
+      },
+      "rules": [
+        "FK-R-conversion-platform",
+        "FK-R-incubator-ops",
+        "FK-R-proof-platform",
+        "FK-R-v110-conversion-platform",
+        "FK-R-v110-incubator-ops",
+        "FK-R-v110-proof-platform"
+      ]
+    },
+    "policy_document": {
+      "definition": "针对当前主体和事项可核适用保险文件",
+      "roles": {
+        "common": [
+          "FK-R-insurance",
+          "FK-R-v110-cyber-insurance",
+          "FK-R-v110-insurance",
+          "FK-R-v110-ip-coverage-use-first",
+          "FK-R-v110-ip-insurance",
+          "FK-R-v110-rd-insurance"
+        ]
+      },
+      "rules": [
+        "FK-R-insurance",
+        "FK-R-v110-cyber-insurance",
+        "FK-R-v110-insurance",
+        "FK-R-v110-ip-coverage-use-first",
+        "FK-R-v110-ip-insurance",
+        "FK-R-v110-rd-insurance"
+      ]
+    },
+    "pre_delivery": {
+      "definition": "付款资金事项仍属真实交付前执行",
+      "roles": {
+        "common": [
+          "FK-R-order",
+          "FK-R-v110-order",
+          "FK-R-v110-service-project-working"
+        ]
+      },
+      "rules": [
+        "FK-R-order",
+        "FK-R-v110-order",
+        "FK-R-v110-service-project-working"
+      ]
+    },
+    "program_open": {
+      "definition": "当前适用项目窗口和经办仍开放",
+      "roles": {
+        "common": [
+          "FK-R-buyback",
+          "FK-R-employee-equity",
+          "FK-R-guarantee",
+          "FK-R-insurance",
+          "FK-R-score",
+          "FK-R-v110-buyback",
+          "FK-R-v110-data-guarantee-policy",
+          "FK-R-v110-employee-equity",
+          "FK-R-v110-guarantee",
+          "FK-R-v110-incubation-guarantee",
+          "FK-R-v110-insurance",
+          "FK-R-v110-score-credit",
+          "FK-R-v110-service-policy",
+          "FK-R-v110-startup-org-guarantee",
+          "FK-R-v110-startup-personal-guarantee",
+          "FK-R-v110-startup-pre-guarantee"
+        ]
+      },
+      "rules": [
+        "FK-R-buyback",
+        "FK-R-employee-equity",
+        "FK-R-guarantee",
+        "FK-R-insurance",
+        "FK-R-score",
+        "FK-R-v110-buyback",
+        "FK-R-v110-data-guarantee-policy",
+        "FK-R-v110-employee-equity",
+        "FK-R-v110-guarantee",
+        "FK-R-v110-incubation-guarantee",
+        "FK-R-v110-insurance",
+        "FK-R-v110-score-credit",
+        "FK-R-v110-service-policy",
+        "FK-R-v110-startup-org-guarantee",
+        "FK-R-v110-startup-personal-guarantee",
+        "FK-R-v110-startup-pre-guarantee"
+      ]
+    },
+    "project_ready": {
+      "definition": "项目必要手续、规划及关键合同可查",
+      "roles": {
+        "common": [
+          "FK-R-fixed",
+          "FK-R-rd-fixed",
+          "FK-R-v110-compute-infra",
+          "FK-R-v110-fixed",
+          "FK-R-v110-gas-station-plan",
+          "FK-R-v110-materials-pilot-scale",
+          "FK-R-v110-pilot-platform-build",
+          "FK-R-v110-rd-fixed",
+          "FK-R-v110-validation-platform-build"
+        ],
+        "support": [
+          "FK-R-lease",
+          "FK-R-v110-lease-direct"
+        ]
+      },
+      "rules": [
+        "FK-R-fixed",
+        "FK-R-lease",
+        "FK-R-rd-fixed",
+        "FK-R-v110-compute-infra",
+        "FK-R-v110-fixed",
+        "FK-R-v110-gas-station-plan",
+        "FK-R-v110-lease-direct",
+        "FK-R-v110-materials-pilot-scale",
+        "FK-R-v110-pilot-platform-build",
+        "FK-R-v110-rd-fixed",
+        "FK-R-v110-validation-platform-build"
+      ]
+    },
+    "project_verified": {
+      "definition": "有可核的成果、项目主体或负责安排",
+      "roles": {
+        "common": [
+          "FK-R-capital-plan",
+          "FK-R-demo-clinic",
+          "FK-R-founder-growth",
+          "FK-R-industry-pilot",
+          "FK-R-poc-service"
+        ]
+      },
+      "rules": [
+        "FK-R-capital-plan",
+        "FK-R-demo-clinic",
+        "FK-R-founder-growth",
+        "FK-R-industry-pilot",
+        "FK-R-poc-service"
+      ]
+    },
+    "rd_plan": {
+      "definition": "研发立项、费用与资产拆分及里程碑可查",
+      "roles": {
+        "common": [
+          "FK-R-chip",
+          "FK-R-rd-working",
+          "FK-R-research",
+          "FK-R-v110-chip",
+          "FK-R-v110-model-rd-plan",
+          "FK-R-v110-rd-working",
+          "FK-R-v110-research"
+        ]
+      },
+      "rules": [
+        "FK-R-chip",
+        "FK-R-rd-working",
+        "FK-R-research",
+        "FK-R-v110-chip",
+        "FK-R-v110-model-rd-plan",
+        "FK-R-v110-rd-working",
+        "FK-R-v110-research"
+      ]
+    },
+    "receivable": {
+      "definition": "该笔欠款确已成立并经核，无假定未来债权",
+      "roles": {
+        "common": [
+          "FK-R-chain",
+          "FK-R-factor",
+          "FK-R-license-income",
+          "FK-R-v110-chain",
+          "FK-R-v110-export-receivable",
+          "FK-R-v110-factor",
+          "FK-R-v110-license-income"
+        ]
+      },
+      "rules": [
+        "FK-R-chain",
+        "FK-R-factor",
+        "FK-R-license-income",
+        "FK-R-v110-chain",
+        "FK-R-v110-export-receivable",
+        "FK-R-v110-factor",
+        "FK-R-v110-license-income"
+      ]
+    },
+    "renewal_eligibility": {
+      "definition": "续贷政策、企业经营及风险分类经复核",
+      "roles": {
+        "common": [
+          "FK-R-v110-continuity-working"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-continuity-working"
+      ]
+    },
+    "repayment": {
+      "definition": "独立还款来源的可用时点和净偿付能力可核",
+      "roles": {
+        "common": [
+          "FK-R-bond-market",
+          "FK-R-chain",
+          "FK-R-chip",
+          "FK-R-clinical",
+          "FK-R-compute",
+          "FK-R-conversion",
+          "FK-R-conversion-platform",
+          "FK-R-credit",
+          "FK-R-equity-debt",
+          "FK-R-factor",
+          "FK-R-fixed",
+          "FK-R-guarantee",
+          "FK-R-incubation",
+          "FK-R-incubator-ops",
+          "FK-R-insurance",
+          "FK-R-ip",
+          "FK-R-lease",
+          "FK-R-lease-back",
+          "FK-R-license-income",
+          "FK-R-ma",
+          "FK-R-order",
+          "FK-R-proof",
+          "FK-R-proof-platform",
+          "FK-R-rd-fixed",
+          "FK-R-rd-working",
+          "FK-R-research",
+          "FK-R-score",
+          "FK-R-step-interest",
+          "FK-R-tech-license",
+          "FK-R-v110-buyer-payable",
+          "FK-R-v110-chain",
+          "FK-R-v110-chip",
+          "FK-R-v110-clinical",
+          "FK-R-v110-commercial-bill-discount",
+          "FK-R-v110-compute",
+          "FK-R-v110-continuity-working",
+          "FK-R-v110-conversion",
+          "FK-R-v110-conversion-platform",
+          "FK-R-v110-credit",
+          "FK-R-v110-data-guarantee-policy",
+          "FK-R-v110-data-ip-pledge",
+          "FK-R-v110-equity-debt",
+          "FK-R-v110-equity-option-plan",
+          "FK-R-v110-equity-pledge",
+          "FK-R-v110-equity-trigger-plan",
+          "FK-R-v110-export-receivable",
+          "FK-R-v110-factor",
+          "FK-R-v110-fixed",
+          "FK-R-v110-guarantee",
+          "FK-R-v110-incubation",
+          "FK-R-v110-incubation-guarantee",
+          "FK-R-v110-incubator-ops",
+          "FK-R-v110-insurance",
+          "FK-R-v110-inventory-warehouse",
+          "FK-R-v110-ip",
+          "FK-R-v110-lease-back",
+          "FK-R-v110-lease-direct",
+          "FK-R-v110-license-income",
+          "FK-R-v110-ma",
+          "FK-R-v110-online-tech-credit",
+          "FK-R-v110-order",
+          "FK-R-v110-pilot-platform-build",
+          "FK-R-v110-pipeline-pledge",
+          "FK-R-v110-proof",
+          "FK-R-v110-proof-platform",
+          "FK-R-v110-rd-fixed",
+          "FK-R-v110-rd-working",
+          "FK-R-v110-research",
+          "FK-R-v110-sci-bond",
+          "FK-R-v110-score-credit",
+          "FK-R-v110-secret-data-combination",
+          "FK-R-v110-service-project-working",
+          "FK-R-v110-specialized-sme-credit",
+          "FK-R-v110-step-interest",
+          "FK-R-v110-supply-chain-bill",
+          "FK-R-v110-tech-assignment",
+          "FK-R-v110-tech-license",
+          "FK-R-v110-tech-licensing-buyer",
+          "FK-R-v110-validation-platform-build",
+          "FK-R-v110-vc-science-bond",
+          "FK-R-v110-wafer-prepay",
+          "FK-R-v110-warrant",
+          "FK-R-v110-working",
+          "FK-R-warrant",
+          "FK-R-working",
+          "FK-R-working-project"
+        ],
+        "path": [
+          "FK-R-v110-buyback",
+          "FK-R-v110-employee-equity"
+        ]
+      },
+      "rules": [
+        "FK-R-bond-market",
+        "FK-R-chain",
+        "FK-R-chip",
+        "FK-R-clinical",
+        "FK-R-compute",
+        "FK-R-conversion",
+        "FK-R-conversion-platform",
+        "FK-R-credit",
+        "FK-R-equity-debt",
+        "FK-R-factor",
+        "FK-R-fixed",
+        "FK-R-guarantee",
+        "FK-R-incubation",
+        "FK-R-incubator-ops",
+        "FK-R-insurance",
+        "FK-R-ip",
+        "FK-R-lease",
+        "FK-R-lease-back",
+        "FK-R-license-income",
+        "FK-R-ma",
+        "FK-R-order",
+        "FK-R-proof",
+        "FK-R-proof-platform",
+        "FK-R-rd-fixed",
+        "FK-R-rd-working",
+        "FK-R-research",
+        "FK-R-score",
+        "FK-R-step-interest",
+        "FK-R-tech-license",
+        "FK-R-v110-buyback",
+        "FK-R-v110-buyer-payable",
+        "FK-R-v110-chain",
+        "FK-R-v110-chip",
+        "FK-R-v110-clinical",
+        "FK-R-v110-commercial-bill-discount",
+        "FK-R-v110-compute",
+        "FK-R-v110-continuity-working",
+        "FK-R-v110-conversion",
+        "FK-R-v110-conversion-platform",
+        "FK-R-v110-credit",
+        "FK-R-v110-data-guarantee-policy",
+        "FK-R-v110-data-ip-pledge",
+        "FK-R-v110-employee-equity",
+        "FK-R-v110-equity-debt",
+        "FK-R-v110-equity-option-plan",
+        "FK-R-v110-equity-pledge",
+        "FK-R-v110-equity-trigger-plan",
+        "FK-R-v110-export-receivable",
+        "FK-R-v110-factor",
+        "FK-R-v110-fixed",
+        "FK-R-v110-guarantee",
+        "FK-R-v110-incubation",
+        "FK-R-v110-incubation-guarantee",
+        "FK-R-v110-incubator-ops",
+        "FK-R-v110-insurance",
+        "FK-R-v110-inventory-warehouse",
+        "FK-R-v110-ip",
+        "FK-R-v110-lease-back",
+        "FK-R-v110-lease-direct",
+        "FK-R-v110-license-income",
+        "FK-R-v110-ma",
+        "FK-R-v110-online-tech-credit",
+        "FK-R-v110-order",
+        "FK-R-v110-pilot-platform-build",
+        "FK-R-v110-pipeline-pledge",
+        "FK-R-v110-proof",
+        "FK-R-v110-proof-platform",
+        "FK-R-v110-rd-fixed",
+        "FK-R-v110-rd-working",
+        "FK-R-v110-research",
+        "FK-R-v110-sci-bond",
+        "FK-R-v110-score-credit",
+        "FK-R-v110-secret-data-combination",
+        "FK-R-v110-service-project-working",
+        "FK-R-v110-specialized-sme-credit",
+        "FK-R-v110-step-interest",
+        "FK-R-v110-supply-chain-bill",
+        "FK-R-v110-tech-assignment",
+        "FK-R-v110-tech-license",
+        "FK-R-v110-tech-licensing-buyer",
+        "FK-R-v110-validation-platform-build",
+        "FK-R-v110-vc-science-bond",
+        "FK-R-v110-wafer-prepay",
+        "FK-R-v110-warrant",
+        "FK-R-v110-working",
+        "FK-R-warrant",
+        "FK-R-working",
+        "FK-R-working-project"
+      ]
+    },
+    "revenue_right_defined": {
+      "definition": "可执行付款权及受益主体和期限清楚",
+      "roles": {
+        "common": [
+          "FK-R-v110-copyright-software"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-copyright-software"
+      ]
+    },
+    "rights_verified": {
+      "definition": "合法权属、共有同意与当前用途授权经核",
+      "roles": {
+        "common": [
+          "FK-R-conversion",
+          "FK-R-ip",
+          "FK-R-proof",
+          "FK-R-tech-license",
+          "FK-R-v110-conversion",
+          "FK-R-v110-copyright-software",
+          "FK-R-v110-ip",
+          "FK-R-v110-ip-coverage-use-first",
+          "FK-R-v110-ip-insurance",
+          "FK-R-v110-license-newco",
+          "FK-R-v110-proof",
+          "FK-R-v110-tech-assignment",
+          "FK-R-v110-tech-license",
+          "FK-R-v110-tech-licensing-buyer"
+        ]
+      },
+      "rules": [
+        "FK-R-conversion",
+        "FK-R-ip",
+        "FK-R-proof",
+        "FK-R-tech-license",
+        "FK-R-v110-conversion",
+        "FK-R-v110-copyright-software",
+        "FK-R-v110-ip",
+        "FK-R-v110-ip-coverage-use-first",
+        "FK-R-v110-ip-insurance",
+        "FK-R-v110-license-newco",
+        "FK-R-v110-proof",
+        "FK-R-v110-tech-assignment",
+        "FK-R-v110-tech-license",
+        "FK-R-v110-tech-licensing-buyer"
+      ]
+    },
+    "risk_authority": {
+      "definition": "汇率工具适当性、真实敞口和授权经核",
+      "roles": {
+        "common": [
+          "FK-R-hedge",
+          "FK-R-v110-fx-hedge"
+        ]
+      },
+      "rules": [
+        "FK-R-hedge",
+        "FK-R-v110-fx-hedge"
+      ]
+    },
+    "runway_verified": {
+      "definition": "已核可用现金、净消耗及压力下覆盖时间",
+      "roles": {
+        "common": [
+          "FK-R-incubation",
+          "FK-R-v110-incubation"
+        ]
+      },
+      "rules": [
+        "FK-R-incubation",
+        "FK-R-v110-incubation"
+      ]
+    },
+    "secret_controls": {
+      "definition": "合法商业秘密的控制、权限和最小披露有效",
+      "roles": {
+        "common": [
+          "FK-R-v110-secret-data-combination"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-secret-data-combination"
+      ]
+    },
+    "sector_milestone": {
+      "definition": "行业实际研发、验证或量产节点已核",
+      "roles": {
+        "common": [
+          "FK-R-chip",
+          "FK-R-v110-autonomous-driving",
+          "FK-R-v110-chip",
+          "FK-R-v110-commercial-space",
+          "FK-R-v110-materials-pilot-scale",
+          "FK-R-v110-robotics-industrialization"
+        ],
+        "support": [
+          "FK-R-proof",
+          "FK-R-v110-proof"
+        ]
+      },
+      "rules": [
+        "FK-R-chip",
+        "FK-R-proof",
+        "FK-R-v110-autonomous-driving",
+        "FK-R-v110-chip",
+        "FK-R-v110-commercial-space",
+        "FK-R-v110-materials-pilot-scale",
+        "FK-R-v110-proof",
+        "FK-R-v110-robotics-industrialization"
+      ]
+    },
+    "service_order": {
+      "definition": "服务合同真实、生效且工作和收款明确",
+      "roles": {
+        "common": [
+          "FK-R-v110-service-project-working"
+        ],
+        "path": [
+          "FK-R-working-project"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-service-project-working",
+        "FK-R-working-project"
+      ]
+    },
+    "sh_eligible": {
+      "definition": "该上海路径适用主体、地点和时点经核",
+      "roles": {
+        "common": [
+          "FK-R-guarantee",
+          "FK-R-score",
+          "FK-R-v110-data-guarantee-policy",
+          "FK-R-v110-guarantee",
+          "FK-R-v110-score-credit",
+          "FK-R-v110-startup-pre-guarantee"
+        ],
+        "path": [
+          "FK-R-insurance"
+        ]
+      },
+      "rules": [
+        "FK-R-guarantee",
+        "FK-R-insurance",
+        "FK-R-score",
+        "FK-R-v110-data-guarantee-policy",
+        "FK-R-v110-guarantee",
+        "FK-R-v110-score-credit",
+        "FK-R-v110-startup-pre-guarantee"
+      ]
+    },
+    "share_disposable": {
+      "definition": "股份权利、限制、质押负担和处分路径经核",
+      "roles": {
+        "common": [
+          "FK-R-v110-equity-pledge"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-equity-pledge"
+      ]
+    },
+    "shared_usage_contract": {
+      "definition": "平台设施共享使用、收费或保底需求可查",
+      "roles": {
+        "common": [
+          "FK-R-v110-pilot-platform-build",
+          "FK-R-v110-validation-platform-build"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-pilot-platform-build",
+        "FK-R-v110-validation-platform-build"
+      ]
+    },
+    "shareholder_consent": {
+      "definition": "有权股东或法人对当前权利安排授权",
+      "roles": {
+        "common": [
+          "FK-R-v110-warrant",
+          "FK-R-warrant"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-warrant",
+        "FK-R-warrant"
+      ]
+    },
+    "stage_approval": {
+      "definition": "当前试验或项目阶段所需批准或备案经核",
+      "roles": {
+        "common": [
+          "FK-R-clinical",
+          "FK-R-v110-clinical"
+        ]
+      },
+      "rules": [
+        "FK-R-clinical",
+        "FK-R-v110-clinical"
+      ]
+    },
+    "tax_trade_trace": {
+      "definition": "税务、经营流水和真实合同交叉核对",
+      "roles": {
+        "common": [
+          "FK-R-v110-online-tech-credit"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-online-tech-credit"
+      ]
+    },
+    "tech_contract": {
+      "definition": "技术交易合同和核心权利范围有效可查",
+      "roles": {
+        "common": [
+          "FK-R-tech-license",
+          "FK-R-v110-tech-assignment",
+          "FK-R-v110-tech-license",
+          "FK-R-v110-tech-licensing-buyer"
+        ]
+      },
+      "rules": [
+        "FK-R-tech-license",
+        "FK-R-v110-tech-assignment",
+        "FK-R-v110-tech-license",
+        "FK-R-v110-tech-licensing-buyer"
+      ]
+    },
+    "tech_verified": {
+      "definition": "科技能力及实际用途能从具体证据核到",
+      "roles": {
+        "common": [
+          "FK-R-credit",
+          "FK-R-score",
+          "FK-R-v110-credit",
+          "FK-R-v110-score-credit"
+        ]
+      },
+      "rules": [
+        "FK-R-credit",
+        "FK-R-score",
+        "FK-R-v110-credit",
+        "FK-R-v110-score-credit"
+      ]
+    },
+    "tender_obligation": {
+      "definition": "标书、投标义务和适格参与主体已查",
+      "roles": {
+        "common": [
+          "FK-R-v110-bid-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-bid-bond"
+      ]
+    },
+    "trade_verified": {
+      "definition": "基础交易背景、参与主体与单据已核",
+      "roles": {
+        "common": [
+          "FK-R-cross",
+          "FK-R-going-global",
+          "FK-R-hedge",
+          "FK-R-v110-bank-acceptance",
+          "FK-R-v110-commercial-bill-discount",
+          "FK-R-v110-cross",
+          "FK-R-v110-export-receivable",
+          "FK-R-v110-fx-hedge",
+          "FK-R-v110-import-lc-equipment"
+        ]
+      },
+      "rules": [
+        "FK-R-cross",
+        "FK-R-going-global",
+        "FK-R-hedge",
+        "FK-R-v110-bank-acceptance",
+        "FK-R-v110-commercial-bill-discount",
+        "FK-R-v110-cross",
+        "FK-R-v110-export-receivable",
+        "FK-R-v110-fx-hedge",
+        "FK-R-v110-import-lc-equipment"
+      ]
+    },
+    "treasury_scope": {
+      "definition": "账户权限、归集及集团法人界线已核",
+      "roles": {
+        "common": [
+          "FK-R-cash",
+          "FK-R-v110-cash",
+          "FK-R-v110-treasury-mna"
+        ]
+      },
+      "rules": [
+        "FK-R-cash",
+        "FK-R-v110-cash",
+        "FK-R-v110-treasury-mna"
+      ]
+    },
+    "trial_contract": {
+      "definition": "专门试用协议、期限、限制和责任明确",
+      "roles": {
+        "common": [
+          "FK-R-v110-ip-coverage-use-first"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-ip-coverage-use-first"
+      ]
+    },
+    "trigger_terms": {
+      "definition": "成长触发事件、计息、期限及证明责任明确",
+      "roles": {
+        "common": [
+          "FK-R-step-interest",
+          "FK-R-v110-equity-trigger-plan",
+          "FK-R-v110-step-interest"
+        ]
+      },
+      "rules": [
+        "FK-R-step-interest",
+        "FK-R-v110-equity-trigger-plan",
+        "FK-R-v110-step-interest"
+      ]
+    },
+    "underlying_rights": {
+      "definition": "已拆出可核专利、许可或账款等具体权利",
+      "roles": {
+        "common": [
+          "FK-R-v110-pipeline-pledge"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-pipeline-pledge"
+      ]
+    },
+    "validation_plan": {
+      "definition": "有经核技术和商业验证计划、指标、时点及停止条件",
+      "roles": {
+        "common": [
+          "FK-R-proof",
+          "FK-R-v110-model-rd-plan",
+          "FK-R-v110-proof"
+        ]
+      },
+      "rules": [
+        "FK-R-proof",
+        "FK-R-v110-model-rd-plan",
+        "FK-R-v110-proof"
+      ]
+    },
+    "venture_issuer": {
+      "definition": "发债方属于适用股权投资机构且资格已核",
+      "roles": {
+        "common": [
+          "FK-R-v110-vc-science-bond"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-vc-science-bond"
+      ]
+    },
+    "verified_budget": {
+      "definition": "针对该主体、项目和用途的真实支出及预算经核",
+      "roles": {
+        "common": [
+          "FK-R-chip",
+          "FK-R-clinical",
+          "FK-R-compute",
+          "FK-R-conversion",
+          "FK-R-conversion-platform",
+          "FK-R-credit",
+          "FK-R-equity-debt",
+          "FK-R-guarantee",
+          "FK-R-incubation",
+          "FK-R-incubator-ops",
+          "FK-R-ip",
+          "FK-R-order",
+          "FK-R-proof",
+          "FK-R-proof-platform",
+          "FK-R-rd-working",
+          "FK-R-research",
+          "FK-R-tech-license",
+          "FK-R-v110-buyer-payable",
+          "FK-R-v110-chip",
+          "FK-R-v110-clinical",
+          "FK-R-v110-compute",
+          "FK-R-v110-continuity-working",
+          "FK-R-v110-conversion",
+          "FK-R-v110-conversion-platform",
+          "FK-R-v110-credit",
+          "FK-R-v110-equity-debt",
+          "FK-R-v110-guarantee",
+          "FK-R-v110-incubation",
+          "FK-R-v110-incubator-ops",
+          "FK-R-v110-ip",
+          "FK-R-v110-order",
+          "FK-R-v110-proof",
+          "FK-R-v110-proof-platform",
+          "FK-R-v110-rd-working",
+          "FK-R-v110-research",
+          "FK-R-v110-service-project-working",
+          "FK-R-v110-talent",
+          "FK-R-v110-tech-license",
+          "FK-R-v110-working",
+          "FK-R-working",
+          "FK-R-working-project"
+        ]
+      },
+      "rules": [
+        "FK-R-chip",
+        "FK-R-clinical",
+        "FK-R-compute",
+        "FK-R-conversion",
+        "FK-R-conversion-platform",
+        "FK-R-credit",
+        "FK-R-equity-debt",
+        "FK-R-guarantee",
+        "FK-R-incubation",
+        "FK-R-incubator-ops",
+        "FK-R-ip",
+        "FK-R-order",
+        "FK-R-proof",
+        "FK-R-proof-platform",
+        "FK-R-rd-working",
+        "FK-R-research",
+        "FK-R-tech-license",
+        "FK-R-v110-buyer-payable",
+        "FK-R-v110-chip",
+        "FK-R-v110-clinical",
+        "FK-R-v110-compute",
+        "FK-R-v110-continuity-working",
+        "FK-R-v110-conversion",
+        "FK-R-v110-conversion-platform",
+        "FK-R-v110-credit",
+        "FK-R-v110-equity-debt",
+        "FK-R-v110-guarantee",
+        "FK-R-v110-incubation",
+        "FK-R-v110-incubator-ops",
+        "FK-R-v110-ip",
+        "FK-R-v110-order",
+        "FK-R-v110-proof",
+        "FK-R-v110-proof-platform",
+        "FK-R-v110-rd-working",
+        "FK-R-v110-research",
+        "FK-R-v110-service-project-working",
+        "FK-R-v110-talent",
+        "FK-R-v110-tech-license",
+        "FK-R-v110-working",
+        "FK-R-working",
+        "FK-R-working-project"
+      ]
+    },
+    "warehouse_control": {
+      "definition": "仓单、库存控制、仓储及进出库监管有效",
+      "roles": {
+        "common": [
+          "FK-R-v110-inventory-warehouse"
+        ]
+      },
+      "rules": [
+        "FK-R-v110-inventory-warehouse"
+      ]
+    }
+  },
+  "legacy_card_keys": {
+    "accepted_receivable": "receivable",
+    "assignable_receivable": "assignable",
+    "bond_terms": "bond_text",
+    "buyer_program": "chain_party",
+    "cash_flow_process": "treasury_scope",
+    "conversion_rights": "rights_verified",
+    "cross_border_trade": "trade_verified",
+    "eligible_borrower": "borrower",
+    "foundry_plan": "foundry_slot",
+    "goods_trade": "goods_order",
+    "incubation_trace": "incubation_verified",
+    "lawful_operating_use": "permitted_working",
+    "license_contract": "license_verified",
+    "operator_documented": "entity_verified",
+    "repayment_identified": "repayment",
+    "research_budget": "verified_budget",
+    "tech_profile": "tech_verified"
+  },
+  "legacy_scope_boundary": "旧无 scope 输入限已隔离的单笔场景，共同条件同样校验。",
+  "scope": [
+    "subject",
+    "project",
+    "transaction",
+    "purpose"
+  ]
+}

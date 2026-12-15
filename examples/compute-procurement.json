@@ -1,0 +1,63 @@
+{
+  "as_of": "2026-11-29",
+  "evidence": {
+    "borrower": {
+      "observed_at": "2026-11-27",
+      "ref": "synthetic/borrower",
+      "scope": {
+        "project": "compute-demo",
+        "purpose": "prepayment",
+        "subject": "synthetic-company",
+        "transaction": "compute-services"
+      },
+      "state": "verified",
+      "value": true
+    },
+    "compute_contract": {
+      "observed_at": "2026-11-27",
+      "ref": "synthetic/compute_contract",
+      "scope": {
+        "project": "compute-demo",
+        "purpose": "prepayment",
+        "subject": "synthetic-company",
+        "transaction": "compute-services"
+      },
+      "state": "verified",
+      "value": true
+    },
+    "verified_budget": {
+      "observed_at": "2026-11-27",
+      "ref": "synthetic/verified_budget",
+      "scope": {
+        "project": "compute-demo",
+        "purpose": "prepayment",
+        "subject": "synthetic-company",
+        "transaction": "compute-services"
+      },
+      "state": "verified",
+      "value": true
+    }
+  },
+  "financing_preference": "confirmed",
+  "scope": {
+    "project": "compute-demo",
+    "purpose": "prepayment",
+    "subject": "synthetic-company",
+    "transaction": "compute-services"
+  },
+  "signals": {
+    "compute_prepay": {
+      "observed_at": "2026-11-27",
+      "ref": "synthetic/compute_prepay",
+      "scope": {
+        "project": "compute-demo",
+        "purpose": "prepayment",
+        "subject": "synthetic-company",
+        "transaction": "compute-services"
+      },
+      "state": "verified",
+      "value": true
+    }
+  },
+  "stage": "startup"
+}
