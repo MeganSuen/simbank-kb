@@ -12,9 +12,24 @@
       "sha256": "2cbd708348406e693a5d9677d459122d81133abe3670034c71f624fb7a99afb0"
     },
     {
-      "bytes": 2133,
+      "bytes": 1002,
+      "path": "LICENSE.md",
+      "sha256": "c65da5955617fc84597ad5023dda167d6ed8ff2c8f80291b7f4d435d870c6f0a"
+    },
+    {
+      "bytes": 18657,
+      "path": "LICENSES/CC-BY-4.0.txt",
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    {
+      "bytes": 1066,
+      "path": "LICENSES/MIT.txt",
+      "sha256": "b4e5f532329fed443db8c87e2c5b68bd20b900fe01f034da19ed566b32af94f7"
+    },
+    {
+      "bytes": 2271,
       "path": "README.md",
-      "sha256": "166e70e577ca14cb8a231be394171e4dac283a913e59ed1a49460aa23ecfdf17"
+      "sha256": "9166908e4df79d3c32f2ae3f22971d8ca8cc85aff61059c9e026dedb1f1f714f"
     },
     {
       "bytes": 29668,
@@ -258,10 +273,27 @@
     }
   ],
   "knowledge_version": "1.1.1",
-  "license_status": "public_distribution_pending_confirmation",
+  "license_notice": "LICENSE.md",
+  "license_status": "approved_for_public_distribution",
+  "licenses": {
+    "code": {
+      "file": "LICENSES/MIT.txt",
+      "paths": [
+        "retrieval/search.py",
+        "tests/match.py",
+        "tests/verify.py"
+      ],
+      "spdx_id": "MIT"
+    },
+    "content": {
+      "file": "LICENSES/CC-BY-4.0.txt",
+      "scope": "Original documentation, structured knowledge, schemas, examples, and synthetic test data. Third-party materials retain their applicable terms.",
+      "spdx_id": "CC-BY-4.0"
+    }
+  },
   "package_id": "shanghai-tech-bank",
   "prepared_on": "2026-12-15",
-  "release_status": "private_github_review",
+  "release_status": "approved_public_release_candidate",
   "schema_version": "3.1.0",
   "source_cutoff": "2026-11-29",
   "source_manifest_sha256": "2e84642fbedb02cca2833b104bc8fcddc59ffb87c5c9f64b3d0e597065ce7703"

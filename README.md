@@ -25,6 +25,6 @@ The search returns the compute procurement profile. The matching example classif
 
 ## Version, sources, and licensing
 
-This review snapshot is based on SimBank KB v1.1.1 and uses knowledge and matching schema version 3.1.0. The [source index](sources/SOURCES.md) records references and verification dates through November 29, 2026. The [manifest](manifest.json) lists repository files and their SHA-256 checksums.
+This edition is based on SimBank KB v1.1.1. The knowledge and matching output contracts use schema version 3.1.0. The [source index](sources/SOURCES.md) records references and verification dates through November 29, 2026. The [manifest](manifest.json) lists repository files and their SHA-256 checksums.
 
-Public redistribution licensing is pending confirmation. Third-party references remain subject to the original publishers' terms.
+Original documentation and data are available under [CC BY 4.0](LICENSES/CC-BY-4.0.txt). The Python code is available under the [MIT License](LICENSES/MIT.txt). See [Licensing](LICENSE.md) for attribution guidance and the treatment of third-party references.
